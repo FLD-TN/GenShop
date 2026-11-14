@@ -1,0 +1,258 @@
+package com.dex.genshop;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.feature.ItemSpec;
+import com.dex.gencore.feature.Paging;
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.menu.MenuTab;
+import com.dex.gencore.menu.MenuFrame;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.gui.Icons;
+import com.dex.gencore.menu.MenuTab;
+import com.dex.gencore.profile.Stats;
+import com.dex.gencore.season.WeekClock;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.util.Text;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Soul Shop ({@code soulshop.yml}): souls (earned in GenCore by killing mobs) are spent here. The shop shows {@code rotation.size} items of the pool, the same for everyone, changing every day at
+ * midnight ({@code timezone}). Souls belong to the season (player data).
+ */
+public final class SoulShop {
+
+    private final GenShopPlugin plugin;
+
+    public SoulShop(GenShopPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    private Cfg cfg() {
+        return plugin.soulCfg();
+    }
+
+    /** Souls are GenCore's (earned by killing mobs there). */
+    public long souls(UUID p) {
+        return GenMenuApi.souls(p);
+    }
+
+    public void add(UUID p, long amount) {
+        GenMenuApi.addSouls(p, amount);
+    }
+
+    // ------------------------------------------------------------------ rotation
+
+    private ZoneId zone() {
+        try {
+            return ZoneId.of(cfg().str("timezone", "Asia/Ho_Chi_Minh"));
+        } catch (Exception ex) {
+            return ZoneId.systemDefault();
+        }
+    }
+
+    /** Today's items (ids of the pool). */
+    public List<String> today() {
+        List<String> pool = new ArrayList<>(cfg().keys("items"));
+        int size = Math.max(1, cfg().integer("rotation.size", 6));
+        if (pool.size() <= size) return pool;
+        long day = LocalDate.now(zone()).toEpochDay();
+        Random r = new Random(day * 31L + cfg().integer("rotation.seed", 7));
+        List<String> out = new ArrayList<>();
+        while (out.size() < size && !pool.isEmpty()) out.add(pool.remove(r.nextInt(pool.size())));
+        return out;
+    }
+
+    public long untilRefresh() {
+        ZonedDateTime now = ZonedDateTime.now(zone());
+        ZonedDateTime next = now.toLocalDate().plusDays(1).atStartOfDay(zone());
+        return next.toInstant().toEpochMilli() - Instant.now().toEpochMilli();
+    }
+
+    // ------------------------------------------------------------------ the tab
+
+    // ------------------------------------------------------------------ stock (per player, per day)
+
+    private long day() {
+        return LocalDate.now(zone()).toEpochDay();
+    }
+
+    /** How many of an item the player bought today. */
+    private int boughtToday(UUID p, String id) {
+        String v = plugin.playerData().get(p, "soul-bought." + id);
+        if (v == null) return 0;
+        String[] dc = v.split(":");
+        try {
+            return Long.parseLong(dc[0]) == day() ? Integer.parseInt(dc[1]) : 0;
+        } catch (RuntimeException ex) {
+            return 0;
+        }
+    }
+
+    /** Items left for the player today, {@code -1} = no limit. */
+    private int left(UUID p, String id) {
+        int stock = cfg().integer("items." + id + ".stock", -1);
+        return stock < 0 ? -1 : Math.max(0, stock - boughtToday(p, id));
+    }
+
+    // ------------------------------------------------------------------ the tab
+
+    public MenuTab tab() {
+        return new MenuTab() {
+            @Override
+            public String id() {
+                return "soul-shop";
+            }
+
+            @Override
+            public ItemStack icon(Player viewer) {
+                return Icons.of(plugin.gui(), "soul-shop.tab", Material.NETHER_STAR,
+                        "souls", Numbers.grouped(souls(viewer.getUniqueId())));
+            }
+
+            @Override
+            public String title(Player viewer) {
+                return plugin.gui().str("soul-shop.title", "Souls Shop");
+            }
+
+            @Override
+            public void render(Player viewer, int page, Pane pane) {
+                UUID u = viewer.getUniqueId();
+                List<String> ids = today();
+                // Pika: 13, 14, 15 and 31, 32, 33 (soulshop.yml rotation.slots)
+                List<String> slots = cfg().list("rotation.slots");
+                for (int i = 0; i < ids.size() && i < slots.size(); i++) {
+                    String id = ids.get(i);
+                    int slot;
+                    try {
+                        slot = Integer.parseInt(slots.get(i).trim());
+                    } catch (NumberFormatException ex) {
+                        continue;
+                    }
+                    pane.slot(slot, item(u, id, true), click -> {
+                        if (click != ClickType.LEFT) return;
+                        Cfg e = cfg().section("items." + id);
+                        pane.confirm("buy", e == null ? id : e.str("name", id),
+                                "&#FF6E8A" + Numbers.grouped(e == null ? 0 : e.longValue("price", 0)) + " Souls",
+                                () -> buy(viewer, id, pane));
+                    });
+                }
+                pane.slot(cfg().integer("menu.info-slot", 49), Icons.of(plugin.gui(), "soul-shop.info", Material.BOOK,
+                        "souls", Numbers.grouped(souls(u)), "refresh", WeekClock.duration(untilRefresh()),
+                        "size", cfg().integer("rotation.size", 6)), null);
+                pane.slot(cfg().integer("menu.view-all-slot", 51), Icons.of(plugin.gui(), "soul-shop.view-all",
+                        Material.BEACON, "count", cfg().keys("items").size()), click -> new AllItems(viewer, 0).open());
+            }
+        };
+    }
+
+    private ItemStack item(UUID viewer, String id, boolean buyable) {
+        Cfg e = cfg().section("items." + id);
+        ItemStack base = ItemSpec.make(e == null ? null : e.section("item"));
+        if (base == null) base = new ItemStack(ItemSpec.material(e == null ? null : e.str("material", "PAPER"), Material.PAPER));
+        List<String> lore = new ArrayList<>(e == null ? List.of() : e.list("description"));
+        int left = left(viewer, id);
+        lore.addAll(Text.fill(plugin.gui().list("soul-shop.item-lore"),
+                "price", Numbers.grouped(e == null ? 0 : e.longValue("price", 0))));
+        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00⬩ &fStock: &6%left% Left"),
+                "left", left));
+        if (buyable) {
+            lore.add("");
+            lore.add(plugin.gui().str(left == 0 ? "soul-shop.sold-out" : "soul-shop.click-buy",
+                    left == 0 ? "&cSold out for today!" : "&#FFD24C▸ &eClick to purchase"));
+        }
+        return Icons.withLore(base, e == null ? id : e.str("name", null), lore);
+    }
+
+    private void buy(Player p, String id, MenuTab.Pane pane) {
+        if (plugin.denyInCombat(p)) return;
+        Cfg e = cfg().section("items." + id);
+        if (e == null || !today().contains(id)) return;
+        long price = Math.max(0, e.longValue("price", 0));
+        UUID u = p.getUniqueId();
+        if (left(u, id) == 0) {
+            plugin.messages().send(p, "souls-sold-out");
+            plugin.sounds().error(p);
+            return;
+        }
+        if (souls(u) < price) {
+            plugin.messages().send(p, "souls-not-enough", "price", Numbers.grouped(price),
+                    "souls", Numbers.grouped(souls(u)));
+            plugin.sounds().error(p);
+            return;
+        }
+        ItemStack give = ItemSpec.make(e.section("item"));
+        if (give != null && p.getInventory().firstEmpty() < 0) {
+            plugin.messages().send(p, "inventory-full");
+            plugin.sounds().error(p);
+            return;
+        }
+        add(u, -price);
+        plugin.playerData().set(u, "soul-bought." + id, day() + ":" + (boughtToday(u, id) + 1));
+        if (give != null) p.getInventory().addItem(give);
+        for (String c : e.list("commands")) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName()));
+        }
+        plugin.messages().send(p, "souls-bought", "item", e.str("name", id), "price", Numbers.grouped(price));
+        plugin.sounds().success(p);
+        pane.redraw();
+    }
+
+    /** Pika "All Items": every item the shop can show (read only), 28 per page; the bed goes back. */
+    private final class AllItems extends com.dex.gencore.gui.Gui {
+        private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25,
+                28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
+        private int page;
+
+        AllItems(Player viewer, int page) {
+            super(viewer);
+            this.page = page;
+        }
+
+        @Override
+        protected int rows() {
+            return 6;
+        }
+
+        @Override
+        protected String title() {
+            return plugin.gui().str("soul-shop.all-title", "All Items");
+        }
+
+        @Override
+        protected void draw() {
+            List<String> ids = cfg().keys("items");
+            int i = 0;
+            for (String id : Paging.page(ids, page, SLOTS.length)) set(SLOTS[i++], item(viewer.getUniqueId(), id, false), null);
+            if (page > 0) set(48, Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
+                page--;
+                refresh();
+            });
+            if ((page + 1) * SLOTS.length < ids.size()) set(50, Icons.of(plugin.gui(), "menu.next", Material.ARROW), click -> {
+                page++;
+                refresh();
+            });
+            set(49, Icons.of(plugin.gui(), "soul-shop.all-back", Material.RED_BED),
+                    click -> plugin.menus().openTab(viewer, "soul-shop"));
+        }
+    }
+}

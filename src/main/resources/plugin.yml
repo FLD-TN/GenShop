@@ -1,0 +1,19 @@
+name: GenShop
+version: '${version}'
+main: com.dex.genshop.GenShopPlugin
+api-version: '1.21'
+author: Dex
+description: GenPvP shops - money shop, Goldshop (Xu), cosmetics shop, Soul Shop (tabs of the GenCore menu)
+depend: [GenCore]
+softdepend: [GenKits, GenColor, GenCosmetic]
+
+commands:
+  genshop-admin:
+    description: GenShop admin
+    usage: /genshopadmin reload
+    aliases: [genshopadmin, gshop]
+
+permissions:
+  genshop.admin:
+    description: /genshopadmin
+    default: op

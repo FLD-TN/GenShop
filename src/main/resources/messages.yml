@@ -1,0 +1,28 @@
+# GenShop - messages.yml
+
+cosmetic-shop-bought: '&#7CFC9A✔ Đã mua %item% &7với giá &e%price% Xu &7- dùng trong menu Cosmetics'
+cosmetic-shop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này rồi'
+# ---------------------------------------------------------------- shop
+# %item% %amount% %price%
+shop-bought: '&#7CFC9A✔ Đã mua &fx%amount% %item% &7(&a%price%&7)'
+shop-bought-qty: '&#FFD166(!) Đã mua &f%item% &7(%amount%x) &#FFD166với giá &a%price%'
+shop-cannot-afford: '&#FF6B6B(!) Bạn không đủ tiền mua món này'
+# %item% %price%
+souls-bought: '&#7CFC9A✔ Đã mua %item% &7(&#C3A6FF%price% Soul&7)'
+# %price% %souls%
+souls-not-enough: '&#FF6B6B✘ Không đủ Soul: cần &#C3A6FF%price%&#FF6B6B, bạn có &#C3A6FF%souls%'
+souls-sold-out: '&#FF6B6B✘ Món này đã hết hàng hôm nay, thử lại sau 00:00'
+xushop-bought: '&#7CFC9A✔ Đã mua %item% &7(&e%price% Xu&7)'
+# ---------------------------------------------------------------- shop Xu
+xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
+# %week%
+shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
+inventory-full: '&#FF6B6B✘ Túi đồ đã đầy'
+# %price% %balance%
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+offline-no-gold-plugin: '&#FF6B6B✘ Chưa đọc được Xu (cần PlaceholderAPI + PlayerPoints)'
+# %cost% %gold%
+offline-not-enough-gold: '&#FF6B6B✘ Không đủ Xu: cần &e%cost% Xu&#FF6B6B, bạn có &e%gold% Xu'
+# ---------------------------------------------------------------- 0.2.0
+# %seconds%
+cooldown: '&#FF6B6B✘ Đang hồi chiêu. Thử lại sau &f%seconds% giây'

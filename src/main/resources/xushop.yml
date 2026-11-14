@@ -1,0 +1,547 @@
+# GenShop - xushop.yml: Shop Xu (PlayerPoints) trong menu tổng. Mỗi nhóm là 1 tab (menu.yml: xushop:<nhóm>).
+# Xu được đọc / trừ theo offline.gold-placeholder và offline.gold-take-command trong config.yml.
+# Mỗi món: name, material, lore, price (Xu), discount (% giảm, tuỳ chọn),
+#   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%)
+# Rank: tên và prefix của BoxPvP, quyền lợi theo Pika (hero = Thug ... overlord = Kingpin).
+# Giá tạm: Pika chỉ công bố Thug 1.000 (giá gốc, không giảm), các rank khác là ước lượng.
+categories:
+  ranks:
+    name: '&#FFD166Ranks'
+    icon: DIAMOND
+    description:
+      - '&#BFC7D5Rank vĩnh viễn, giữ qua mọi mùa'
+    # Bố cục: 3 cột x 3 hàng (hero master legend / champion zeus ultimate / overlord ở giữa), 50 thông tin.
+    # balance-slot: -1 = không hiện số dư
+    balance-slot: -1
+    info:
+      slot: 50
+      material: NETHER_STAR
+      name: '&#FFD24CRanks'
+      lore:
+        - ''
+        - '&fEvery rank includes the perks of'
+        - '&fthe ranks below it.'
+        - ''
+        - '&fRanks are permanent and stay'
+        - '&fthrough every season reset.'
+    entries:
+      hero:
+        name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fRank'
+        slot: 12
+        material: SLIME_BLOCK
+        price: 145
+        owned-permission: 'group.hero'
+        full-lore: true
+        preview-kits: [hero, hero-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &frank and below'
+          - ''
+          - '&#2FAE4E⬩ &#2FAE4EChat Prefix &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ'
+          - '&#2FAE4E⬩ &#2FAE4EAccess to &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ&#2FAE4E Kit'
+          - '&#2FAE4E⬩ &#2FAE4E10 Generator Limit'
+          - '&#2FAE4E⬩ &#2FAE4E1 Player Vault'
+          - '&#2FAE4E⬩ &#2FAE4E/sell all'
+          - '&#2FAE4E⬩ &#2FAE4EJoin When Server is Full'
+          - '&#2FAE4E⬩ &#2FAE4EAFK Without Being Kicked'
+          - '&#2FAE4E⬩ &#2FAE4E/ptime'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add hero'
+      master:
+        name: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &fRank'
+        slot: 14
+        material: LIGHT_BLUE_SHULKER_BOX
+        price: 355
+        owned-permission: 'group.master'
+        full-lore: true
+        preview-kits: [master, master-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &frank and below'
+          - ''
+          - '&#117ED4⬩ &#117ED4Chat Prefix &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
+          - '&#117ED4⬩ &#117ED4Access to &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ&#117ED4 Kit'
+          - '&#117ED4⬩ &#117ED412 Generator Limit'
+          - '&#117ED4⬩ &#117ED42 Player Vaults'
+          - '&#117ED4⬩ &#117ED4/pweather, /tptoggle, /msgtoggle'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add master'
+      legend:
+        name: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &fRank'
+        slot: 16
+        material: ORANGE_SHULKER_BOX
+        price: 715
+        owned-permission: 'group.legend'
+        full-lore: true
+        preview-kits: [legend, legend-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &frank and below'
+          - ''
+          - '&#F7F861⬩ &#F7F861Chat Prefix &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
+          - '&#F7F861⬩ &#F7F861Access to &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ&#F7F861 Kit'
+          - '&#F7F861⬩ &#F7F86116 Generator Limit'
+          - '&#F7F861⬩ &#F7F8613 Player Vaults'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add legend'
+      champion:
+        name: '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &fRank'
+        slot: 21
+        material: LIME_SHULKER_BOX
+        price: 1145
+        owned-permission: 'group.champion'
+        full-lore: true
+        preview-kits: [champion, champion-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &frank and below'
+          - ''
+          - '&#D3F66E⬩ &#D3F66EChat Prefix &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
+          - '&#D3F66E⬩ &#D3F66EAccess to &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ&#D3F66E Kit'
+          - '&#D3F66E⬩ &#D3F66E20 Generator Limit'
+          - '&#D3F66E⬩ &#D3F66E3 Player Vaults'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add champion'
+      zeus:
+        name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fRank'
+        slot: 23
+        material: YELLOW_SHULKER_BOX
+        price: 1715
+        owned-permission: 'group.zeus'
+        full-lore: true
+        preview-kits: [zeus, zeus-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &frank and below'
+          - ''
+          - '&#F5B800⬩ &#F5B800Chat Prefix &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
+          - '&#F5B800⬩ &#F5B800Access to &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls&#F5B800 Kit'
+          - '&#F5B800⬩ &#F5B80024 Generator Limit'
+          - '&#F5B800⬩ &#F5B8004 Player Vaults'
+          - '&#F5B800⬩ &#F5B800/invsee (view only)'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add zeus'
+      ultimate:
+        name: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fRank'
+        slot: 25
+        material: PINK_SHULKER_BOX
+        price: 2855
+        owned-permission: 'group.ultimate'
+        full-lore: true
+        preview-kits: [ultimate, ultimate-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &frank and below'
+          - ''
+          - '&#FD84B5⬩ &#FD84B5Chat Prefix &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
+          - '&#FD84B5⬩ &#FD84B5Access to &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ&#FD84B5 Kit'
+          - '&#FD84B5⬩ &#FD84B528 Generator Limit'
+          - '&#FD84B5⬩ &#FD84B55 Player Vaults'
+          - '&#FD84B5⬩ &#FD84B5/sell auto'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add ultimate'
+      overlord:
+        name: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fRank'
+        slot: 32
+        material: PURPLE_SHULKER_BOX
+        price: 4285
+        owned-permission: 'group.overlord'
+        full-lore: true
+        preview-kits: [overlord, overlord-once]
+        lore:
+          - '&fYou will get every perk from'
+          - '&fthe &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &frank and below'
+          - ''
+          - '&#CD6BC6⬩ &#CD6BC6Chat Prefix &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
+          - '&#CD6BC6⬩ &#CD6BC6Access to &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ&#CD6BC6 Kit'
+          - '&#CD6BC6⬩ &#CD6BC632 Generator Limit'
+          - '&#CD6BC6⬩ &#CD6BC66 Player Vaults'
+          - '&7And many more..'
+          - ''
+          - '&eRight Click this item to'
+          - '&eview more rank perks!'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% parent add overlord'
+  classes:
+    name: '&a&lClasses'
+    icon: CHEST_MINECART
+    description:
+      - '&#BFC7D5GKit nhận mỗi 7 ngày ở Loadout > Classes'
+    # Pika: voucher ở ô 12-16, 21-25, 30-33; giá = giá Pika Gold / 7, giá gốc, không giảm%
+    lines: xushop.voucher
+    balance-slot: 49
+    help:
+      slot: 50
+      material: BOOK
+      name: '&e&lWhat is this?'
+      lore:
+        - ''
+        - '&fBrowse categories for ranks, cosmetics,'
+        - '&fboosters and more. No Xu? Ask the staff'
+        - '&for check the server store.'
+        - ''
+        - '&7All ranks and perks are permanent.'
+        - ''
+        - '&e▸ Click any category to begin!'
+    entries:
+      generator:
+        name: '&6&lGenerator GKit Voucher'
+        material: BOOK
+        slot: 12
+        price: 355
+        full-lore: true
+        owned-permission: 'gencore.class.generator'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Generator &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.generator true'
+      netherite:
+        name: '&6&lNetherite GKit Voucher'
+        material: BOOK
+        slot: 13
+        price: 215
+        full-lore: true
+        owned-permission: 'gencore.class.netherite'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Netherite &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.netherite true'
+      archer:
+        name: '&6&lArcher GKit Voucher'
+        material: BOOK
+        slot: 14
+        price: 215
+        full-lore: true
+        owned-permission: 'gencore.class.archer'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Archer &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.archer true'
+      protection:
+        name: '&6&lProtection GKit Voucher'
+        material: BOOK
+        slot: 15
+        price: 715
+        full-lore: true
+        owned-permission: 'gencore.class.protection'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Protection &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.protection true'
+      swordsman:
+        name: '&6&lSwordsman GKit Voucher'
+        material: BOOK
+        slot: 16
+        price: 430
+        full-lore: true
+        owned-permission: 'gencore.class.swordsman'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Swordsman &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.swordsman true'
+      axeman:
+        name: '&6&lAxeman GKit Voucher'
+        material: BOOK
+        slot: 21
+        price: 430
+        full-lore: true
+        owned-permission: 'gencore.class.axeman'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Axeman &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.axeman true'
+      fighter:
+        name: '&6&lFighter GKit Voucher'
+        material: BOOK
+        slot: 22
+        price: 715
+        full-lore: true
+        owned-permission: 'gencore.class.fighter'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Fighter &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.fighter true'
+      boss:
+        name: '&6&lBoss GKit Voucher'
+        material: BOOK
+        slot: 23
+        price: 355
+        full-lore: true
+        owned-permission: 'gencore.class.boss'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Boss &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.boss true'
+      base:
+        name: '&6&lBase GKit Voucher'
+        material: BOOK
+        slot: 24
+        price: 145
+        full-lore: true
+        owned-permission: 'gencore.class.base'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Base &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.base true'
+      bombs:
+        name: '&6&lBombs GKit Voucher'
+        material: BOOK
+        slot: 25
+        price: 430
+        full-lore: true
+        owned-permission: 'gencore.class.bombs'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Bombs &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.bombs true'
+      totems:
+        name: '&6&lTotems GKit Voucher'
+        material: BOOK
+        slot: 30
+        price: 430
+        full-lore: true
+        owned-permission: 'gencore.class.totems'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Totems &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.totems true'
+      pets:
+        name: '&6&lPets GKit Voucher'
+        material: BOOK
+        slot: 31
+        price: 145
+        full-lore: true
+        owned-permission: 'gencore.class.pets'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Pets &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.pets true'
+      upgrader:
+        name: '&6&lUpgrader GKit Voucher'
+        material: BOOK
+        slot: 32
+        price: 1070
+        full-lore: true
+        owned-permission: 'gencore.class.upgrader'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6Upgrader &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.upgrader true'
+      generatorplus:
+        name: '&6&lGeneratorPlus GKit Voucher'
+        material: BOOK
+        slot: 33
+        price: 570
+        full-lore: true
+        owned-permission: 'gencore.class.generatorplus'
+        lore:
+          - ''
+          - '&fUse this voucher to unlock'
+          - '&alifetime access &fto the &6GeneratorPlus &fGKit.'
+          - ''
+          - '&fOnce claimed, this GKit will be'
+          - '&favailable forever on your account.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set gencore.class.generatorplus true'
+  passes:
+    name: '&b&lPasses'
+    icon: PAPER
+    description:
+      - '&#BFC7D5Premium Level Pass (GenPvP Levels)'
+    lines: xushop.voucher
+    balance-slot: 49
+    help:
+      slot: 50
+      material: BOOK
+      name: '&e&lWhat is this?'
+      lore:
+        - ''
+        - '&fBrowse categories for ranks, cosmetics,'
+        - '&fboosters and more. No Xu? Ask the staff'
+        - '&for check the server store.'
+        - ''
+        - '&7All ranks and perks are permanent.'
+        - ''
+        - '&e▸ Click any category to begin!'
+    entries:
+      premium-level:
+        name: '&b&lPremium Level Pass'
+        material: PAPER
+        slot: 14
+        price: 355
+        full-lore: true
+        owned-permission: 'genlevel.premium'
+        lore:
+          - ''
+          - '&fAscend beyond limits with your'
+          - '&9Premium Pass &freach new levels'
+          - '&fof rewards, bonuses, and prestige.'
+          - ''
+          - '&fEach upgrade grants stronger reward'
+          - '&fand exclusive premium advantages.'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'lp user %player% permission set genlevel.premium true'
+  items:
+    name: '&#7CFC9AVật phẩm'
+    icon: CHEST
+    description:
+      - '&#BFC7D5Totem, đồ raid, nâng cấp'
+    entries:
+      money-totem:
+        name: '&#7CFC9AMoney Totem x5'
+        material: EMERALD
+        price: 85
+        commands:
+          - 'genadmin give %player% totem money 5'
+      instant-breaker:
+        name: '&#C3A6FFInstant Block Breaker x5'
+        material: ECHO_SHARD
+        price: 215
+        commands:
+          - 'genadmin give %player% bomb instant-breaker 5'
+      # Pika Rotational Gold Shop: Random Pet Box (cần plugin GenPets)
+      pet-box:
+        name: '&#FFB3C1Random Pet Box'
+        material: PINK_SHULKER_BOX
+        price: 200
+        commands:
+          - 'genpets box %player% random 1'
+      offline-token:
+        name: '&#FFD166Nâng cấp offline'
+        material: CLOCK
+        price: 70
+        commands:
+          - 'genadmin give %player% offlinetoken 1'

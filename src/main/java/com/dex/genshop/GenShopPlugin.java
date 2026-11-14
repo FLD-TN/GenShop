@@ -1,0 +1,264 @@
+package com.dex.genshop;
+
+import com.dex.gencore.GenCorePlugin;
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.config.Messages;
+import com.dex.gencore.gui.Icons;
+import com.dex.gencore.util.Text;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * GenShop: the money shop (generators, protection blocks, tools, potions...), the Goldshop (Xu: ranks, classes,
+ * passes, items, cosmetics) and the Soul Shop, as tabs of GenCore's main menu. Tab ids come from GenCore's menu.yml
+ * ({@code shop:<categories>}, {@code xushop:<category>}, {@code cosmetic-shop}, {@code soul-shop}). Used to be part
+ * of GenCore; its files are taken over on the first start.
+ */
+public final class GenShopPlugin extends JavaPlugin {
+
+    private volatile Cfg gui;
+    private volatile Messages messages;
+    private volatile ShopConfig shop;
+    private volatile Cfg xuCfg;
+    private volatile Cfg soulCfg;
+    private ShopService shopService;
+    private SoulShop soulShop;
+    private final List<String> registered = new ArrayList<>();
+
+    @Override
+    public void onEnable() {
+        importFromGenCore();
+        shopService = new ShopService(this);
+        soulShop = new SoulShop(this);
+        load();
+        GenMenuApi.setGeneratorPrice(g -> shopService.generatorPrice(g));
+        // the shop's potions in the Item Library (Consumables)
+        GenMenuApi.libraryItems("consumables", p -> potions());
+        registerTabs();
+        var cmd = getCommand("genshop-admin");
+        if (cmd != null) {
+            cmd.setExecutor((s, c, l, a) -> {
+                if (!s.hasPermission("genshop.admin")) return true;
+                if (a.length > 0 && a[0].equalsIgnoreCase("reload")) {
+                    load();
+                    registerTabs();
+                    s.sendMessage(Text.color("&#7CFC9A✔ Đã tải lại shop.yml, xushop.yml, soulshop.yml, gui.yml, messages.yml"));
+                } else {
+                    s.sendMessage(Text.color("&#FFD166/genshopadmin reload"));
+                }
+                return true;
+            });
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        try {
+            for (String id : registered) GenMenuApi.unregisterTab(id);
+            GenMenuApi.setGeneratorPrice(null);
+            GenMenuApi.libraryItems("consumables", null);
+        } catch (RuntimeException ignored) {
+            // GenCore already gone
+        }
+    }
+
+    private void load() {
+        ShopConfig.discounts = GenMenuApi.discounts();
+        shop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
+        xuCfg = Cfg.load(this, "xushop.yml");
+        soulCfg = Cfg.load(this, "soulshop.yml");
+        gui = Cfg.load(this, "gui.yml");
+        messages = new Messages(Cfg.load(this, "messages.yml"));
+    }
+
+    /** One tab per shop id GenCore's menu.yml lists, in the group that lists it. */
+    private void registerTabs() {
+        for (String id : registered) GenMenuApi.unregisterTab(id);
+        registered.clear();
+        for (Map.Entry<String, List<String>> e : GenMenuApi.menuTabIds().entrySet()) {
+            for (String id : e.getValue()) {
+                com.dex.gencore.menu.MenuTab tab = null;
+                if (id.startsWith("shop:")) {
+                    List<ShopConfig.Category> cats = new ArrayList<>();
+                    for (String c : id.substring(5).split("\\+")) {
+                        var cat = shop.category(c.trim());
+                        if (cat != null) cats.add(cat);
+                    }
+                    if (!cats.isEmpty()) tab = new ShopTab(this, cats);
+                } else if (id.startsWith("xushop:")) {
+                    if (xuCfg.section("categories." + id.substring(7)) != null) tab = new XuShopTab(this, id.substring(7));
+                } else if (id.equals("cosmetic-shop")) {
+                    tab = new CosmeticShopTab(this);
+                } else if (id.equals("soul-shop")) {
+                    tab = soulShop.tab();
+                }
+                if (tab == null || registered.contains(tab.id())) continue;
+                GenMenuApi.registerTab(e.getKey(), tab);
+                registered.add(tab.id());
+            }
+        }
+    }
+
+    private List<ItemStack> potions() {
+        List<ItemStack> out = new ArrayList<>();
+        var cat = shop.category(gui.str("library-potion-category", "potions"));
+        if (cat == null) return out;
+        for (var o : shopService.offers(cat)) {
+            ItemStack it = o.make().apply(1);
+            out.add(Icons.withLore(it, o.name() == null ? Text.plain(it.getType().name()) : o.name(), o.info()));
+        }
+        return out;
+    }
+
+    /**
+     * First start next to a GenCore that still had the shops: shop.yml, xushop.yml, soulshop.yml of its folder and
+     * the shop texts of its gui.yml / messages.yml become GenShop's files.
+     */
+    private void importFromGenCore() {
+        File core = new File(getDataFolder().getParentFile(), "GenCore");
+        if (!core.isDirectory()) return;
+        if (!getDataFolder().exists() && !getDataFolder().mkdirs()) return;
+        for (String f : List.of("shop.yml", "xushop.yml", "soulshop.yml")) {
+            File from = new File(core, f);
+            File to = new File(getDataFolder(), f);
+            if (from.isFile() && !to.exists()) {
+                try {
+                    Files.copy(from.toPath(), to.toPath());
+                } catch (IOException ex) {
+                    getLogger().warning("Cannot copy GenCore/" + f + ": " + ex.getMessage());
+                }
+            }
+        }
+        copySections(new File(core, "gui.yml"), "gui.yml", List.of("shop", "xushop", "cosmetic-shop", "soul-shop"));
+        copySections(new File(core, "messages.yml"), "messages.yml", List.of("cosmetic-shop-bought",
+                "cosmetic-shop-owned", "shop-bought", "shop-bought-qty", "shop-cannot-afford", "souls-bought",
+                "souls-not-enough", "souls-sold-out", "xushop-bought", "xushop-owned", "shop-locked", "inventory-full",
+                "not-enough-money", "offline-no-gold-plugin", "offline-not-enough-gold", "cooldown"));
+    }
+
+    private void copySections(File from, String name, List<String> paths) {
+        File to = new File(getDataFolder(), name);
+        if (!from.isFile() || to.exists()) return;
+        YamlConfiguration old = YamlConfiguration.loadConfiguration(from);
+        boolean any = false;
+        for (String p : paths) any |= old.contains(p);
+        if (!any) return;
+        saveResource(name, false);
+        YamlConfiguration mine = YamlConfiguration.loadConfiguration(to);
+        for (String p : paths) {
+            if (!old.contains(p)) continue;
+            Object v = old.get(p);
+            mine.set(p, null);
+            if (v instanceof ConfigurationSection s) {
+                for (String k : s.getKeys(true)) if (!s.isConfigurationSection(k)) mine.set(p + "." + k, s.get(k));
+            } else {
+                mine.set(p, v);
+            }
+        }
+        try {
+            mine.save(to);
+            getLogger().info("Took " + paths + " of GenCore/" + name);
+        } catch (IOException ex) {
+            getLogger().warning("Cannot write " + name + ": " + ex.getMessage());
+        }
+    }
+
+    // ------------------------------------------------------------------ GenShop's own
+
+    public Cfg gui() {
+        return gui;
+    }
+
+    public Messages messages() {
+        return messages;
+    }
+
+    public ShopConfig shop() {
+        return shop;
+    }
+
+    public ShopService shopService() {
+        return shopService;
+    }
+
+    public Cfg xuCfg() {
+        return xuCfg;
+    }
+
+    public Cfg soulCfg() {
+        return soulCfg;
+    }
+
+    public SoulShop soulShop() {
+        return soulShop;
+    }
+
+    // ------------------------------------------------------------------ GenCore's services
+
+    private static GenCorePlugin core() {
+        return GenCorePlugin.instance();
+    }
+
+    public com.dex.gencore.util.Sounds sounds() {
+        return core().sounds();
+    }
+
+    public com.dex.gencore.season.WeekClock week() {
+        return core().week();
+    }
+
+    public com.dex.gencore.menu.MenuRegistry menus() {
+        return core().menus();
+    }
+
+    public com.dex.gencore.gen.OfflineIncome offline() {
+        return core().offline();
+    }
+
+    public com.dex.gencore.world.PlayerData playerData() {
+        return core().playerData();
+    }
+
+    public com.dex.gencore.hook.Money money() {
+        return core().money();
+    }
+
+    public com.dex.gencore.item.GenItems items() {
+        return core().items();
+    }
+
+    public com.dex.gencore.config.Types types() {
+        return core().types();
+    }
+
+    public com.dex.gencore.profile.Stats stats() {
+        return core().stats();
+    }
+
+    public com.dex.gencore.config.Settings settings() {
+        return core().settings();
+    }
+
+    public com.dex.gencore.config.MoreSettings more() {
+        return core().more();
+    }
+
+    public Cfg menuCfg() {
+        return core().menuCfg();
+    }
+
+    public boolean denyInCombat(Player p) {
+        return core().denyInCombat(p);
+    }
+}
