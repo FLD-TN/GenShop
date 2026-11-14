@@ -29,7 +29,14 @@ import java.util.function.Function;
  */
 public final class CosmeticShopTab implements MenuTab {
 
-    private static final int[] SLOTS = {21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43};
+    /** cosmetic-shop.layout (content 5 x 7): M bar under the categories, O items, < > pages. */
+    private com.dex.gencore.gui.Layout layout() {
+        return com.dex.gencore.gui.Layout.tab(gui(), "cosmetic-shop");
+    }
+
+    private int perPage() {
+        return Math.max(1, layout().count('O'));
+    }
 
 
     private final GenShopPlugin plugin;
@@ -117,7 +124,7 @@ public final class CosmeticShopTab implements MenuTab {
     @Override
     public String title(Player viewer) {
         String c = current(viewer);
-        int pc = Math.max(1, (entries(viewer).size() + SLOTS.length - 1) / SLOTS.length);
+        int pc = Math.max(1, (entries(viewer).size() + perPage() - 1) / perPage());
         int page = Math.min(pages.getOrDefault(viewer.getUniqueId(), 0), pc - 1) + 1;
         return Text.fill(gui().str("cosmetic-shop.title", "Cosmetics | %category% (%page%/%pages%)"),
                 "category", c == null ? "" : categoryTitle(c, viewer),
@@ -140,9 +147,9 @@ public final class CosmeticShopTab implements MenuTab {
         UUID u = viewer.getUniqueId();
         String cur = current(viewer);
         Cfg cats = gui().section("cosmetic-shop.categories");
-        for (int s = 11; s <= 17; s++) {
-            pane.slot(s, Icons.filler(Material.GRAY_STAINED_GLASS_PANE), null);
-        }
+        var l = layout();
+        int[] slots = l.all('O');
+        for (int s : l.all('M')) pane.content(s, Icons.filler(Material.GRAY_STAINED_GLASS_PANE), null);
         if (cats != null) {
             for (String c : categories()) {
                 int slot = cats.integer(c + ".slot", 2);
@@ -155,12 +162,12 @@ public final class CosmeticShopTab implements MenuTab {
             }
         }
         List<ShopEntry> all = entries(viewer);
-        int pc = Math.max(1, (all.size() + SLOTS.length - 1) / SLOTS.length);
+        int pc = Math.max(1, (all.size() + slots.length - 1) / Math.max(1, slots.length));
         int page = Math.max(0, Math.min(pages.getOrDefault(u, 0), pc - 1));
         double off = ShopConfig.discounts
                 ? Math.max(0, Math.min(99, gui().num("cosmetic-shop.discount", 0))) : 0;
-        for (int i = 0; i < SLOTS.length; i++) {
-            int index = page * SLOTS.length + i;
+        for (int i = 0; i < slots.length; i++) {
+            int index = page * slots.length + i;
             if (index >= all.size()) break;
             ShopEntry e = all.get(index);
             boolean owned = e.owned().test(viewer);
@@ -186,7 +193,7 @@ public final class CosmeticShopTab implements MenuTab {
                     shown = copy;
                 }
             }
-            pane.slot(SLOTS[i], shown, click -> {
+            pane.content(slots[i], shown, click -> {
                 if (click != ClickType.LEFT || !forSale) return;
                 if (e.owned().test(viewer)) {
                     plugin.messages().send(viewer, "cosmetic-shop-owned");
@@ -204,11 +211,11 @@ public final class CosmeticShopTab implements MenuTab {
                 });
             });
         }
-        if (page > 0) pane.slot(29, Icons.of(gui(), "cosmetic-shop.prev", Material.ARROW), click -> {
+        if (page > 0) pane.content(l.slot('<'), Icons.of(gui(), "cosmetic-shop.prev", Material.ARROW), click -> {
             pages.put(u, page - 1);
             pane.redraw();
         });
-        if (page + 1 < pc) pane.slot(35, Icons.of(gui(), "cosmetic-shop.next", Material.ARROW), click -> {
+        if (page + 1 < pc) pane.content(l.slot('>'), Icons.of(gui(), "cosmetic-shop.next", Material.ARROW), click -> {
             pages.put(u, page + 1);
             pane.redraw();
         });

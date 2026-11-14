@@ -208,7 +208,7 @@ public final class XuShopTab implements MenuTab {
 
         @Override
         protected int rows() {
-            return 6;
+            return com.dex.gencore.gui.Layout.menu(gui(), "xushop.rank.contents").rows(6);
         }
 
         @Override
@@ -219,19 +219,21 @@ public final class XuShopTab implements MenuTab {
 
         @Override
         protected void draw() {
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "xushop.rank.contents");
+            int[] cells = l.all('O');
             int slot = 0;
             for (String kit : entry.list("preview-kits")) {
                 var k = com.dex.gencore.api.GenMenuApi.kitPreview(kit);
                 if (k == null) continue;
                 if (slot % 9 != 0) slot = (slot / 9 + 1) * 9;
-                if (slot >= 45) break;
-                set(slot++, Icons.of(k.icon(), k.name(), gui().list("xushop.rank.kit-header-lore")), null);
+                if (slot >= cells.length) break;
+                set(cells[slot++], Icons.of(k.icon(), k.name(), gui().list("xushop.rank.kit-header-lore")), null);
                 for (ItemStack it : k.items()) {
-                    if (slot >= 45) break;
-                    set(slot++, it, null);
+                    if (slot >= cells.length) break;
+                    set(cells[slot++], it, null);
                 }
             }
-            set(49, Icons.of(gui(), "xushop.rank.back", Material.ARROW),
+            set(l.slot('B'), Icons.of(gui(), "xushop.rank.back", Material.ARROW),
                     click -> plugin.menus().openTab(viewer, "xushop:" + category));
         }
     }

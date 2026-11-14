@@ -303,7 +303,7 @@ final class ShopTab implements MenuTab {
 
         @Override
         protected int rows() {
-            return 4;
+            return com.dex.gencore.gui.Layout.menu(gui(), "shop.quantity").rows(4);
         }
 
         @Override
@@ -327,19 +327,20 @@ final class ShopTab implements MenuTab {
         @Override
         protected void draw() {
             int week = plugin.week().week();
-            set(13, item(cat, offer, week, qty), null);
-            if (qty > 1) set(9, pane("set-1", Material.RED_STAINED_GLASS_PANE, 1), click -> change(1));
-            if (qty > 10) set(10, pane("minus-10", Material.RED_STAINED_GLASS_PANE, 10), click -> change(qty - 10));
-            if (qty > 1) set(11, pane("minus-1", Material.RED_STAINED_GLASS_PANE, 1), click -> change(qty - 1));
-            if (qty < MAX) set(15, pane("plus-1", Material.LIME_STAINED_GLASS_PANE, 1), click -> change(qty + 1));
-            if (qty + 10 <= MAX) set(16, pane("plus-10", Material.LIME_STAINED_GLASS_PANE, 10), click -> change(qty + 10));
-            if (qty < MAX) set(17, pane("set-64", Material.LIME_STAINED_GLASS_PANE, 64), click -> change(MAX));
+            var l = com.dex.gencore.gui.Layout.menu(gui(), "shop.quantity");
+            set(l.slot('I'), item(cat, offer, week, qty), null);
+            if (qty > 1) set(l.slot('A'), pane("set-1", Material.RED_STAINED_GLASS_PANE, 1), click -> change(1));
+            if (qty > 10) set(l.slot('B'), pane("minus-10", Material.RED_STAINED_GLASS_PANE, 10), click -> change(qty - 10));
+            if (qty > 1) set(l.slot('C'), pane("minus-1", Material.RED_STAINED_GLASS_PANE, 1), click -> change(qty - 1));
+            if (qty < MAX) set(l.slot('D'), pane("plus-1", Material.LIME_STAINED_GLASS_PANE, 1), click -> change(qty + 1));
+            if (qty + 10 <= MAX) set(l.slot('E'), pane("plus-10", Material.LIME_STAINED_GLASS_PANE, 10), click -> change(qty + 10));
+            if (qty < MAX) set(l.slot('F'), pane("set-64", Material.LIME_STAINED_GLASS_PANE, 64), click -> change(MAX));
             double total = plugin.shopService().price(cat, offer) * qty;
-            set(30, Icons.of(gui(), "shop.quantity.cancel", Material.RED_CONCRETE), click -> {
+            set(l.slot('N'), Icons.of(gui(), "shop.quantity.cancel", Material.RED_CONCRETE), click -> {
                 plugin.sounds().click(viewer);
                 plugin.menus().openTab(viewer, id());
             });
-            set(32, Icons.of(gui(), "shop.quantity.confirm", Material.LIME_CONCRETE,
+            set(l.slot('Y'), Icons.of(gui(), "shop.quantity.confirm", Material.LIME_CONCRETE,
                     "total", Numbers.money(total)), click -> confirm());
         }
 

@@ -66,6 +66,12 @@ shop:
     - '&7and your Team members.'
   # Menu chọn số lượng khi mua (Pika "Buying: ..."), các tab ở menu.yml quantity-tabs
   quantity:
+    # A đặt 1, B -10, C -1, I món đồ, D +1, E +10, F đặt 64, N huỷ, Y mua
+    layout:
+      - '.........'
+      - 'ABC.I.DEF'
+      - '.........'
+      - '...N.Y...'
     title: 'Buying: %item%'
     # %total%
     total-line: '&e▸ Total Price: %total%'
@@ -148,6 +154,15 @@ xushop:
       - '&a✔ You already own this!'
   # Rank (Pika): %price% %base% %off%
   rank:
+    contents:
+      # Xem đồ trong rank: O đồ (mỗi kit xuống hàng), B quay lại
+      layout:
+        - 'OOOOOOOOO'
+        - 'OOOOOOOOO'
+        - 'OOOOOOOOO'
+        - 'OOOOOOOOO'
+        - 'OOOOOOOOO'
+        - '....B....'
     price-lines:
       - '&e⬩ &fPrice: &e%price% Xu'
       - ''
@@ -173,6 +188,13 @@ xushop:
 # Goldshop > Cosmetics (Pika). Món do GenCosmetic / GenColor đưa vào; giá trả = giá trong plugin đó,
 # giá gạch = giá chia (100 - discount)% (Pika: 350 > 210, giảm 40%). Món đã sở hữu không mua lại được.
 cosmetic-shop:
+  # Tab (7 chữ / hàng, 5 hàng): M vạch dưới các mục (mục: categories.<id>.slot), O món, < > trang
+  layout:
+    - '.......'
+    - 'MMMMMMM'
+    - '.OOOOO.'
+    - '<OOOOO>'
+    - '.OOOOO.'
   title: 'Cosmetics | %category% (%page%/%pages%)'
   # % giảm (chỉ khi config.yml discounts.enabled: true)
   discount: 0
@@ -267,6 +289,15 @@ cosmetic-shop:
 
 # ------------------------------------------------------------------ 0.3.0: tab mới kiểu Pika (chữ tạm tiếng Anh)
 soul-shop:
+  all:
+    # Menu "All Items": O món, < > trang, B quay lại
+    layout:
+      - '.........'
+      - '.OOOOOOO.'
+      - '.OOOOOOO.'
+      - '.OOOOOOO.'
+      - '.OOOOOOO.'
+      - '...<B>...'
   title: 'Souls Shop'
   all-title: 'All Items'
   # %souls%

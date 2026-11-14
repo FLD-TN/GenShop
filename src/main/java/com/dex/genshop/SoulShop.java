@@ -219,8 +219,10 @@ public final class SoulShop {
 
     /** Pika "All Items": every item the shop can show (read only), 28 per page; the bed goes back. */
     private final class AllItems extends com.dex.gencore.gui.Gui {
-        private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25,
-                28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
+        /** soul-shop.all.layout: O items, < > pages, B back. */
+        private com.dex.gencore.gui.Layout l() {
+            return com.dex.gencore.gui.Layout.menu(plugin.gui(), "soul-shop.all");
+        }
         private int page;
 
         AllItems(Player viewer, int page) {
@@ -230,7 +232,7 @@ public final class SoulShop {
 
         @Override
         protected int rows() {
-            return 6;
+            return l().rows(6);
         }
 
         @Override
@@ -241,17 +243,23 @@ public final class SoulShop {
         @Override
         protected void draw() {
             List<String> ids = cfg().keys("items");
+            var l = l();
+            int[] cells = l.all('O');
+            int per = Math.max(1, cells.length);
             int i = 0;
-            for (String id : Paging.page(ids, page, SLOTS.length)) set(SLOTS[i++], item(viewer.getUniqueId(), id, false), null);
-            if (page > 0) set(48, Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
+            for (String id : Paging.page(ids, page, per)) {
+                if (i >= cells.length) break;
+                set(cells[i++], item(viewer.getUniqueId(), id, false), null);
+            }
+            if (page > 0) set(l.slot('<'), Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
                 page--;
                 refresh();
             });
-            if ((page + 1) * SLOTS.length < ids.size()) set(50, Icons.of(plugin.gui(), "menu.next", Material.ARROW), click -> {
+            if ((page + 1) * per < ids.size()) set(l.slot('>'), Icons.of(plugin.gui(), "menu.next", Material.ARROW), click -> {
                 page++;
                 refresh();
             });
-            set(49, Icons.of(plugin.gui(), "soul-shop.all-back", Material.RED_BED),
+            set(l.slot('B'), Icons.of(plugin.gui(), "soul-shop.all-back", Material.RED_BED),
                     click -> plugin.menus().openTab(viewer, "soul-shop"));
         }
     }
