@@ -220,7 +220,7 @@ categories:
         - ''
         - '&7Mọi rank và quyền lợi là vĩnh viễn.'
         - ''
-        - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
+        - '&e▸ Chuột trái vào một mục để bắt đầu'
     entries:
       generator:
         name: '&6&lGenerator GKit Voucher'
@@ -493,7 +493,7 @@ categories:
         - ''
         - '&7Mọi rank và quyền lợi là vĩnh viễn.'
         - ''
-        - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
+        - '&e▸ Chuột trái vào một mục để bắt đầu'
     entries:
       premium-level:
         name: '&b&lPremium Level Pass'
