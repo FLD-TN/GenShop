@@ -3,7 +3,7 @@
 #       ITEMS = các món trong entries
 # discount: giảm giá theo tuần, {tuần: % giảm}. Tuần không có trong bảng dùng mức của tuần gần nhất phía trước.
 #   Ví dụ {1: 0, 2: 10, 4: 30} = tuần 1 giá gốc, tuần 2-3 giảm 10%, từ tuần 4 giảm 30%.
-# entries (ITEMS): kind = CORE / BEACON_PERSONAL / BEACON_CLAN / ITEM (vanilla) / GENERATOR / PICKAXE / PROTECTION
+# entries (ITEMS): kind = CORE / BEACON_PERSONAL / ITEM (vanilla) / GENERATOR / PICKAXE / PROTECTION
 #   ITEM: material, amount (mỗi lần mua), price, name (tuỳ chọn), lore, enchants {sharpness: 2}, unlock-week
 #   Vật phẩm không có ở bản Minecraft đang chạy sẽ bị bỏ qua (xem console).
 
@@ -27,7 +27,6 @@ categories:
     entries:
       core: { kind: CORE, accent: '&#E02A2A' }
       beacon-personal: { kind: BEACON_PERSONAL, accent: '&#6F8BFF' }
-      beacon-clan: { kind: BEACON_CLAN, accent: '&#3DDC84' }
       hopper: { kind: ITEM, material: HOPPER, amount: 1, price: 500 }
       chest: { kind: ITEM, material: CHEST, amount: 1, price: 100 }
       ladder: { kind: ITEM, material: LADDER, amount: 1, price: 3 }

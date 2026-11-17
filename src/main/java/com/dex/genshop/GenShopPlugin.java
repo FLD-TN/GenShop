@@ -115,8 +115,8 @@ public final class GenShopPlugin extends JavaPlugin {
         var cat = shop.category(gui.str("library-potion-category", "potions"));
         if (cat == null) return out;
         for (var o : shopService.offers(cat)) {
-            ItemStack it = o.make().apply(1);
-            out.add(Icons.withLore(it, o.name() == null ? Text.plain(it.getType().name()) : o.name(), o.info()));
+            // the same name and lore as in the shop (Combat Menu > Potions), %color% filled
+            out.add(Icons.withLore(o.make().apply(1), ShopTab.shownName(this, cat, o), ShopTab.infoLore(this, cat, o)));
         }
         return out;
     }

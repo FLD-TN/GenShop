@@ -68,7 +68,7 @@ public final class ShopService {
                     List<String> info = Text.fill(plugin.gui().list("shop.generator-info"),
                             "income", Numbers.money(g.income()), "durability", g.durability(),
                             "drop_value", Numbers.money(plugin.items().dropValue(g)));
-                    out.add(new Offer(g.id(), g.name(), gui("shop.label-generator", "Máy gens"), g.block(), 1,
+                    out.add(new Offer(g.id(), g.name(), gui("shop.label-generator", "Generators"), g.block(), 1,
                             g.price(), g.unlockWeek(), 1, n -> plugin.items().generator(g, g.durability()), info));
                 }
             }
@@ -122,13 +122,11 @@ public final class ShopService {
                     gui("shop.label-utility", "Tiện ích"), plugin.settings().personalBeaconMaterial(), 1,
                     plugin.settings().personalBeaconPrice(), e.unlockWeek(), 1, n -> plugin.items().personalBeacon(),
                     plugin.gui().list("shop.beacon-personal-info"));
-            case BEACON_CLAN -> new Offer(e.id(), plugin.items().clanBeaconName(),
-                    gui("shop.label-utility", "Tiện ích"), plugin.settings().clanBeaconMaterial(), 1,
-                    plugin.settings().clanBeaconPrice(), e.unlockWeek(), 1, n -> plugin.items().clanBeacon(),
-                    plugin.gui().list("shop.beacon-clan-info"));
+            // team respawn beacon removed (18/11): an old shop.yml entry shows nothing
+            case BEACON_CLAN -> null;
             case GENERATOR -> {
                 Types.Generator g = plugin.types().generator(e.id());
-                yield g == null ? null : new Offer(g.id(), g.name(), gui("shop.label-generator", "Máy gens"), g.block(),
+                yield g == null ? null : new Offer(g.id(), g.name(), gui("shop.label-generator", "Generators"), g.block(),
                         1, e.price() > 0 ? e.price() : g.price(), g.unlockWeek(), 1,
                         n -> plugin.items().generator(g, g.durability()), List.of());
             }

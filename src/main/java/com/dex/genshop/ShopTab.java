@@ -60,7 +60,7 @@ final class ShopTab implements MenuTab {
                     "percent", Numbers.format(off)));
         }
         lore.add("");
-        lore.add(gui().str("shop.tab-open", "&#FFD24C▸ &eChuột trái để mở"));
+        lore.add(gui().str("shop.tab-open", "&8[&#7CFC9AChuột trái để mở&8]"));
         return Icons.of(category.icon(), category.name(), lore);
     }
 
@@ -160,19 +160,52 @@ final class ShopTab implements MenuTab {
 
     /** Bullet colour: the entry's accent, else the tier colour of the item. */
     private String accent(ShopConfig.Category category, ShopService.Offer o) {
+        return accent(plugin, category, o);
+    }
+
+    /** The name the shop shows: the configured one, else the item name in its tier colour (Pika). */
+    static String shownName(GenShopPlugin plugin, ShopConfig.Category category, ShopService.Offer o) {
+        return o.name() != null ? o.name() : accent(plugin, category, o) + com.dex.gencore.util.Tiers.pretty(o.icon());
+    }
+
+    /**
+     * The shop lore of an item without price, week and click lines (Item Library shows the same item the shop sells):
+     * label, then the entry lines with {@code %color%} filled, then the amount.
+     */
+    static List<String> infoLore(GenShopPlugin plugin, ShopConfig.Category category, ShopService.Offer o) {
+        Cfg gui = plugin.gui();
+        String color = accent(plugin, category, o);
+        List<String> lore = new ArrayList<>();
+        if (!o.label().equalsIgnoreCase("none")) {
+            lore.add(Text.fill(gui.str("shop.label-line", "&7%label%"), "label", o.label()));
+            lore.add("");
+        }
+        String header = gui.str("shop.info-header", "");
+        if (!header.isBlank()) lore.add(header);
+        for (String line : o.info()) {
+            if (!line.trim().equals("{cost}")) lore.add(Text.fill(line, "color", color));
+        }
+        if (o.amount() > 1) lore.add(Text.fill(gui.str("shop.amount-line", "&7⬩ Số lượng: &fx%amount%"),
+                "amount", o.amount(), "color", color));
+        while (!lore.isEmpty() && lore.get(lore.size() - 1).isBlank()) lore.remove(lore.size() - 1);
+        return lore;
+    }
+
+    static String accent(GenShopPlugin plugin, ShopConfig.Category category, ShopService.Offer o) {
+        Cfg gui = plugin.gui();
         for (ShopConfig.Entry e : category.entries()) {
             if (e.id().equals(o.id()) && !e.accent().isBlank()) return e.accent();
         }
         // Pika: grey bullets on protection blocks
         if (category.type() == ShopConfig.CategoryType.PROTECTION) {
-            String a = gui().str("shop.protection-accent", "");
+            String a = gui.str("shop.protection-accent", "");
             if (!a.isBlank()) return a;
         }
         if (com.dex.gencore.util.Tiers.of(o.icon()) == null && o.name() != null
                 && o.name().matches("(?i)^&#[0-9a-f]{6}.*")) {
             return o.name().substring(0, 8); // turrets, generators...: the colour of their name
         }
-        return com.dex.gencore.util.Tiers.color(gui(), o.icon());
+        return com.dex.gencore.util.Tiers.color(gui, o.icon());
     }
 
     private ItemStack item(ShopConfig.Category category, ShopService.Offer o, int week) {
@@ -223,9 +256,9 @@ final class ShopTab implements MenuTab {
             lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),
                     "week", o.unlockWeek()));
         } else {
-            lore.add(gui().str("shop.click-buy", "&#FFD24C▸ &eChuột trái để mua"));
+            lore.add(gui().str("shop.click-buy", "&8[&#7CFC9AChuột trái để mua&8]"));
             if (o.maxStack() > 1) lore.add(Text.fill(gui().str("shop.click-buy-stack",
-                    "&#FFD24C▸ &eShift + chuột trái để mua %stack%"), "stack", o.maxStack() * o.amount()));
+                    "&8[&#7FDBFFShift + chuột trái để mua %stack%&8]"), "stack", o.maxStack() * o.amount()));
         }
         // no name in the config: the item name in its tier colour (Pika)
         String name = o.name() != null ? o.name()

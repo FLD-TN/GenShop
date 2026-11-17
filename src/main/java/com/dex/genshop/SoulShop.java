@@ -178,7 +178,7 @@ public final class SoulShop {
         if (buyable) {
             lore.add("");
             lore.add(plugin.gui().str(left == 0 ? "soul-shop.sold-out" : "soul-shop.click-buy",
-                    left == 0 ? "&#FF6B6B✘ Hôm nay đã bán hết" : "&#FFD24C▸ &eChuột trái để mua"));
+                    left == 0 ? "&#FF6B6B✘ Hôm nay đã bán hết" : "&8[&#7CFC9AChuột trái để mua&8]"));
         }
         return Icons.withLore(base, e == null ? id : e.str("name", null), lore);
     }
