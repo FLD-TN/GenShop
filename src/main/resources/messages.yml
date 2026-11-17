@@ -1,4 +1,6 @@
 # GenShop - messages.yml
+# Prefix trước mỗi tin nhắn chat (mặc định giống prefix GenPvP của GenCore). '' = không có prefix
+prefix: '&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) '
 
 cosmetic-shop-bought: '&#7CFC9A✔ Đã mua %item% &7với giá &e%price% Xu &7- dùng trong menu Cosmetics'
 cosmetic-shop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này rồi'
