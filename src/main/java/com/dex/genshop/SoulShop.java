@@ -131,7 +131,7 @@ public final class SoulShop {
 
             @Override
             public String title(Player viewer) {
-                return plugin.gui().str("soul-shop.title", "Souls Shop");
+                return plugin.gui().str("soul-shop.title", "Soul Shop");
             }
 
             @Override
@@ -152,7 +152,7 @@ public final class SoulShop {
                         if (click != ClickType.LEFT) return;
                         Cfg e = cfg().section("items." + id);
                         pane.confirm("buy", e == null ? id : e.str("name", id),
-                                "&#FF6E8A" + Numbers.grouped(e == null ? 0 : e.longValue("price", 0)) + " Souls",
+                                "&#FF6E8A" + Numbers.grouped(e == null ? 0 : e.longValue("price", 0)) + " Soul",
                                 () -> buy(viewer, id, pane));
                     });
                 }
@@ -173,12 +173,12 @@ public final class SoulShop {
         int left = left(viewer, id);
         lore.addAll(Text.fill(plugin.gui().list("soul-shop.item-lore"),
                 "price", Numbers.grouped(e == null ? 0 : e.longValue("price", 0))));
-        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00⬩ &fStock: &6%left% Left"),
+        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00⬩ &fCòn lại: &6%left%"),
                 "left", left));
         if (buyable) {
             lore.add("");
             lore.add(plugin.gui().str(left == 0 ? "soul-shop.sold-out" : "soul-shop.click-buy",
-                    left == 0 ? "&cSold out for today!" : "&#FFD24C▸ &eClick to purchase"));
+                    left == 0 ? "&#FF6B6B✘ Hôm nay đã bán hết" : "&8[&#7CFC9AChuột trái để mua&8]"));
         }
         return Icons.withLore(base, e == null ? id : e.str("name", null), lore);
     }
@@ -217,7 +217,7 @@ public final class SoulShop {
         pane.redraw();
     }
 
-    /** Pika "All Items": every item the shop can show (read only), 28 per page; the bed goes back. */
+    /** Pika "Tất cả vật phẩm": every item the shop can show (read only), 28 per page; the bed goes back. */
     private final class AllItems extends com.dex.gencore.gui.Gui {
         /** soul-shop.all.layout: O items, < > pages, B back. */
         private com.dex.gencore.gui.Layout l() {
@@ -237,7 +237,7 @@ public final class SoulShop {
 
         @Override
         protected String title() {
-            return plugin.gui().str("soul-shop.all-title", "All Items");
+            return plugin.gui().str("soul-shop.all-title", "Tất cả vật phẩm");
         }
 
         @Override

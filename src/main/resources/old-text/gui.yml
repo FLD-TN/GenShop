@@ -1,0 +1,270 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+shop:
+  tab-discount: '&a-%percent%% this week'
+  tab-open: '&eClick to open'
+  label-generator: Generator
+  label-tool: Tool
+  label-protection: Protection Block
+  label-utility: Item
+  label-item: Item
+  label-turret: Turret Information
+  enemy: Enemy
+  enemies: Enemies
+  amount-line: '%color%⬩ &fAmount: &ax%amount%'
+  price: '%color%⬩ &fCost: &a%price%'
+  price-discount: '%color%⬩ &fCost: &c&m%base%&r &a%price%'
+  week-line: '%color%⬩ &fRequired Week: &dWeek %week%'
+  week-lines:
+  - ''
+  - '&fRequirements:'
+  - '&7⬩ &fMap Week #%week%'
+  locked: '&cRequires Map Week #%week%'
+  click-buy: '&#FFD24C▸ &eClick to purchase'
+  click-buy-stack: '&#FFD24C▸ &eShift Click to purchase %stack%'
+  generator-info:
+  - '%color%⬩ &fGenerates: &a%income% / sec'
+  - '%color%⬩ &fDurability: &e%durability%/%durability%'
+  pickaxe-info:
+  - '{cost}'
+  - '%color%⬩ &fDurability: &c%durability%'
+  - ''
+  - '&7Can break generators'
+  - '&7up-to %max% tier.'
+  pickaxe-info-all:
+  - '{cost}'
+  - '%color%⬩ &fDurability: &c%durability%'
+  - ''
+  - '&7Can break all generators.'
+  turret-info:
+  - '%color%⬩ &fHealth: &#FF5555%health% ❤'
+  - '%color%⬩ &fShoot Delay: &#55AAFF%delay%s'
+  - '%color%⬩ &fTargets: &#FF55FF%targets% %enemies%'
+  - ''
+  - '{cost}'
+  protection-info:
+  - '%color%⬩ &fDurability: &#FF5555%hits%'
+  - '{cost}'
+  protection-access:
+  - ''
+  - '&7Only accessible to yourself'
+  - '&7and your Team members.'
+  quantity:
+    title: 'Buying: %item%'
+    total-line: '&e▸ Total Price: %total%'
+    set-64: '&a&lSet to 64'
+    set-1: '&c&lSet to 1'
+    cancel:
+      name: '&c&lCancel'
+    confirm:
+      name: '&a&lConfirm'
+      lore:
+      - ''
+      - '&fPrice: %total%'
+  core-info:
+  - '&fClaim a chunk cube (16x16x16)'
+  - '&ffor your &#FF55FFTeam&f, allowing you to'
+  - '&fplace generators and build'
+  - '&fyour base!'
+  - ''
+  - '{cost}'
+  beacon-personal-info:
+  - '&fSet your respawn point to'
+  - '&fthis location.'
+  - ''
+  - '&fYou will respawn at the'
+  - '&fbeacon location when you die.'
+  - ''
+  - '{cost}'
+  beacon-clan-info:
+  - '&fSet your &#3DDC84Team &frespawn'
+  - '&fpoint to this location.'
+  - ''
+  - '&fAll team members will respawn'
+  - '&fat the beacon location when they die.'
+  - ''
+  - '{cost}'
+  balance:
+    name: '&eBalance: &a%balance%'
+    lore:
+    - '&7Week: &d%week%'
+    - '&7Discount: &a%discount%%'
+xushop:
+  balance:
+    lore:
+    - ''
+    - '&e&lXu Balance: &f%xu%'
+    - ''
+    - '&aUse Xu to buy &franks&a, &cupgrades&a,'
+    - '&bmore perks &aand cosmetics.'
+  click-buy: '&#FFD24C▸ &eClick to purchase'
+  voucher:
+    price-lines:
+    - '&e⬩ &fPrice: &e%price% Xu'
+    - ''
+    price-discount-lines:
+    - '&e⬩ &fPrice: &c&m%base% Xu&r &e%price% Xu'
+    - '&7%off%% OFF'
+    - ''
+    click-lines:
+    - '&e▸ Click to purchase this item.'
+    owned-lines:
+    - '&a✔ You already own this!'
+  rank:
+    price-lines:
+    - '&e⬩ &fPrice: &e%price% Xu'
+    - ''
+    price-discount-lines:
+    - '&e⬩ &fPrice: &c&m%base% Xu&r &e%price% Xu'
+    - '&7%off%% OFF'
+    - ''
+    click-lines:
+    - '&#FFD24C▸ &eLeft Click to purchase this item.'
+    - '&#FFD24C▸ &eRight Click to view rank contents'
+    owned-lines:
+    - '&aYou own this rank!'
+    - '&#FFD24C▸ &eRight Click to view rank contents'
+    contents-title: '%name% Contents'
+    kit-header-lore:
+    - '&7Items of this kit:'
+    back:
+      name: '&cBack'
+      lore:
+      - '&7Back to Ranks'
+cosmetic-shop:
+  title: Cosmetics | %category% (%page%/%pages%)
+  tab:
+    name: '&d&lCosmetics'
+    lore:
+    - ''
+    - '&fPersonalize your look with tags,'
+    - '&fchat colors, glows and more.'
+    - ''
+    - '&dAvailable Cosmetics:'
+    - ' &7⬩ &eTags'
+    - ' &7⬩ &aChat & Nick Colors'
+    - ' &7⬩ &bGlow Colors'
+    - ' &7⬩ &cKill & Join Messages'
+    - ''
+    - '&e▸ Click to browse Cosmetics!'
+  categories:
+    tags:
+      title: Tags
+      name: '&#FFAA00Tags'
+      lore:
+      - ''
+      - '&e▸ Click to view'
+    chat-color:
+      title: Chat Colors
+      name: '&#55FFFFChat Colors'
+      lore:
+      - ''
+      - '&e▸ Click to view'
+    nick-color:
+      title: Nickname Colors
+      name: '&#7CFC9ANickname Colors'
+      lore:
+      - ''
+      - '&e▸ Click to view'
+    glow:
+      title: Glow Color
+      name: '&#FFD24CGlow Color'
+      lore:
+      - ''
+      - '&e▸ Click to view'
+    kill-messages:
+      title: Kill Messages
+      name: '&#FF5555Kill Messages'
+      lore:
+      - ''
+      - '&e▸ Click to view'
+    join-messages:
+      title: Join Messages
+      name: '&#FF5555Join Messages'
+      lore:
+      - ''
+      - '&e▸ Click to view'
+  not-for-sale-lines:
+  - ''
+  - '&cCurrently not for sale.'
+  price-lines:
+  - ''
+  - '&7▪ &fPrice: &e%price% Xu'
+  - ''
+  price-discount-lines:
+  - ''
+  - '&7▪ &fPrice: &c&m%base% Xu&r &e%price% Xu'
+  - '&7%off%% OFF'
+  - ''
+  click-lines:
+  - '&e▸ Click to purchase this item.'
+  owned-lines:
+  - '&a✔ You already own this!'
+  prev:
+    name: '&a&lPrevious Page &f<-'
+  next:
+    name: '&a&lNext Page &f->'
+  info:
+    name: '&e&lInformation'
+    lore:
+    - ''
+    - '&fEverything bought here is yours'
+    - '&fforever. Equip it in the'
+    - '&dCosmetics Menu&f.'
+soul-shop:
+  title: Souls Shop
+  all-title: All Items
+  tab:
+    lore:
+    - '&fSpend your souls earned from kills'
+    - '&fon exclusive items and rewards.'
+    - ''
+    - '&#B57BFFYour Souls: &f%souls%'
+    - ''
+    - '&#FF6EC7Features:'
+    - '&#FFD24C⬩ &fExclusive Soul Items'
+    - '&#FFD24C⬩ &fRare Rewards'
+    - '&#FFD24C⬩ &fLimited Offers'
+    - ''
+    - '&eClick to open the soul shop'
+  item-lore:
+  - ''
+  - '&#FFAA00⬩ &fBuy Price: &#FF6E8A%price% Souls'
+  stock-line: '&#FFAA00⬩ &fStock: &6%left% Left'
+  click-buy: '&#FFD24C▸ &eClick to purchase'
+  sold-out: '&cSold out for today!'
+  view-all:
+    name: '&#7CFC9AView All Items'
+    lore:
+    - ''
+    - '&fBrowse every item that can show up'
+    - '&fin the shop: rotating specials,'
+    - '&flimited offers and future items.'
+    - ''
+    - '&fUse it to plan ahead and see what'
+    - '&fyou could get in the coming days.'
+    - ''
+    - '&#FFD24C▸ &eClick to view all items'
+  all-back:
+    name: '&cBack'
+    lore:
+    - '&7Back to the Souls Shop'
+  info:
+    name: '&#7CFC9ASoul Shop Information'
+    lore:
+    - ''
+    - '&fThe &#FF6E8ASouls &fshop of GenPvP. Buy special'
+    - '&fitems with &#FF6E8ASouls &fearned in the'
+    - '&fOutpost world.'
+    - ''
+    - '&#FF6E8AHow to get souls?'
+    - '&#FF6E8A⬩ &fKill mini-mobs spawned around the'
+    - '&f  Outpost world'
+    - '&#FF6E8A⬩ &fEvery mini-mob kill gives &#FF6E8A+1 Soul'
+    - '&#FF6E8A⬩ &fBoss kills give &#FF6E8A+25 Souls'
+    - ''
+    - '&#FF6E8AShop Info:'
+    - '&#FF6E8A⬩ &f%size% rotating items'
+    - '&#FF6E8A⬩ &fThe shop rotates every &#FF6E8A24 hours'
+    - ''
+    - '&fRefreshes in: &#FF6E8A%refresh%'
+    - '&fYour Souls: &#FF6E8A%souls%'

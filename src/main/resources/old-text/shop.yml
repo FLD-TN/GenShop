@@ -1,0 +1,240 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+categories:
+  combat:
+    name: '&#FF5555Combat & Tools'
+    description:
+    - '&fArmor, weapons and supplies'
+    entries:
+      leather-helmet:
+        label: Armor
+      chainmail-helmet:
+        label: Armor
+      copper-helmet:
+        label: Armor
+      golden-helmet:
+        label: Armor
+      iron-helmet:
+        label: Armor
+      diamond-helmet:
+        label: Armor
+      netherite-helmet:
+        label: Armor
+      leather-chestplate:
+        label: Armor
+      chainmail-chestplate:
+        label: Armor
+      copper-chestplate:
+        label: Armor
+      golden-chestplate:
+        label: Armor
+      iron-chestplate:
+        label: Armor
+      diamond-chestplate:
+        label: Armor
+      netherite-chestplate:
+        label: Armor
+      leather-leggings:
+        label: Armor
+      chainmail-leggings:
+        label: Armor
+      copper-leggings:
+        label: Armor
+      golden-leggings:
+        label: Armor
+      iron-leggings:
+        label: Armor
+      diamond-leggings:
+        label: Armor
+      netherite-leggings:
+        label: Armor
+      leather-boots:
+        label: Armor
+      chainmail-boots:
+        label: Armor
+      copper-boots:
+        label: Armor
+      golden-boots:
+        label: Armor
+      iron-boots:
+        label: Armor
+      diamond-boots:
+        label: Armor
+      netherite-boots:
+        label: Armor
+      wooden-sword:
+        label: Weapon
+      stone-sword:
+        label: Weapon
+      copper-sword:
+        label: Weapon
+      golden-sword:
+        label: Weapon
+      iron-sword:
+        label: Weapon
+      diamond-sword:
+        label: Weapon
+      netherite-sword:
+        label: Weapon
+      wooden-axe:
+        label: Weapon
+      stone-axe:
+        label: Weapon
+      copper-axe:
+        label: Weapon
+      golden-axe:
+        label: Weapon
+      iron-axe:
+        label: Weapon
+      diamond-axe:
+        label: Weapon
+      netherite-axe:
+        label: Weapon
+      wooden-spear:
+        label: Weapon
+      stone-spear:
+        label: Weapon
+      copper-spear:
+        label: Weapon
+      golden-spear:
+        label: Weapon
+      iron-spear:
+        label: Weapon
+      diamond-spear:
+        label: Weapon
+      netherite-spear:
+        label: Weapon
+      shield:
+        label: Item
+      wind-charge:
+        label: Item
+      steak:
+        label: Food
+      golden-apple:
+        label: Food
+      bow:
+        label: Weapon
+      crossbow:
+        label: Item
+      arrow:
+        label: Item
+      spyglass:
+        label: Item
+      fishing-rod:
+        label: Item
+      firework-1:
+        label: Item
+        lore:
+        - '{cost}'
+        - '&#6FA8DC⬩ &fDuration: &a1'
+      firework-2:
+        label: Item
+        lore:
+        - '{cost}'
+        - '&#6FA8DC⬩ &fDuration: &a2'
+      firework-3:
+        label: Item
+        lore:
+        - '{cost}'
+        - '&#6FA8DC⬩ &fDuration: &a3'
+  potions:
+    name: '&#FF7EB6Potions'
+    description:
+    - '&fStock up on potions to gain an edge'
+    - '&fin combat and survival.'
+    entries:
+      strength:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#FF5555Strength I &7(30s)'
+        - ''
+      speed:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FFAASpeed I &7(30s)'
+        - ''
+      speed-2:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FFAASpeed II &7(30s)'
+        - ''
+      jump-boost:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FF55Jump Boost I &7(30s)'
+        - ''
+      jump-boost-2:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FF55Jump Boost II &7(30s)'
+        - ''
+      fire-resistance:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#FFAA00Fire Resistance I &7(60s)'
+        - ''
+      strength-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#FF5555Strength I &7(30s)'
+        - ''
+      speed-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FFAASpeed I &7(30s)'
+        - ''
+      speed-2-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FFAASpeed II &7(30s)'
+        - ''
+      jump-boost-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FF55Jump Boost I &7(30s)'
+        - ''
+      jump-boost-2-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#55FF55Jump Boost II &7(30s)'
+        - ''
+      fire-resistance-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#FFAA00Fire Resistance I &7(60s)'
+        - ''
+      poison-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#AA55FFPoison I &7(15s)'
+        - ''
+      invisibility-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#BFC7D5Invisibility &7(20s)'
+        - ''
+      slowness-splash:
+        label: Consumable Item
+        lore:
+        - '%color%⬩ &#FF5555Slowness I &7(15s)'
+        - ''
+      spectral-arrow:
+        label: Item
+        lore:
+        - '&#FFD24CGlowing (00:10)'
+        - ''
+      slowness-arrow:
+        lore:
+        - '&#8BAFE0Slowness (00:11)'
+        - ''
+      slow-falling-arrow:
+        lore:
+        - '&#5555FFSlow Falling (00:11)'
+        - ''
+      weakness-arrow:
+        lore:
+        - '&#FF5555Weakness (00:11)'
+        - ''
+      poison-arrow:
+        lore:
+        - '&#AA55FFPoison (00:11)'
+        - ''

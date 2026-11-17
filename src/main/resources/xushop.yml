@@ -6,7 +6,7 @@
 # Giá tạm: Pika chỉ công bố Thug 1.000 (giá gốc, không giảm), các rank khác là ước lượng.
 categories:
   ranks:
-    name: '&#FFD166Ranks'
+    name: '&#FFD166Rank'
     icon: DIAMOND
     description:
       - '&#BFC7D5Rank vĩnh viễn, giữ qua mọi mùa'
@@ -16,14 +16,14 @@ categories:
     info:
       slot: 50
       material: NETHER_STAR
-      name: '&#FFD24CRanks'
+      name: '&#FFD24CRank'
       lore:
         - ''
-        - '&fEvery rank includes the perks of'
-        - '&fthe ranks below it.'
+        - '&fMỗi rank có luôn quyền lợi'
+        - '&fcủa các rank thấp hơn.'
         - ''
-        - '&fRanks are permanent and stay'
-        - '&fthrough every season reset.'
+        - '&fRank là vĩnh viễn, giữ nguyên'
+        - '&fqua mọi lần reset mùa.'
     entries:
       hero:
         name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fRank'
@@ -34,21 +34,21 @@ categories:
         full-lore: true
         preview-kits: [hero, hero-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fvà các rank thấp hơn'
           - ''
-          - '&#2FAE4E⬩ &#2FAE4EChat Prefix &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ'
-          - '&#2FAE4E⬩ &#2FAE4EAccess to &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ&#2FAE4E Kit'
-          - '&#2FAE4E⬩ &#2FAE4E10 Generator Limit'
-          - '&#2FAE4E⬩ &#2FAE4E1 Player Vault'
+          - '&#2FAE4E⬩ &#2FAE4ETiền tố chat &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ'
+          - '&#2FAE4E⬩ &#2FAE4EMở kit &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ'
+          - '&#2FAE4E⬩ &#2FAE4ETối đa 10 máy gens'
+          - '&#2FAE4E⬩ &#2FAE4E1 rương riêng'
           - '&#2FAE4E⬩ &#2FAE4E/sell all'
-          - '&#2FAE4E⬩ &#2FAE4EJoin When Server is Full'
-          - '&#2FAE4E⬩ &#2FAE4EAFK Without Being Kicked'
+          - '&#2FAE4E⬩ &#2FAE4EVào được khi server đầy'
+          - '&#2FAE4E⬩ &#2FAE4EAFK không bị kick'
           - '&#2FAE4E⬩ &#2FAE4E/ptime'
-          - '&7And many more..'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
@@ -62,18 +62,18 @@ categories:
         full-lore: true
         preview-kits: [master, master-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &fvà các rank thấp hơn'
           - ''
-          - '&#117ED4⬩ &#117ED4Chat Prefix &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
-          - '&#117ED4⬩ &#117ED4Access to &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ&#117ED4 Kit'
-          - '&#117ED4⬩ &#117ED412 Generator Limit'
-          - '&#117ED4⬩ &#117ED42 Player Vaults'
+          - '&#117ED4⬩ &#117ED4Tiền tố chat &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
+          - '&#117ED4⬩ &#117ED4Mở kit &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
+          - '&#117ED4⬩ &#117ED4Tối đa 12 máy gens'
+          - '&#117ED4⬩ &#117ED42 rương riêng'
           - '&#117ED4⬩ &#117ED4/pweather, /tptoggle, /msgtoggle'
-          - '&7And many more..'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
@@ -87,17 +87,17 @@ categories:
         full-lore: true
         preview-kits: [legend, legend-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &fvà các rank thấp hơn'
           - ''
-          - '&#F7F861⬩ &#F7F861Chat Prefix &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
-          - '&#F7F861⬩ &#F7F861Access to &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ&#F7F861 Kit'
-          - '&#F7F861⬩ &#F7F86116 Generator Limit'
-          - '&#F7F861⬩ &#F7F8613 Player Vaults'
-          - '&7And many more..'
+          - '&#F7F861⬩ &#F7F861Tiền tố chat &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
+          - '&#F7F861⬩ &#F7F861Mở kit &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
+          - '&#F7F861⬩ &#F7F861Tối đa 16 máy gens'
+          - '&#F7F861⬩ &#F7F8613 rương riêng'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
@@ -111,17 +111,17 @@ categories:
         full-lore: true
         preview-kits: [champion, champion-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &fvà các rank thấp hơn'
           - ''
-          - '&#D3F66E⬩ &#D3F66EChat Prefix &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
-          - '&#D3F66E⬩ &#D3F66EAccess to &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ&#D3F66E Kit'
-          - '&#D3F66E⬩ &#D3F66E20 Generator Limit'
-          - '&#D3F66E⬩ &#D3F66E3 Player Vaults'
-          - '&7And many more..'
+          - '&#D3F66E⬩ &#D3F66ETiền tố chat &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
+          - '&#D3F66E⬩ &#D3F66EMở kit &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
+          - '&#D3F66E⬩ &#D3F66ETối đa 20 máy gens'
+          - '&#D3F66E⬩ &#D3F66E3 rương riêng'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
@@ -135,18 +135,18 @@ categories:
         full-lore: true
         preview-kits: [zeus, zeus-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fvà các rank thấp hơn'
           - ''
-          - '&#F5B800⬩ &#F5B800Chat Prefix &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
-          - '&#F5B800⬩ &#F5B800Access to &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls&#F5B800 Kit'
-          - '&#F5B800⬩ &#F5B80024 Generator Limit'
-          - '&#F5B800⬩ &#F5B8004 Player Vaults'
-          - '&#F5B800⬩ &#F5B800/invsee (view only)'
-          - '&7And many more..'
+          - '&#F5B800⬩ &#F5B800Tiền tố chat &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
+          - '&#F5B800⬩ &#F5B800Mở kit &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
+          - '&#F5B800⬩ &#F5B800Tối đa 24 máy gens'
+          - '&#F5B800⬩ &#F5B8004 rương riêng'
+          - '&#F5B800⬩ &#F5B800/invsee (chỉ xem)'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
@@ -160,18 +160,18 @@ categories:
         full-lore: true
         preview-kits: [ultimate, ultimate-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fvà các rank thấp hơn'
           - ''
-          - '&#FD84B5⬩ &#FD84B5Chat Prefix &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
-          - '&#FD84B5⬩ &#FD84B5Access to &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ&#FD84B5 Kit'
-          - '&#FD84B5⬩ &#FD84B528 Generator Limit'
-          - '&#FD84B5⬩ &#FD84B55 Player Vaults'
+          - '&#FD84B5⬩ &#FD84B5Tiền tố chat &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
+          - '&#FD84B5⬩ &#FD84B5Mở kit &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
+          - '&#FD84B5⬩ &#FD84B5Tối đa 28 máy gens'
+          - '&#FD84B5⬩ &#FD84B55 rương riêng'
           - '&#FD84B5⬩ &#FD84B5/sell auto'
-          - '&7And many more..'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
@@ -185,23 +185,23 @@ categories:
         full-lore: true
         preview-kits: [overlord, overlord-once]
         lore:
-          - '&fYou will get every perk from'
-          - '&fthe &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &frank and below'
+          - '&fBạn nhận mọi quyền lợi của'
+          - '&frank &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fvà các rank thấp hơn'
           - ''
-          - '&#CD6BC6⬩ &#CD6BC6Chat Prefix &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
-          - '&#CD6BC6⬩ &#CD6BC6Access to &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ&#CD6BC6 Kit'
-          - '&#CD6BC6⬩ &#CD6BC632 Generator Limit'
-          - '&#CD6BC6⬩ &#CD6BC66 Player Vaults'
-          - '&7And many more..'
+          - '&#CD6BC6⬩ &#CD6BC6Tiền tố chat &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
+          - '&#CD6BC6⬩ &#CD6BC6Mở kit &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ'
+          - '&#CD6BC6⬩ &#CD6BC6Tối đa 32 máy gens'
+          - '&#CD6BC6⬩ &#CD6BC66 rương riêng'
+          - '&7Và nhiều hơn nữa..'
           - ''
-          - '&eRight Click this item to'
-          - '&eview more rank perks!'
+          - '&eChuột phải vào món này'
+          - '&eđể xem thêm quyền lợi rank!'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% parent add overlord'
   classes:
-    name: '&a&lClasses'
+    name: '&aClass'
     icon: CHEST_MINECART
     description:
       - '&#BFC7D5GKit nhận mỗi 7 ngày ở Loadout > Classes'
@@ -211,16 +211,16 @@ categories:
     help:
       slot: 50
       material: BOOK
-      name: '&e&lWhat is this?'
+      name: '&eĐây là gì?'
       lore:
         - ''
-        - '&fBrowse categories for ranks, cosmetics,'
-        - '&fboosters and more. No Xu? Ask the staff'
-        - '&for check the server store.'
+        - '&fXem các mục rank, trang trí,'
+        - '&fbooster và hơn nữa. Chưa có Xu?'
+        - '&fHỏi staff hoặc xem store server.'
         - ''
-        - '&7All ranks and perks are permanent.'
+        - '&7Mọi rank và quyền lợi là vĩnh viễn.'
         - ''
-        - '&e▸ Click any category to begin!'
+        - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
     entries:
       generator:
         name: '&6&lGenerator GKit Voucher'
@@ -231,11 +231,11 @@ categories:
         owned-permission: 'gencore.class.generator'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Generator &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Generator&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -249,11 +249,11 @@ categories:
         owned-permission: 'gencore.class.netherite'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Netherite &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Netherite&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -267,11 +267,11 @@ categories:
         owned-permission: 'gencore.class.archer'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Archer &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Archer&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -285,11 +285,11 @@ categories:
         owned-permission: 'gencore.class.protection'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Protection &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Protection&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -303,11 +303,11 @@ categories:
         owned-permission: 'gencore.class.swordsman'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Swordsman &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Swordsman&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -321,11 +321,11 @@ categories:
         owned-permission: 'gencore.class.axeman'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Axeman &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Axeman&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -339,11 +339,11 @@ categories:
         owned-permission: 'gencore.class.fighter'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Fighter &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Fighter&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -357,11 +357,11 @@ categories:
         owned-permission: 'gencore.class.boss'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Boss &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Boss&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -375,11 +375,11 @@ categories:
         owned-permission: 'gencore.class.base'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Base &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Base&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -393,11 +393,11 @@ categories:
         owned-permission: 'gencore.class.bombs'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Bombs &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Bombs&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -411,11 +411,11 @@ categories:
         owned-permission: 'gencore.class.totems'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Totems &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Totems&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -429,11 +429,11 @@ categories:
         owned-permission: 'gencore.class.pets'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Pets &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Pets&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -447,11 +447,11 @@ categories:
         owned-permission: 'gencore.class.upgrader'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6Upgrader &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6Upgrader&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
@@ -465,35 +465,35 @@ categories:
         owned-permission: 'gencore.class.generatorplus'
         lore:
           - ''
-          - '&fUse this voucher to unlock'
-          - '&alifetime access &fto the &6GeneratorPlus &fGKit.'
+          - '&fDùng voucher này để mở'
+          - '&avĩnh viễn &fGKit &6GeneratorPlus&f.'
           - ''
-          - '&fOnce claimed, this GKit will be'
-          - '&favailable forever on your account.'
+          - '&fNhận xong, GKit này sẽ'
+          - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.generatorplus true'
   passes:
-    name: '&b&lPasses'
+    name: '&bPass'
     icon: PAPER
     description:
-      - '&#BFC7D5Premium Level Pass (GenPvP Levels)'
+      - '&#BFC7D5Premium Level Pass (cấp độ GenPvP)'
     lines: xushop.voucher
     balance-slot: 49
     help:
       slot: 50
       material: BOOK
-      name: '&e&lWhat is this?'
+      name: '&eĐây là gì?'
       lore:
         - ''
-        - '&fBrowse categories for ranks, cosmetics,'
-        - '&fboosters and more. No Xu? Ask the staff'
-        - '&for check the server store.'
+        - '&fXem các mục rank, trang trí,'
+        - '&fbooster và hơn nữa. Chưa có Xu?'
+        - '&fHỏi staff hoặc xem store server.'
         - ''
-        - '&7All ranks and perks are permanent.'
+        - '&7Mọi rank và quyền lợi là vĩnh viễn.'
         - ''
-        - '&e▸ Click any category to begin!'
+        - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
     entries:
       premium-level:
         name: '&b&lPremium Level Pass'
@@ -504,12 +504,12 @@ categories:
         owned-permission: 'genlevel.premium'
         lore:
           - ''
-          - '&fAscend beyond limits with your'
-          - '&9Premium Pass &freach new levels'
-          - '&fof rewards, bonuses, and prestige.'
+          - '&fVượt mọi giới hạn với'
+          - '&9Premium Pass&f: mở thêm'
+          - '&fquà, thưởng và danh vọng.'
           - ''
-          - '&fEach upgrade grants stronger reward'
-          - '&fand exclusive premium advantages.'
+          - '&fMỗi lần nâng cấp cho quà mạnh hơn'
+          - '&fvà lợi thế premium riêng.'
           - ''
           - '%price-lines%'
         commands:

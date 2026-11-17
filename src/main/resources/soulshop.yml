@@ -117,22 +117,22 @@ items:
     price: 350
     stock: 2
     description:
-      - '&7Smithing Template'
+      - '&7Khuôn rèn'
       - ''
-      - '&fApplies to:'
-      - ' &9Armor'
-      - '&fIngredients:'
-      - ' &9Ingots & Crystals'
+      - '&fDùng cho:'
+      - ' &9Giáp'
+      - '&fNguyên liệu:'
+      - ' &9Thỏi & pha lê'
     item: { material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE }
   shaper-trim:
     name: '&#FF6E8AShaper &fTrim Voucher &7(Seasonal)'
     price: 350
     stock: 3
     description:
-      - '&7Smithing Template'
+      - '&7Khuôn rèn'
       - ''
-      - '&fApplies to:'
-      - ' &9Armor'
-      - '&fIngredients:'
-      - ' &9Ingots & Crystals'
+      - '&fDùng cho:'
+      - ' &9Giáp'
+      - '&fNguyên liệu:'
+      - ' &9Thỏi & pha lê'
     item: { material: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE }

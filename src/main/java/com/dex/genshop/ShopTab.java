@@ -194,9 +194,9 @@ final class ShopTab implements MenuTab {
         String header = gui().str("shop.info-header", "");
         if (!header.isBlank()) lore.add(header);
         String priceLine = discounted
-                ? Text.fill(gui().str("shop.price-discount", "&7⬩ Cost: &c&m%base%&r &a%price%"),
+                ? Text.fill(gui().str("shop.price-discount", "&7⬩ Giá: &c&m%base%&r &a%price%"),
                 "base", Numbers.money(o.basePrice()), "price", Numbers.money(price), "color", color)
-                : Text.fill(gui().str("shop.price", "&7⬩ Cost: &a%price%"), "price", Numbers.money(price), "color", color);
+                : Text.fill(gui().str("shop.price", "&7⬩ Giá: &a%price%"), "price", Numbers.money(price), "color", color);
         // a "{cost}" line in the entry lore places the price there (lines after it come after the price)
         boolean placed = false;
         for (String line : o.info()) {
@@ -207,17 +207,17 @@ final class ShopTab implements MenuTab {
                 lore.add(Text.fill(line, "color", color));
             }
         }
-        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7⬩ Amount: &fx%amount%"),
+        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7⬩ Số lượng: &fx%amount%"),
                 "amount", o.amount(), "color", color));
         if (!placed) lore.add(priceLine);
         if (o.unlockWeek() > 1) {
             List<String> req = gui().list("shop.week-lines");
-            if (req.isEmpty()) req = List.of(gui().str("shop.week-line", "&7⬩ Required Week: &dWeek %week%"));
+            if (req.isEmpty()) req = List.of(gui().str("shop.week-line", "&7⬩ Mở từ: &dTuần %week%"));
             lore.addAll(Text.fill(req, "week", o.unlockWeek(), "color", color));
         }
         lore.add("");
         if (qty > 0) {
-            lore.add(Text.fill(gui().str("shop.quantity.total-line", "&e▸ Total Price: %total%"),
+            lore.add(Text.fill(gui().str("shop.quantity.total-line", "&eTổng giá: %total%"),
                     "total", Numbers.money(price * qty), "color", color));
         } else if (locked) {
             lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),
@@ -309,7 +309,7 @@ final class ShopTab implements MenuTab {
         @Override
         protected String title() {
             String name = offer.name() != null ? offer.name() : com.dex.gencore.util.Tiers.pretty(offer.icon());
-            return Text.fill(gui().str("shop.quantity.title", "Buying: %item%"), "item", Text.plain(name));
+            return Text.fill(gui().str("shop.quantity.title", "Mua: %item%"), "item", Text.plain(name));
         }
 
         private ItemStack pane(String key, Material m, int amount) {

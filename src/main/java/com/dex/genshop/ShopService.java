@@ -68,7 +68,7 @@ public final class ShopService {
                     List<String> info = Text.fill(plugin.gui().list("shop.generator-info"),
                             "income", Numbers.money(g.income()), "durability", g.durability(),
                             "drop_value", Numbers.money(plugin.items().dropValue(g)));
-                    out.add(new Offer(g.id(), g.name(), gui("shop.label-generator", "Generator"), g.block(), 1,
+                    out.add(new Offer(g.id(), g.name(), gui("shop.label-generator", "Máy gens"), g.block(), 1,
                             g.price(), g.unlockWeek(), 1, n -> plugin.items().generator(g, g.durability()), info));
                 }
             }
@@ -97,7 +97,7 @@ public final class ShopService {
                             "targets", t.targets(), "range", Numbers.format(t.range()),
                             "damage", Numbers.format(t.damage()),
                             "enemies", gui(t.targets() == 1 ? "shop.enemy" : "shop.enemies",
-                                    t.targets() == 1 ? "Enemy" : "Enemies"));
+                                    "kẻ địch"));
                     out.add(new Offer(t.id(), t.name(), gui("shop.label-turret", "Turret"), t.material(), 1,
                             t.price(), t.unlockWeek(), 1, n -> plugin.items().turret(t), info));
                 }
@@ -128,7 +128,7 @@ public final class ShopService {
                     plugin.gui().list("shop.beacon-clan-info"));
             case GENERATOR -> {
                 Types.Generator g = plugin.types().generator(e.id());
-                yield g == null ? null : new Offer(g.id(), g.name(), gui("shop.label-generator", "Generator"), g.block(),
+                yield g == null ? null : new Offer(g.id(), g.name(), gui("shop.label-generator", "Máy gens"), g.block(),
                         1, e.price() > 0 ? e.price() : g.price(), g.unlockWeek(), 1,
                         n -> plugin.items().generator(g, g.durability()), List.of());
             }
@@ -149,7 +149,7 @@ public final class ShopService {
             case OFFLINE_TOKEN -> new Offer(e.id(), null, gui("shop.label-item", "Vật phẩm"), Material.CLOCK, 1,
                     e.price(), e.unlockWeek(), 1, n -> plugin.items().offlineToken(1), List.of());
             case ITEM -> new Offer(e.id(), e.name().isEmpty() ? null : e.name(),
-                    e.label().isBlank() ? gui("shop.label-item", "Item") : e.label(), e.material(), e.amount(), e.price(), e.unlockWeek(),
+                    e.label().isBlank() ? gui("shop.label-item", "Vật phẩm") : e.label(), e.material(), e.amount(), e.price(), e.unlockWeek(),
                     Math.max(1, e.material().getMaxStackSize() / Math.max(1, e.amount())),
                     n -> vanilla(e, n), e.lore());
         };

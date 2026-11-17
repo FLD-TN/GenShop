@@ -126,7 +126,7 @@ public final class CosmeticShopTab implements MenuTab {
         String c = current(viewer);
         int pc = Math.max(1, (entries(viewer).size() + perPage() - 1) / perPage());
         int page = Math.min(pages.getOrDefault(viewer.getUniqueId(), 0), pc - 1) + 1;
-        return Text.fill(gui().str("cosmetic-shop.title", "Cosmetics | %category% (%page%/%pages%)"),
+        return Text.fill(gui().str("cosmetic-shop.title", "Trang trí | %category% (%page%/%pages%)"),
                 "category", c == null ? "" : categoryTitle(c, viewer),
                 "page", page, "pages", pc);
     }

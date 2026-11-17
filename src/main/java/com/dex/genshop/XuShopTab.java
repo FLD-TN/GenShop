@@ -213,7 +213,7 @@ public final class XuShopTab implements MenuTab {
 
         @Override
         protected String title() {
-            return Text.fill(gui().str("xushop.rank.contents-title", "%name% Contents"), "name",
+            return Text.fill(gui().str("xushop.rank.contents-title", "Quyền lợi %name%"), "name",
                     Text.plain(entry.str("name", id)));
         }
 

@@ -1,60 +1,60 @@
 # GenShop - gui.yml: shop tiền, Goldshop (Xu), shop cosmetic, Soul Shop.
 
 shop:
-  tab-discount: '&a-%percent%% this week'
-  tab-open: '&eClick to open'
+  tab-discount: '&a-%percent%% tuần này'
+  tab-open: '&8[&#7CFC9AChuột trái để mở&8]'
   label-line: '&7%label%'
-  label-generator: 'Generator'
-  label-tool: 'Tool'
-  label-protection: 'Protection Block'
-  label-utility: 'Item'
-  label-item: 'Item'
-  label-turret: 'Turret Information'
+  label-generator: 'Máy gens'
+  label-tool: 'Công cụ'
+  label-protection: 'Block thủ'
+  label-utility: 'Vật phẩm'
+  label-item: 'Vật phẩm'
+  label-turret: 'Thông tin turret'
   # Targets: 1 Enemy / 3 Enemies
-  enemy: 'Enemy'
-  enemies: 'Enemies'
+  enemy: 'kẻ địch'
+  enemies: 'kẻ địch'
   # Block thủ: chấm xám như Pika
   protection-accent: '&7'
   # trống = không có dòng tiêu đề
   info-header: ''
-  amount-line: '%color%⬩ &fAmount: &ax%amount%'
-  price: '%color%⬩ &fCost: &a%price%'
-  price-discount: '%color%⬩ &fCost: &c&m%base%&r &a%price%'
-  week-line: '%color%⬩ &fRequired Week: &dWeek %week%'
+  amount-line: '%color%⬩ &fSố lượng: &ax%amount%'
+  price: '%color%⬩ &fGiá: &a%price%'
+  price-discount: '%color%⬩ &fGiá: &c&m%base%&r &a%price%'
+  week-line: '%color%⬩ &fMở từ: &dTuần %week%'
   # Pika: khối Requirements sau giá (turret Netherite / Flamethrower)
   week-lines:
     - ''
-    - '&fRequirements:'
-    - '&7⬩ &fMap Week #%week%'
-  locked: '&cRequires Map Week #%week%'
-  click-buy: '&#FFD24C▸ &eClick to purchase'
-  click-buy-stack: '&#FFD24C▸ &eShift Click to purchase %stack%'
+    - '&fYêu cầu:'
+    - '&7⬩ &fMap tuần #%week%'
+  locked: '&#FF6B6B✘ Cần map tuần #%week%'
+  click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
+  click-buy-stack: '&8[&#7FDBFFShift + chuột trái để mua %stack%&8]'
   # %income% %durability% %drop_value%
   generator-info:
-    - '%color%⬩ &fGenerates: &a%income% / sec'
-    - '%color%⬩ &fDurability: &e%durability%/%durability%'
+    - '%color%⬩ &fSinh ra: &a%income% / giây'
+    - '%color%⬩ &fĐộ bền: &e%durability%/%durability%'
   # %durability% %max%  ({cost} = chỗ đặt dòng giá)
   pickaxe-info:
     - '{cost}'
-    - '%color%⬩ &fDurability: &c%durability%'
+    - '%color%⬩ &fĐộ bền: &c%durability%'
     - ''
-    - '&7Can break generators'
-    - '&7up-to %max% tier.'
+    - '&7Phá được máy gens'
+    - '&7tới cấp %max%.'
   pickaxe-info-all:
     - '{cost}'
-    - '%color%⬩ &fDurability: &c%durability%'
+    - '%color%⬩ &fĐộ bền: &c%durability%'
     - ''
-    - '&7Can break all generators.'
+    - '&7Phá được mọi máy gens.'
   # %health% %delay% %targets% %enemies% %range% %damage%  ({cost} = chỗ đặt dòng giá)
   turret-info:
-    - '%color%⬩ &fHealth: &#FF5555%health% ❤'
-    - '%color%⬩ &fShoot Delay: &#55AAFF%delay%s'
-    - '%color%⬩ &fTargets: &#FF55FF%targets% %enemies%'
+    - '%color%⬩ &fMáu: &#FF5555%health% ❤'
+    - '%color%⬩ &fNhịp bắn: &#55AAFF%delay%s'
+    - '%color%⬩ &fMục tiêu: &#FF55FF%targets% %enemies%'
     - ''
     - '{cost}'
   # %hits% (Pika: số không dấu chấm, màu đỏ)
   protection-info:
-    - '%color%⬩ &fDurability: &#FF5555%hits%'
+    - '%color%⬩ &fĐộ bền: &#FF5555%hits%'
     - '{cost}'
   # nút / tấm áp suất: Pika không hiện độ bền
   protection-info-no-durability:
@@ -62,8 +62,8 @@ shop:
   # cửa / cổng / cửa sập / nút / tấm áp suất: chỉ clan dùng được
   protection-access:
     - ''
-    - '&7Only accessible to yourself'
-    - '&7and your Team members.'
+    - '&7Chỉ bạn và thành viên'
+    - '&7bang hội mở được.'
   # Menu chọn số lượng khi mua (Pika "Buying: ..."), các tab ở menu.yml quantity-tabs
   quantity:
     # A đặt 1, B -10, C -1, I món đồ, D +1, E +10, F đặt 64, N huỷ, Y mua
@@ -72,57 +72,57 @@ shop:
       - 'ABC.I.DEF'
       - '.........'
       - '...N.Y...'
-    title: 'Buying: %item%'
+    title: 'Mua: %item%'
     # %total%
-    total-line: '&e▸ Total Price: %total%'
+    total-line: '&eTổng giá: %total%'
     plus-1: '&a&l+1'
     plus-10: '&a&l+10'
-    set-64: '&a&lSet to 64'
+    set-64: '&aĐặt thành 64'
     minus-1: '&c&l-1'
     minus-10: '&c&l-10'
-    set-1: '&c&lSet to 1'
+    set-1: '&cĐặt thành 1'
     cancel:
       material: RED_CONCRETE
-      name: '&c&lCancel'
+      name: '&cHuỷ'
       lore: []
     # %total%
     confirm:
       material: LIME_CONCRETE
-      name: '&a&lConfirm'
+      name: '&aXác nhận'
       lore:
         - ''
-        - '&fPrice: %total%'
+        - '&fGiá: %total%'
   # %multiplier%
   core-info:
-    - '&fClaim a chunk cube (16x16x16)'
-    - '&ffor your &#FF55FFTeam&f, allowing you to'
-    - '&fplace generators and build'
-    - '&fyour base!'
+    - '&fChiếm 1 cube (16x16x16)'
+    - '&fcho &#FF55FFbang hội&f, để'
+    - '&fđặt máy gens và xây'
+    - '&fbase của bạn!'
     - ''
     - '{cost}'
   beacon-personal-info:
-    - '&fSet your respawn point to'
-    - '&fthis location.'
+    - '&fĐặt điểm hồi sinh'
+    - '&ftại chỗ này.'
     - ''
-    - '&fYou will respawn at the'
-    - '&fbeacon location when you die.'
+    - '&fKhi chết bạn sẽ hồi sinh'
+    - '&ftại chỗ đặt beacon.'
     - ''
     - '{cost}'
   beacon-clan-info:
-    - '&fSet your &#3DDC84Team &frespawn'
-    - '&fpoint to this location.'
+    - '&fĐặt điểm hồi sinh của'
+    - '&#3DDC84bang hội &ftại chỗ này.'
     - ''
-    - '&fAll team members will respawn'
-    - '&fat the beacon location when they die.'
+    - '&fMọi thành viên bang hội hồi sinh'
+    - '&ftại chỗ đặt beacon khi chết.'
     - ''
     - '{cost}'
   # %balance% %week% %discount%
   balance:
     material: GOLD_NUGGET
-    name: '&eBalance: &a%balance%'
+    name: '&eSố dư: &a%balance%'
     lore:
-      - '&7Week: &d%week%'
-      - '&7Discount: &a%discount%%'
+      - '&7Tuần: &d%week%'
+      - '&7Giảm giá: &a%discount%%'
 
 xushop:
   # %xu% (Pika ô 49: Gold Balance)
@@ -131,27 +131,27 @@ xushop:
     name: '&e&lXu'
     lore:
       - ''
-      - '&e&lXu Balance: &f%xu%'
+      - '&eSố Xu: &f%xu%'
       - ''
-      - '&aUse Xu to buy &franks&a, &cupgrades&a,'
-      - '&bmore perks &aand cosmetics.'
+      - '&aDùng Xu mua &frank&a, &cnâng cấp&a,'
+      - '&bquyền lợi &avà đồ trang trí.'
   price: '&7⬩ Giá: &e%price% Xu'
   price-discount: '&7⬩ Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
   owned: '&#7CFC9A✔ Đã sở hữu'
-  click-buy: '&#FFD24C▸ &eClick to purchase'
+  click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
   # Voucher (Pika Classes / Passes): %price% %base% %off%
   voucher:
     price-lines:
-      - '&e⬩ &fPrice: &e%price% Xu'
+      - '&e⬩ &fGiá: &e%price% Xu'
       - ''
     price-discount-lines:
-      - '&e⬩ &fPrice: &c&m%base% Xu&r &e%price% Xu'
-      - '&7%off%% OFF'
+      - '&e⬩ &fGiá: &c&m%base% Xu&r &e%price% Xu'
+      - '&7Giảm %off%%'
       - ''
     click-lines:
-      - '&e▸ Click to purchase this item.'
+      - '&8[&#7CFC9AChuột trái để mua&8]'
     owned-lines:
-      - '&a✔ You already own this!'
+      - '&#7CFC9A✔ Đã sở hữu'
   # Rank (Pika): %price% %base% %off%
   rank:
     contents:
@@ -164,26 +164,26 @@ xushop:
         - 'OOOOOOOOO'
         - '....B....'
     price-lines:
-      - '&e⬩ &fPrice: &e%price% Xu'
+      - '&e⬩ &fGiá: &e%price% Xu'
       - ''
     price-discount-lines:
-      - '&e⬩ &fPrice: &c&m%base% Xu&r &e%price% Xu'
-      - '&7%off%% OFF'
+      - '&e⬩ &fGiá: &c&m%base% Xu&r &e%price% Xu'
+      - '&7Giảm %off%%'
       - ''
     click-lines:
-      - '&#FFD24C▸ &eLeft Click to purchase this item.'
-      - '&#FFD24C▸ &eRight Click to view rank contents'
+      - '&8[&#7CFC9AChuột trái để mua&8]'
+      - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
     owned-lines:
-      - '&aYou own this rank!'
-      - '&#FFD24C▸ &eRight Click to view rank contents'
-    contents-title: '%name% Contents'
+      - '&#7CFC9A✔ Đã sở hữu rank này'
+      - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
+    contents-title: 'Quyền lợi %name%'
     kit-header-lore:
-      - '&7Items of this kit:'
+      - '&7Đồ trong kit này:'
     back:
       material: ARROW
-      name: '&cBack'
+      name: '&cQuay lại'
       lore:
-        - '&7Back to Ranks'
+        - '&7Về danh sách rank'
 
 # Goldshop > Cosmetics (Pika). Món do GenCosmetic / GenColor đưa vào; giá trả = giá trong plugin đó,
 # giá gạch = giá chia (100 - discount)% (Pika: 350 > 210, giảm 40%). Món đã sở hữu không mua lại được.
@@ -195,97 +195,97 @@ cosmetic-shop:
     - '.OOOOO.'
     - '<OOOOO>'
     - '.OOOOO.'
-  title: 'Cosmetics | %category% (%page%/%pages%)'
+  title: 'Trang trí | %category% (%page%/%pages%)'
   # % giảm (chỉ khi config.yml discounts.enabled: true)
   discount: 0
   tab:
     material: NAME_TAG
-    name: '&d&lCosmetics'
+    name: '&dTrang trí'
     lore:
       - ''
-      - '&fPersonalize your look with tags,'
-      - '&fchat colors, glows and more.'
+      - '&fLàm mình nổi bật với danh hiệu,'
+      - '&fmàu chat, phát sáng và hơn nữa.'
       - ''
-      - '&dAvailable Cosmetics:'
-      - ' &7⬩ &eTags'
-      - ' &7⬩ &aChat & Nick Colors'
-      - ' &7⬩ &bGlow Colors'
-      - ' &7⬩ &cKill & Join Messages'
+      - '&dGồm có:'
+      - ' &7⬩ &eDanh hiệu'
+      - ' &7⬩ &aMàu chat & màu tên'
+      - ' &7⬩ &bMàu phát sáng'
+      - ' &7⬩ &cTin hạ gục & tin vào server'
       - ''
-      - '&e▸ Click to browse Cosmetics!'
+      - '&8[&#7CFC9AChuột trái để xem&8]'
   # danh mục hàng đầu (ô 2-8), kính xanh dưới danh mục đang mở. Item + tên lấy từ menu Cosmetics của plugin
   # (GenCosmetic tabs.<x>.icon, GenColor buttons-chat), ở đây chỉ dùng lore và ô; material / name dưới đây là dự phòng.
   categories:
     tags:
       slot: 2
-      title: 'Tags'
+      title: 'Danh hiệu'
       material: NAME_TAG
-      name: '&#FFAA00Tags'
-      lore: ['', '&e▸ Click to view']
+      name: '&#FFAA00Danh hiệu'
+      lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     chat-color:
       slot: 3
-      title: 'Chat Colors'
+      title: 'Màu chat'
       material: BLUE_DYE
-      name: '&#55FFFFChat Colors'
-      lore: ['', '&e▸ Click to view']
+      name: '&#55FFFFMàu chat'
+      lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     nick-color:
       slot: 4
-      title: 'Nickname Colors'
+      title: 'Màu tên'
       material: PINK_DYE
-      name: '&#7CFC9ANickname Colors'
-      lore: ['', '&e▸ Click to view']
+      name: '&#7CFC9AMàu tên'
+      lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     glow:
       slot: 6
-      title: 'Glow Color'
+      title: 'Màu phát sáng'
       material: ENDER_EYE
-      name: '&#FFD24CGlow Color'
-      lore: ['', '&e▸ Click to view']
+      name: '&#FFD24CMàu phát sáng'
+      lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     kill-messages:
       slot: 7
-      title: 'Kill Messages'
+      title: 'Tin hạ gục'
       material: RED_DYE
-      name: '&#FF5555Kill Messages'
-      lore: ['', '&e▸ Click to view']
+      name: '&#FF5555Tin hạ gục'
+      lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     join-messages:
       slot: 8
-      title: 'Join Messages'
+      title: 'Tin vào server'
       material: PAPER
-      name: '&#FF5555Join Messages'
-      lore: ['', '&e▸ Click to view']
+      name: '&#FF5555Tin vào server'
+      lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
   # món không bán (giá 0, vd hiệu ứng tên động)
   not-for-sale-lines:
     - ''
-    - '&cCurrently not for sale.'
+    - '&cHiện không bán.'
   # %price% %base% %off%
   price-lines:
     - ''
-    - '&7▪ &fPrice: &e%price% Xu'
+    - '&7▪ &fGiá: &e%price% Xu'
     - ''
   price-discount-lines:
     - ''
-    - '&7▪ &fPrice: &c&m%base% Xu&r &e%price% Xu'
-    - '&7%off%% OFF'
+    - '&7▪ &fGiá: &c&m%base% Xu&r &e%price% Xu'
+    - '&7Giảm %off%%'
     - ''
   click-lines:
-    - '&e▸ Click to purchase this item.'
+    - '&8[&#7CFC9AChuột trái để mua&8]'
   owned-lines:
-    - '&a✔ You already own this!'
+    - '&#7CFC9A✔ Đã sở hữu'
   prev:
     material: ARROW
-    name: '&a&lPrevious Page &f<-'
+    name: '&aTrang trước'
     lore: []
   next:
     material: ARROW
-    name: '&a&lNext Page &f->'
+    name: '&aTrang sau'
     lore: []
   info:
     material: BOOK
-    name: '&e&lInformation'
+    name: '&eThông tin'
     lore:
       - ''
-      - '&fEverything bought here is yours'
-      - '&fforever. Equip it in the'
-      - '&dCosmetics Menu&f.'
+      - '&fMọi thứ mua ở đây là của bạn'
+      - '&fvĩnh viễn. Trang bị trong'
+      - '&dMenu trang trí&f.'
 
 # ------------------------------------------------------------------ 0.3.0: tab mới kiểu Pika (chữ tạm tiếng Anh)
 soul-shop:
@@ -298,70 +298,70 @@ soul-shop:
       - '.OOOOOOO.'
       - '.OOOOOOO.'
       - '...<B>...'
-  title: 'Souls Shop'
-  all-title: 'All Items'
+  title: 'Soul Shop'
+  all-title: 'Tất cả vật phẩm'
   # %souls%
   tab:
     material: NETHER_STAR
     name: '&#B57BFFSoul Shop'
     lore:
-      - '&fSpend your souls earned from kills'
-      - '&fon exclusive items and rewards.'
+      - '&fDùng Soul kiếm từ hạ gục'
+      - '&fđổi vật phẩm và quà độc quyền.'
       - ''
-      - '&#B57BFFYour Souls: &f%souls%'
+      - '&#B57BFFSoul của bạn: &f%souls%'
       - ''
-      - '&#FF6EC7Features:'
-      - '&#FFD24C⬩ &fExclusive Soul Items'
-      - '&#FFD24C⬩ &fRare Rewards'
-      - '&#FFD24C⬩ &fLimited Offers'
+      - '&#FF6EC7Gồm có:'
+      - '&#FFD24C⬩ &fVật phẩm Soul độc quyền'
+      - '&#FFD24C⬩ &fQuà hiếm'
+      - '&#FFD24C⬩ &fƯu đãi giới hạn'
       - ''
-      - '&eClick to open the soul shop'
+      - '&8[&#7CFC9AChuột trái để mở&8]'
   # %price%
   item-lore:
     - ''
-    - '&#FFAA00⬩ &fBuy Price: &#FF6E8A%price% Souls'
+    - '&#FFAA00⬩ &fGiá: &#FF6E8A%price% Soul'
   # %left%
-  stock-line: '&#FFAA00⬩ &fStock: &6%left% Left'
-  click-buy: '&#FFD24C▸ &eClick to purchase'
-  sold-out: '&cSold out for today!'
+  stock-line: '&#FFAA00⬩ &fCòn lại: &6%left%'
+  click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
+  sold-out: '&#FF6B6B✘ Hôm nay đã bán hết'
   # %count%
   view-all:
     material: BEACON
-    name: '&#7CFC9AView All Items'
+    name: '&#7CFC9AXem tất cả vật phẩm'
     lore:
       - ''
-      - '&fBrowse every item that can show up'
-      - '&fin the shop: rotating specials,'
-      - '&flimited offers and future items.'
+      - '&fXem mọi món có thể xuất hiện'
+      - '&ftrong shop: món đổi theo ngày,'
+      - '&fưu đãi giới hạn và món sắp tới.'
       - ''
-      - '&fUse it to plan ahead and see what'
-      - '&fyou could get in the coming days.'
+      - '&fXem trước để tính toán'
+      - '&fnhững gì có thể mua mấy ngày tới.'
       - ''
-      - '&#FFD24C▸ &eClick to view all items'
+      - '&8[&#7CFC9AChuột trái để xem tất cả&8]'
   all-back:
     material: RED_BED
-    name: '&cBack'
+    name: '&cQuay lại'
     lore:
-      - '&7Back to the Souls Shop'
+      - '&7Về Soul Shop'
   # %souls% %refresh% %size%
   info:
     material: BOOK
-    name: '&#7CFC9ASoul Shop Information'
+    name: '&#7CFC9AThông tin Soul Shop'
     lore:
       - ''
-      - '&fThe &#FF6E8ASouls &fshop of GenPvP. Buy special'
-      - '&fitems with &#FF6E8ASouls &fearned in the'
-      - '&fOutpost world.'
+      - '&fShop &#FF6E8ASoul &fcủa GenPvP. Mua món đặc biệt'
+      - '&fbằng &#FF6E8ASoul &fkiếm được ở'
+      - '&fworld Outpost.'
       - ''
-      - '&#FF6E8AHow to get souls?'
-      - '&#FF6E8A⬩ &fKill mini-mobs spawned around the'
-      - '&f  Outpost world'
-      - '&#FF6E8A⬩ &fEvery mini-mob kill gives &#FF6E8A+1 Soul'
-      - '&#FF6E8A⬩ &fBoss kills give &#FF6E8A+25 Souls'
+      - '&#FF6E8ACách kiếm Soul?'
+      - '&#FF6E8A⬩ &fHạ mob nhỏ xuất hiện quanh'
+      - '&f  world Outpost'
+      - '&#FF6E8A⬩ &fMỗi mob nhỏ cho &#FF6E8A+1 Soul'
+      - '&#FF6E8A⬩ &fMỗi boss cho &#FF6E8A+25 Soul'
       - ''
-      - '&#FF6E8AShop Info:'
-      - '&#FF6E8A⬩ &f%size% rotating items'
-      - '&#FF6E8A⬩ &fThe shop rotates every &#FF6E8A24 hours'
+      - '&#FF6E8AThông tin shop:'
+      - '&#FF6E8A⬩ &f%size% món đổi theo ngày'
+      - '&#FF6E8A⬩ &fShop đổi món mỗi &#FF6E8A24 giờ'
       - ''
-      - '&fRefreshes in: &#FF6E8A%refresh%'
-      - '&fYour Souls: &#FF6E8A%souls%'
+      - '&fĐổi món sau: &#FF6E8A%refresh%'
+      - '&fSoul của bạn: &#FF6E8A%souls%'
