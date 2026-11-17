@@ -60,7 +60,7 @@ final class ShopTab implements MenuTab {
                     "percent", Numbers.format(off)));
         }
         lore.add("");
-        lore.add(gui().str("shop.tab-open", "&8[&#7CFC9AChuột trái để mở&8]"));
+        lore.add(gui().str("shop.tab-open", "&#FFD24C▸ &eChuột trái để mở"));
         return Icons.of(category.icon(), category.name(), lore);
     }
 
@@ -223,9 +223,9 @@ final class ShopTab implements MenuTab {
             lore.add(Text.fill(gui().str("shop.locked", "&#FF6B6B✘ Chưa mở &7(mở từ tuần %week%)"),
                     "week", o.unlockWeek()));
         } else {
-            lore.add(gui().str("shop.click-buy", "&8[&#7CFC9AChuột trái để mua&8]"));
+            lore.add(gui().str("shop.click-buy", "&#FFD24C▸ &eChuột trái để mua"));
             if (o.maxStack() > 1) lore.add(Text.fill(gui().str("shop.click-buy-stack",
-                    "&8[&#7FDBFFShift + chuột trái để mua %stack%&8]"), "stack", o.maxStack() * o.amount()));
+                    "&#FFD24C▸ &eShift + chuột trái để mua %stack%"), "stack", o.maxStack() * o.amount()));
         }
         // no name in the config: the item name in its tier colour (Pika)
         String name = o.name() != null ? o.name()

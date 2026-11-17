@@ -54,7 +54,7 @@ public final class XuShopTab implements MenuTab {
         if (c == null) return Icons.of(Material.BARRIER, category, List.of());
         List<String> lore = new ArrayList<>(c.list("description"));
         lore.add("");
-        lore.add(gui().str("shop.tab-open", "&8[&#7CFC9AChuột trái để mở&8]"));
+        lore.add(gui().str("shop.tab-open", "&#FFD24C▸ &eChuột trái để mở"));
         return Icons.of(Icons.material(c.str("icon", "EMERALD"), Material.EMERALD), c.str("name", category), lore);
     }
 
@@ -130,7 +130,7 @@ public final class XuShopTab implements MenuTab {
         }
         lore.add("");
         lore.add(owned(p, e) ? gui().str("xushop.owned", "&#7CFC9A✔ Đã sở hữu")
-                : gui().str("xushop.click-buy", "&8[&#7CFC9AChuột trái 2 lần để mua&8]"));
+                : gui().str("xushop.click-buy", "&#FFD24C▸ &eChuột trái 2 lần để mua"));
         return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
     }
 

@@ -2,7 +2,7 @@
 
 shop:
   tab-discount: '&a-%percent%% tuần này'
-  tab-open: '&eChuột trái để mở'
+  tab-open: '&#FFD24C▸ &eChuột trái để mở'
   label-line: '&7%label%'
   label-generator: 'Máy gens'
   label-tool: 'Công cụ'
@@ -315,7 +315,7 @@ soul-shop:
       - '&#FFD24C⬩ &fQuà hiếm'
       - '&#FFD24C⬩ &fƯu đãi giới hạn'
       - ''
-      - '&eChuột trái để mở'
+      - '&#FFD24C▸ &eChuột trái để mở'
   # %price%
   item-lore:
     - ''
