@@ -10,9 +10,6 @@ shop:
   label-utility: 'Vật phẩm'
   label-item: 'Vật phẩm'
   label-turret: 'Thông tin turret'
-  # Targets: 1 Enemy / 3 Enemies
-  enemy: 'kẻ địch'
-  enemies: 'kẻ địch'
   # Block thủ: chấm xám như Pika
   protection-accent: '&7'
   # trống = không có dòng tiêu đề
@@ -29,10 +26,9 @@ shop:
   locked: '&#FF6B6B✘ Cần map tuần #%week%'
   click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
   click-buy-stack: '&8[&#7FDBFFShift + chuột trái để mua %stack%&8]'
-  # %income% %durability% %drop_value%
+  # {stats} = dòng chỉ số của chính món đồ (GenCore items/items.yml generator.stats): mua về giống hệt shop
   generator-info:
-    - '%color%⬩ &fThu nhập: &a%income% / giây'
-    - '%color%⬩ &fĐộ bền: &e%durability%/%durability%'
+    - '{stats}'
   # %durability% %max%  ({cost} = chỗ đặt dòng giá)
   pickaxe-info:
     - '{cost}'
@@ -45,25 +41,18 @@ shop:
     - '%color%⬩ &fĐộ bền: &c%durability%'
     - ''
     - '&7Phá được mọi Generators.'
-  # %health% %delay% %targets% %enemies% %range% %damage%  ({cost} = chỗ đặt dòng giá)
+  # {stats} = dòng chỉ số của chính turret (GenCore items/items.yml turret.stats), {cost} = chỗ đặt dòng giá
   turret-info:
-    - '%color%⬩ &fMáu: &#FF5555%health% ❤'
-    - '%color%⬩ &fNhịp bắn: &#55AAFF%delay%s'
-    - '%color%⬩ &fMục tiêu: &#FF55FF%targets% %enemies%'
+    - '{stats}'
     - ''
     - '{cost}'
-  # %hits% (Pika: số không dấu chấm, màu đỏ)
+  # {stats} = GenCore items/items.yml protection.stats; cửa / nút... thêm protection.access ở dưới
   protection-info:
-    - '%color%⬩ &fĐộ bền: &#FF5555%hits%'
+    - '{stats}'
     - '{cost}'
   # nút / tấm áp suất: Pika không hiện độ bền
   protection-info-no-durability:
     - '{cost}'
-  # cửa / cổng / cửa sập / nút / tấm áp suất: chỉ clan dùng được
-  protection-access:
-    - ''
-    - '&7Chỉ bạn và thành viên'
-    - '&7bang hội mở được.'
   # Menu chọn số lượng khi mua (Pika "Buying: ..."), các tab ở menu.yml quantity-tabs
   quantity:
     # A đặt 1, B -10, C -1, I món đồ, D +1, E +10, F đặt 64, N huỷ, Y mua
@@ -93,19 +82,13 @@ shop:
         - ''
         - '&fGiá: %total%'
   # %multiplier%
+  # {info} = mô tả của chính món đồ (GenCore items/items.yml core.info / beacon-personal.info)
   core-info:
-    - '&fChiếm 1 cube (16x16x16)'
-    - '&fcho &#FF55FFbang hội&f, để'
-    - '&fđặt Generators và xây'
-    - '&fbase của bạn!'
+    - '{info}'
     - ''
     - '{cost}'
   beacon-personal-info:
-    - '&fĐặt điểm hồi sinh'
-    - '&ftại chỗ này.'
-    - ''
-    - '&fKhi chết bạn sẽ hồi sinh'
-    - '&ftại chỗ đặt beacon.'
+    - '{info}'
     - ''
     - '{cost}'
   # %balance% %week% %discount%

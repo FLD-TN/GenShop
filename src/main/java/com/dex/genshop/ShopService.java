@@ -65,11 +65,9 @@ public final class ShopService {
         switch (c.type()) {
             case GENERATORS -> {
                 for (Types.Generator g : plugin.types().generators()) {
-                    List<String> info = Text.fill(plugin.gui().list("shop.generator-info"),
-                            "income", Numbers.money(g.income()), "durability", g.durability(),
-                            "drop_value", Numbers.money(plugin.items().dropValue(g)));
                     out.add(new Offer(g.id(), g.name(), gui("shop.label-generator", "Generators"), g.block(), 1,
-                            g.price(), g.unlockWeek(), 1, n -> plugin.items().generator(g, g.durability()), info));
+                            g.price(), g.unlockWeek(), 1, n -> plugin.items().generator(g, g.durability()),
+                            generatorInfo(g)));
                 }
             }
             case PICKAXES -> {
@@ -83,21 +81,19 @@ public final class ShopService {
             }
             case PROTECTION -> {
                 for (Types.Protection p : plugin.types().protections()) {
-                    List<String> info = new java.util.ArrayList<>(Text.fill(plugin.gui().list(p.showHits()
-                            ? "shop.protection-info" : "shop.protection-info-no-durability"), "hits", p.hits()));
-                    if (p.accessible()) info.addAll(plugin.gui().list("shop.protection-access"));
                     out.add(new Offer(p.id(), p.name(), gui("shop.label-protection", "Block thủ"), p.material(), 1,
-                            p.price(), 1, 64, n -> plugin.items().protection(p, n), info));
+                            p.price(), 1, 64, n -> plugin.items().protection(p, n), protectionInfo(p)));
                 }
             }
             case TURRETS -> {
                 for (com.dex.gencore.config.Extras.Turret t : plugin.items().extras().turrets()) {
-                    List<String> info = Text.fill(plugin.gui().list("shop.turret-info"),
+                    // {stats} = the stat lines of the turret item itself (GenCore items.yml turret.stats)
+                    List<String> info = expand(Text.fill(plugin.gui().list("shop.turret-info"),
                             "health", Numbers.grouped(t.health()), "delay", Numbers.format(t.delayTicks() / 20.0),
                             "targets", t.targets(), "range", Numbers.format(t.range()),
                             "damage", Numbers.format(t.damage()),
-                            "enemies", gui(t.targets() == 1 ? "shop.enemy" : "shop.enemies",
-                                    "kẻ địch"));
+                            "enemies", gui(t.targets() == 1 ? "shop.enemy" : "shop.enemies", "kẻ địch")),
+                            "{stats}", plugin.items().turretStats(t, t.health()));
                     out.add(new Offer(t.id(), t.name(), gui("shop.label-turret", "Turret"), t.material(), 1,
                             t.price(), t.unlockWeek(), 1, n -> plugin.items().turret(t), info));
                 }
@@ -112,23 +108,52 @@ public final class ShopService {
         return out;
     }
 
+    /** Lines of the shop with {@code token} replaced by {@code block} (the item's own lines from GenCore). */
+    static List<String> expand(List<String> lines, String token, List<String> block) {
+        List<String> out = new ArrayList<>();
+        for (String line : lines) {
+            if (line.trim().equals(token)) out.addAll(block);
+            else out.add(line);
+        }
+        return out;
+    }
+
+    private List<String> generatorInfo(Types.Generator g) {
+        return expand(Text.fill(plugin.gui().list("shop.generator-info"),
+                "income", Numbers.money(g.income()), "durability", g.durability(),
+                "drop_value", Numbers.money(plugin.items().dropValue(g))),
+                "{stats}", plugin.items().generatorStats(g, g.durability()));
+    }
+
+    private List<String> protectionInfo(Types.Protection p) {
+        List<String> info = expand(Text.fill(plugin.gui().list(p.showHits()
+                        ? "shop.protection-info" : "shop.protection-info-no-durability"), "hits", p.hits()),
+                "{stats}", plugin.items().protectionStats(p));
+        if (p.accessible()) {
+            // a hand-written shop.protection-access stays, else the item's own lines (GenCore items.yml)
+            List<String> own = plugin.gui().list("shop.protection-access");
+            info.addAll(own.isEmpty() ? plugin.items().protectionAccess(p) : own);
+        }
+        return info;
+    }
+
     private Offer offer(ShopConfig.Entry e) {
         return switch (e.kind()) {
             case CORE -> new Offer(e.id(), plugin.items().coreName(), gui("shop.label-utility", "Tiện ích"),
                     plugin.settings().coreMaterial(), 1, plugin.settings().corePrice(0), e.unlockWeek(), 1,
-                    n -> plugin.items().core(), Text.fill(plugin.gui().list("shop.core-info"),
-                    "multiplier", Numbers.format(plugin.settings().coreMultiplier())));
+                    n -> plugin.items().core(), expand(Text.fill(plugin.gui().list("shop.core-info"),
+                    "multiplier", Numbers.format(plugin.settings().coreMultiplier())), "{info}", plugin.items().coreInfo()));
             case BEACON_PERSONAL -> new Offer(e.id(), plugin.items().personalBeaconName(),
                     gui("shop.label-utility", "Tiện ích"), plugin.settings().personalBeaconMaterial(), 1,
                     plugin.settings().personalBeaconPrice(), e.unlockWeek(), 1, n -> plugin.items().personalBeacon(),
-                    plugin.gui().list("shop.beacon-personal-info"));
+                    expand(plugin.gui().list("shop.beacon-personal-info"), "{info}", plugin.items().personalBeaconInfo()));
             // team respawn beacon removed (18/11): an old shop.yml entry shows nothing
             case BEACON_CLAN -> null;
             case GENERATOR -> {
                 Types.Generator g = plugin.types().generator(e.id());
                 yield g == null ? null : new Offer(g.id(), g.name(), gui("shop.label-generator", "Generators"), g.block(),
                         1, e.price() > 0 ? e.price() : g.price(), g.unlockWeek(), 1,
-                        n -> plugin.items().generator(g, g.durability()), List.of());
+                        n -> plugin.items().generator(g, g.durability()), generatorInfo(g));
             }
             case PICKAXE -> {
                 Types.Pickaxe p = plugin.types().pickaxe(e.id());
@@ -140,7 +165,7 @@ public final class ShopService {
                 Types.Protection p = plugin.types().protection(e.id());
                 yield p == null ? null : new Offer(p.id(), p.name(), gui("shop.label-protection", "Block thủ"),
                         p.material(), 1, e.price() > 0 ? e.price() : p.price(), e.unlockWeek(), 64,
-                        n -> plugin.items().protection(p, n), List.of());
+                        n -> plugin.items().protection(p, n), protectionInfo(p));
             }
             // removed (sell with /sell all and /sell auto of the ranks); old shop.yml entries show nothing
             case SELL_WAND -> null;

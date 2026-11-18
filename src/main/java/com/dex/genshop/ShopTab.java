@@ -201,6 +201,10 @@ final class ShopTab implements MenuTab {
             String a = gui.str("shop.protection-accent", "");
             if (!a.isBlank()) return a;
         }
+        // generators / turrets: the bullet colour of their item lore (GenCore), so shop and item look the same
+        if (category.type() == ShopConfig.CategoryType.GENERATORS || category.type() == ShopConfig.CategoryType.TURRETS) {
+            return com.dex.gencore.item.GenItems.accent(o.name());
+        }
         if (com.dex.gencore.util.Tiers.of(o.icon()) == null && o.name() != null
                 && o.name().matches("(?i)^&#[0-9a-f]{6}.*")) {
             return o.name().substring(0, 8); // turrets, generators...: the colour of their name

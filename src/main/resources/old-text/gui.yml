@@ -88,6 +88,39 @@ shop:
     lore:
     - '&7Week: &d%week%'
     - '&7Discount: &a%discount%%'
+  enemy~2: kẻ địch
+  enemies~2: kẻ địch
+  generator-info~2:
+  - '%color%⬩ &fThu nhập: &a%income% / giây'
+  - '%color%⬩ &fĐộ bền: &e%durability%/%durability%'
+  turret-info~2:
+  - '%color%⬩ &fMáu: &#FF5555%health% ❤'
+  - '%color%⬩ &fNhịp bắn: &#55AAFF%delay%s'
+  - '%color%⬩ &fMục tiêu: &#FF55FF%targets% %enemies%'
+  - ''
+  - '{cost}'
+  protection-info~2:
+  - '%color%⬩ &fĐộ bền: &#FF5555%hits%'
+  - '{cost}'
+  protection-access~2:
+  - ''
+  - '&7Chỉ bạn và thành viên'
+  - '&7bang hội mở được.'
+  core-info~2:
+  - '&fChiếm 1 cube (16x16x16)'
+  - '&fcho &#FF55FFbang hội&f, để'
+  - '&fđặt Generators và xây'
+  - '&fbase của bạn!'
+  - ''
+  - '{cost}'
+  beacon-personal-info~2:
+  - '&fĐặt điểm hồi sinh'
+  - '&ftại chỗ này.'
+  - ''
+  - '&fKhi chết bạn sẽ hồi sinh'
+  - '&ftại chỗ đặt beacon.'
+  - ''
+  - '{cost}'
 xushop:
   balance:
     lore:
