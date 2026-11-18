@@ -87,6 +87,7 @@ public final class ShopService {
             }
             case TURRETS -> {
                 for (com.dex.gencore.config.Extras.Turret t : plugin.items().extras().turrets()) {
+                    if (!t.forSale()) continue; // turrets.yml for-sale: false (Flamethrower)
                     // {stats} = the stat lines of the turret item itself (GenCore items.yml turret.stats)
                     List<String> info = expand(Text.fill(plugin.gui().list("shop.turret-info"),
                             "health", Numbers.grouped(t.health()), "delay", Numbers.format(t.delayTicks() / 20.0),
