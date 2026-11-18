@@ -513,7 +513,8 @@ categories:
           - ''
           - '%price-lines%'
         commands:
-          - 'lp user %player% permission set genlevel.premium true'
+          # Premium Pass của mùa này (GenLevel lưu, hết mùa tự mất)
+          - 'genlevel premium %player% on'
   items:
     name: '&#7CFC9AVật phẩm'
     icon: CHEST

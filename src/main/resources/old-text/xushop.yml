@@ -305,3 +305,5 @@ categories:
         - '&fand exclusive premium advantages.'
         - ''
         - '%price-lines%'
+        commands:
+        - lp user %player% permission set genlevel.premium true
