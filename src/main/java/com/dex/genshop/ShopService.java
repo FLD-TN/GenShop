@@ -215,7 +215,8 @@ public final class ShopService {
         }
         if (!fits(p, items)) return Result.NO_ROOM;
         if (!plugin.money().take(p, cost)) return Result.NO_MONEY;
-        for (ItemStack it : items) p.getInventory().addItem(it);
+        // gear goes through GenItems: one look, origin tag "shop"
+        for (ItemStack it : items) p.getInventory().addItem(GenMenuApi.gear(it, "shop", p.getUniqueId()));
         return Result.OK;
     }
 
@@ -233,7 +234,8 @@ public final class ShopService {
         }
         if (!fits(p, items)) return Result.NO_ROOM;
         if (!plugin.money().take(p, cost)) return Result.NO_MONEY;
-        for (ItemStack it : items) p.getInventory().addItem(it);
+        // gear goes through GenItems: one look, origin tag "shop"
+        for (ItemStack it : items) p.getInventory().addItem(GenMenuApi.gear(it, "shop", p.getUniqueId()));
         return Result.OK;
     }
 
