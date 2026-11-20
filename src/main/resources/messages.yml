@@ -17,6 +17,9 @@ souls-sold-out: '&#FF6B6B✘ Món này đã hết hàng hôm nay, thử lại sa
 xushop-bought: '&#7CFC9A✔ Đã mua %item% &7(&e%price% Xu&7)'
 # ---------------------------------------------------------------- shop Xu
 xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
+xushop-rank-locked: '&#FF6B6B✘ Bạn cần sở hữu %rank% &#FF6B6Btrước'
+# Gửi mọi người khi có người mua rank (announce: true trong xushop.yml). '' = không gửi
+xushop-rank-broadcast: '&#FFD166(!) &f%player% &7vừa mua %item%&7!'
 # %week%
 shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
 inventory-full: '&#FF6B6B✘ Túi đồ đã đầy'

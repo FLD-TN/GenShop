@@ -138,19 +138,27 @@ xushop:
         - 'OOOOOOOOO'
         - 'OOOOOOOOO'
         - '....B....'
+    # Giá / tình trạng dưới lore rank: %price% %base% %off%
     price-lines:
-      - '&e⬩ &fGiá: &e%price% Xu'
+      - ' &7▸ Giá: &e%price% Xu'
       - ''
     price-discount-lines:
-      - '&e⬩ &fGiá: &c&m%base% Xu&r &e%price% Xu'
-      - '&7Giảm %off%%'
+      - ' &7▸ Giá: &8&m%base% Xu&r &e%price% Xu &7(-%off%%)'
       - ''
     click-lines:
+      - ' &7▸ Tình trạng: &cChưa sở hữu ✘'
+      - ''
       - '&8[&#7CFC9AChuột trái để mua&8]'
-      - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
+      - '&8[&#7FDBFFChuột phải để xem đồ trong kit&8]'
     owned-lines:
-      - '&#7CFC9A✔ Đã sở hữu rank này'
-      - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
+      - ' &7▸ Tình trạng: &aĐã sở hữu ✔'
+      - ''
+      - '&8[&#7FDBFFChuột phải để xem đồ trong kit&8]'
+    # Chưa có rank yêu cầu (requires)
+    locked-lines:
+      - ' &7▸ Tình trạng: &cChưa mở khoá ✘'
+      - ''
+      - '&8[&#7FDBFFChuột phải để xem đồ trong kit&8]'
     contents-title: 'Quyền lợi %name%'
     kit-header-lore:
       - '&7Đồ trong kit này:'

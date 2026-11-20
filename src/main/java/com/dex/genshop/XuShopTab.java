@@ -84,6 +84,10 @@ public final class XuShopTab implements MenuTab {
                         plugin.messages().send(viewer, "xushop-owned");
                         return;
                     }
+                    if (locked(viewer, e)) {
+                        sendLocked(viewer, e);
+                        return;
+                    }
                     pane.confirm("buy", e.str("name", id), "&e" + Numbers.grouped(price(e)) + " Xu",
                             () -> buy(viewer, id, e, pane));
                 }
@@ -102,6 +106,23 @@ public final class XuShopTab implements MenuTab {
     private boolean owned(Player p, Cfg e) {
         String perm = e.str("owned-permission", "");
         return !perm.isBlank() && p.hasPermission(perm);
+    }
+
+    /** The entry needs another entry first ({@code requires}: ranks are bought one after another). */
+    private boolean locked(Player p, Cfg e) {
+        String req = e.str("requires", "");
+        if (req.isBlank()) return false;
+        Cfg c = cat();
+        Cfg r = c == null ? null : c.section("entries." + req);
+        return r != null && !owned(p, r);
+    }
+
+    private void sendLocked(Player p, Cfg e) {
+        Cfg c = cat();
+        String req = e.str("requires", "");
+        Cfg r = c == null ? null : c.section("entries." + req);
+        plugin.messages().send(p, "xushop-rank-locked", "rank", r == null ? req : r.str("name", req));
+        plugin.sounds().error(p);
     }
 
     private long price(Cfg e) {
@@ -140,6 +161,10 @@ public final class XuShopTab implements MenuTab {
             plugin.messages().send(p, "xushop-owned");
             return;
         }
+        if (locked(p, e)) {
+            sendLocked(p, e);
+            return;
+        }
 
         long price = price(e);
         double xu = plugin.offline().gold(p);
@@ -161,6 +186,11 @@ public final class XuShopTab implements MenuTab {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName()));
         }
         plugin.messages().send(p, "xushop-bought", "item", e.str("name", id), "price", Numbers.grouped(price));
+        if (e.bool("announce", false)) {
+            for (Player o : Bukkit.getOnlinePlayers()) {
+                plugin.messages().send(o, "xushop-rank-broadcast", "player", p.getName(), "item", e.str("name", id));
+            }
+        }
         plugin.sounds().success(p);
         pane.redraw();
     }
@@ -180,7 +210,7 @@ public final class XuShopTab implements MenuTab {
         long price = price(e);
         long base = Math.round(e.num("price", 0));
         Object[] ph = {"price", Numbers.grouped(price), "base", Numbers.grouped(base),
-                "off", Numbers.format(off(e))};
+                "off", Numbers.format(off(e)), "player", p.getName()};
         List<String> lore = new ArrayList<>();
         for (String line : e.list("lore")) {
             if (line.trim().equals("%price-lines%")) {
@@ -191,7 +221,10 @@ public final class XuShopTab implements MenuTab {
             }
         }
         String lp = linesPath();
-        lore.addAll(Text.fill(gui().list(owned(p, e) ? lp + ".owned-lines" : lp + ".click-lines"), ph));
+        String state = owned(p, e) ? ".owned-lines" : locked(p, e) ? ".locked-lines" : ".click-lines";
+        List<String> tail = gui().list(lp + state);
+        if (tail.isEmpty() && state.equals(".locked-lines")) tail = gui().list(lp + ".click-lines");
+        lore.addAll(Text.fill(tail, ph));
         return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
     }
 

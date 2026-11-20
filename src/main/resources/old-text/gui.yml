@@ -163,6 +163,19 @@ xushop:
       name: '&cBack'
       lore:
       - '&7Back to Ranks'
+    price-lines~2:
+    - '&e⬩ &fGiá: &e%price% Xu'
+    - ''
+    price-discount-lines~2:
+    - '&e⬩ &fGiá: &c&m%base% Xu&r &e%price% Xu'
+    - '&7Giảm %off%%'
+    - ''
+    click-lines~2:
+    - '&8[&#7CFC9AChuột trái để mua&8]'
+    - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
+    owned-lines~2:
+    - '&#7CFC9A✔ Đã sở hữu rank này'
+    - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
 cosmetic-shop:
   title: Cosmetics | %category% (%page%/%pages%)
   tab:
