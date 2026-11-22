@@ -173,7 +173,7 @@ public final class SoulShop {
         int left = left(viewer, id);
         lore.addAll(Text.fill(plugin.gui().list("soul-shop.item-lore"),
                 "price", Numbers.grouped(e == null ? 0 : e.longValue("price", 0))));
-        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00⬩ &fCòn lại: &6%left%"),
+        if (left >= 0) lore.add(Text.fill(plugin.gui().str("soul-shop.stock-line", "&#FFAA00&l◦&#FFAA00 &fCòn lại: &6%left%"),
                 "left", left));
         if (buyable) {
             lore.add("");

@@ -143,11 +143,11 @@ public final class XuShopTab implements MenuTab {
         long price = price(e);
         long base = Math.round(e.num("price", 0));
         if (price < base) {
-            lore.add(Text.fill(gui().str("xushop.price-discount", "&7⬩ Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)"),
+            lore.add(Text.fill(gui().str("xushop.price-discount", "&7&l◦&7 Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)"),
                     "base", Numbers.grouped(base), "price", Numbers.grouped(price),
                     "off", Numbers.format(off(e))));
         } else {
-            lore.add(Text.fill(gui().str("xushop.price", "&7⬩ Giá: &e%price% Xu"), "price", Numbers.grouped(price)));
+            lore.add(Text.fill(gui().str("xushop.price", "&7&l◦&7 Giá: &e%price% Xu"), "price", Numbers.grouped(price)));
         }
         lore.add("");
         lore.add(owned(p, e) ? gui().str("xushop.owned", "&#7CFC9A✔ Đã sở hữu")

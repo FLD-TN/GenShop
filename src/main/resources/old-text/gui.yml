@@ -121,6 +121,25 @@ shop:
   - '&ftại chỗ đặt beacon.'
   - ''
   - '{cost}'
+  amount-line~2: '%color%⬩ &fSố lượng: &ax%amount%'
+  price~2: '%color%⬩ &fGiá: &a%price%'
+  price-discount~2: '%color%⬩ &fGiá: &c&m%base%&r &a%price%'
+  week-line~2: '%color%⬩ &fMở từ: &dTuần %week%'
+  week-lines~2:
+  - ''
+  - '&fYêu cầu:'
+  - '&7⬩ &fMap tuần #%week%'
+  pickaxe-info~2:
+  - '{cost}'
+  - '%color%⬩ &fĐộ bền: &c%durability%'
+  - ''
+  - '&7Phá được Generators'
+  - '&7tới cấp %max%.'
+  pickaxe-info-all~2:
+  - '{cost}'
+  - '%color%⬩ &fĐộ bền: &c%durability%'
+  - ''
+  - '&7Phá được mọi Generators.'
 xushop:
   balance:
     lore:
@@ -142,6 +161,13 @@ xushop:
     - '&e▸ Click to purchase this item.'
     owned-lines:
     - '&a✔ You already own this!'
+    price-lines~2:
+    - '&e⬩ &fGiá: &e%price% Xu'
+    - ''
+    price-discount-lines~2:
+    - '&e⬩ &fGiá: &c&m%base% Xu&r &e%price% Xu'
+    - '&7Giảm %off%%'
+    - ''
   rank:
     price-lines:
     - '&e⬩ &fPrice: &e%price% Xu'
@@ -176,6 +202,8 @@ xushop:
     owned-lines~2:
     - '&#7CFC9A✔ Đã sở hữu rank này'
     - '&8[&#7FDBFFChuột phải để xem quyền lợi rank&8]'
+  price: '&7⬩ Giá: &e%price% Xu'
+  price-discount: '&7⬩ Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
 cosmetic-shop:
   title: Cosmetics | %category% (%page%/%pages%)
   tab:
@@ -192,6 +220,18 @@ cosmetic-shop:
     - ' &7⬩ &cKill & Join Messages'
     - ''
     - '&e▸ Click to browse Cosmetics!'
+    lore~2:
+    - ''
+    - '&fLàm mình nổi bật với danh hiệu,'
+    - '&fmàu chat, phát sáng và hơn nữa.'
+    - ''
+    - '&dGồm có:'
+    - ' &7⬩ &eDanh hiệu'
+    - ' &7⬩ &aMàu chat & màu tên'
+    - ' &7⬩ &bMàu phát sáng'
+    - ' &7⬩ &cTin hạ gục & tin vào server'
+    - ''
+    - '&8[&#7CFC9AChuột trái để xem&8]'
   categories:
     tags:
       title: Tags
@@ -272,6 +312,18 @@ soul-shop:
     - '&#FFD24C⬩ &fLimited Offers'
     - ''
     - '&eClick to open the soul shop'
+    lore~2:
+    - '&fDùng Soul kiếm từ hạ gục'
+    - '&fđổi vật phẩm và quà độc quyền.'
+    - ''
+    - '&#B57BFFSoul của bạn: &f%souls%'
+    - ''
+    - '&#FF6EC7Gồm có:'
+    - '&#FFD24C⬩ &fVật phẩm Soul độc quyền'
+    - '&#FFD24C⬩ &fQuà hiếm'
+    - '&#FFD24C⬩ &fƯu đãi giới hạn'
+    - ''
+    - '&eChuột trái để mở'
   item-lore:
   - ''
   - '&#FFAA00⬩ &fBuy Price: &#FF6E8A%price% Souls'
@@ -314,3 +366,25 @@ soul-shop:
     - ''
     - '&fRefreshes in: &#FF6E8A%refresh%'
     - '&fYour Souls: &#FF6E8A%souls%'
+    lore~2:
+    - ''
+    - '&fShop &#FF6E8ASoul &fcủa GenPvP. Mua món đặc biệt'
+    - '&fbằng &#FF6E8ASoul &fkiếm được ở'
+    - '&fworld Outpost.'
+    - ''
+    - '&#FF6E8ACách kiếm Soul?'
+    - '&#FF6E8A⬩ &fHạ mob nhỏ xuất hiện quanh'
+    - '&f  world Outpost'
+    - '&#FF6E8A⬩ &fMỗi mob nhỏ cho &#FF6E8A+1 Soul'
+    - '&#FF6E8A⬩ &fMỗi boss cho &#FF6E8A+25 Soul'
+    - ''
+    - '&#FF6E8AThông tin shop:'
+    - '&#FF6E8A⬩ &f%size% món đổi theo ngày'
+    - '&#FF6E8A⬩ &fShop đổi món mỗi &#FF6E8A24 giờ'
+    - ''
+    - '&fĐổi món sau: &#FF6E8A%refresh%'
+    - '&fSoul của bạn: &#FF6E8A%souls%'
+  item-lore~2:
+  - ''
+  - '&#FFAA00⬩ &fGiá: &#FF6E8A%price% Soul'
+  stock-line~2: '&#FFAA00⬩ &fCòn lại: &6%left%'

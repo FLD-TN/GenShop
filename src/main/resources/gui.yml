@@ -14,15 +14,15 @@ shop:
   protection-accent: '&7'
   # trống = không có dòng tiêu đề
   info-header: ''
-  amount-line: '%color%⬩ &fSố lượng: &ax%amount%'
-  price: '%color%⬩ &fGiá: &a%price%'
-  price-discount: '%color%⬩ &fGiá: &c&m%base%&r &a%price%'
-  week-line: '%color%⬩ &fMở từ: &dTuần %week%'
+  amount-line: '%color%&l◦%color% &fSố lượng: &ax%amount%'
+  price: '%color%&l◦%color% &fGiá: &a%price%'
+  price-discount: '%color%&l◦%color% &fGiá: &c&m%base%&r &a%price%'
+  week-line: '%color%&l◦%color% &fMở từ: &dTuần %week%'
   # Pika: khối Requirements sau giá (turret Netherite / Flamethrower)
   week-lines:
     - ''
     - '&fYêu cầu:'
-    - '&7⬩ &fMap tuần #%week%'
+    - '&7&l◦&7 &fMap tuần #%week%'
   locked: '&#FF6B6B✘ Cần map tuần #%week%'
   click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
   click-buy-stack: '&8[&#7FDBFFShift + chuột trái để mua %stack%&8]'
@@ -32,13 +32,13 @@ shop:
   # %durability% %max%  ({cost} = chỗ đặt dòng giá)
   pickaxe-info:
     - '{cost}'
-    - '%color%⬩ &fĐộ bền: &c%durability%'
+    - '%color%&l◦%color% &fĐộ bền: &c%durability%'
     - ''
     - '&7Phá được Generators'
     - '&7tới cấp %max%.'
   pickaxe-info-all:
     - '{cost}'
-    - '%color%⬩ &fĐộ bền: &c%durability%'
+    - '%color%&l◦%color% &fĐộ bền: &c%durability%'
     - ''
     - '&7Phá được mọi Generators.'
   # {stats} = dòng chỉ số của chính turret (GenCore items/items.yml turret.stats), {cost} = chỗ đặt dòng giá
@@ -110,17 +110,17 @@ xushop:
       - ''
       - '&aDùng Xu mua &frank&a, &cnâng cấp&a,'
       - '&bquyền lợi &avà đồ trang trí.'
-  price: '&7⬩ Giá: &e%price% Xu'
-  price-discount: '&7⬩ Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
+  price: '&7&l◦&7 Giá: &e%price% Xu'
+  price-discount: '&7&l◦&7 Giá: &m&#FF8A8A%base% Xu&r &e%price% Xu &7(-%off%%)'
   owned: '&#7CFC9A✔ Đã sở hữu'
   click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
   # Voucher (Pika Classes / Passes): %price% %base% %off%
   voucher:
     price-lines:
-      - '&e⬩ &fGiá: &e%price% Xu'
+      - '&e&l◦&e &fGiá: &e%price% Xu'
       - ''
     price-discount-lines:
-      - '&e⬩ &fGiá: &c&m%base% Xu&r &e%price% Xu'
+      - '&e&l◦&e &fGiá: &c&m%base% Xu&r &e%price% Xu'
       - '&7Giảm %off%%'
       - ''
     click-lines:
@@ -190,10 +190,10 @@ cosmetic-shop:
       - '&fmàu chat, phát sáng và hơn nữa.'
       - ''
       - '&dGồm có:'
-      - ' &7⬩ &eDanh hiệu'
-      - ' &7⬩ &aMàu chat & màu tên'
-      - ' &7⬩ &bMàu phát sáng'
-      - ' &7⬩ &cTin hạ gục & tin vào server'
+      - ' &7&l◦&7 &eDanh hiệu'
+      - ' &7&l◦&7 &aMàu chat & màu tên'
+      - ' &7&l◦&7 &bMàu phát sáng'
+      - ' &7&l◦&7 &cTin hạ gục & tin vào server'
       - ''
       - '&8[&#7CFC9AChuột trái để xem&8]'
   # danh mục hàng đầu (ô 2-8), kính xanh dưới danh mục đang mở. Item + tên lấy từ menu Cosmetics của plugin
@@ -294,17 +294,17 @@ soul-shop:
       - '&#B57BFFSoul của bạn: &f%souls%'
       - ''
       - '&#FF6EC7Gồm có:'
-      - '&#FFD24C⬩ &fVật phẩm Soul độc quyền'
-      - '&#FFD24C⬩ &fQuà hiếm'
-      - '&#FFD24C⬩ &fƯu đãi giới hạn'
+      - '&#FFD24C&l◦&#FFD24C &fVật phẩm Soul độc quyền'
+      - '&#FFD24C&l◦&#FFD24C &fQuà hiếm'
+      - '&#FFD24C&l◦&#FFD24C &fƯu đãi giới hạn'
       - ''
       - '&eChuột trái để mở'
   # %price%
   item-lore:
     - ''
-    - '&#FFAA00⬩ &fGiá: &#FF6E8A%price% Soul'
+    - '&#FFAA00&l◦&#FFAA00 &fGiá: &#FF6E8A%price% Soul'
   # %left%
-  stock-line: '&#FFAA00⬩ &fCòn lại: &6%left%'
+  stock-line: '&#FFAA00&l◦&#FFAA00 &fCòn lại: &6%left%'
   click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
   sold-out: '&#FF6B6B✘ Hôm nay đã bán hết'
   # %count%
@@ -337,14 +337,14 @@ soul-shop:
       - '&fworld Outpost.'
       - ''
       - '&#FF6E8ACách kiếm Soul?'
-      - '&#FF6E8A⬩ &fHạ mob nhỏ xuất hiện quanh'
+      - '&#FF6E8A&l◦&#FF6E8A &fHạ mob nhỏ xuất hiện quanh'
       - '&f  world Outpost'
-      - '&#FF6E8A⬩ &fMỗi mob nhỏ cho &#FF6E8A+1 Soul'
-      - '&#FF6E8A⬩ &fMỗi boss cho &#FF6E8A+25 Soul'
+      - '&#FF6E8A&l◦&#FF6E8A &fMỗi mob nhỏ cho &#FF6E8A+1 Soul'
+      - '&#FF6E8A&l◦&#FF6E8A &fMỗi boss cho &#FF6E8A+25 Soul'
       - ''
       - '&#FF6E8AThông tin shop:'
-      - '&#FF6E8A⬩ &f%size% món đổi theo ngày'
-      - '&#FF6E8A⬩ &fShop đổi món mỗi &#FF6E8A24 giờ'
+      - '&#FF6E8A&l◦&#FF6E8A &f%size% món đổi theo ngày'
+      - '&#FF6E8A&l◦&#FF6E8A &fShop đổi món mỗi &#FF6E8A24 giờ'
       - ''
       - '&fĐổi món sau: &#FF6E8A%refresh%'
       - '&fSoul của bạn: &#FF6E8A%souls%'

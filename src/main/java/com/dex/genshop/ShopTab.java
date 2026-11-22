@@ -185,7 +185,7 @@ final class ShopTab implements MenuTab {
         for (String line : o.info()) {
             if (!line.trim().equals("{cost}")) lore.add(Text.fill(line, "color", color));
         }
-        if (o.amount() > 1) lore.add(Text.fill(gui.str("shop.amount-line", "&7⬩ Số lượng: &fx%amount%"),
+        if (o.amount() > 1) lore.add(Text.fill(gui.str("shop.amount-line", "&7&l◦&7 Số lượng: &fx%amount%"),
                 "amount", o.amount(), "color", color));
         while (!lore.isEmpty() && lore.get(lore.size() - 1).isBlank()) lore.remove(lore.size() - 1);
         return lore;
@@ -231,9 +231,9 @@ final class ShopTab implements MenuTab {
         String header = gui().str("shop.info-header", "");
         if (!header.isBlank()) lore.add(header);
         String priceLine = discounted
-                ? Text.fill(gui().str("shop.price-discount", "&7⬩ Giá: &c&m%base%&r &a%price%"),
+                ? Text.fill(gui().str("shop.price-discount", "&7&l◦&7 Giá: &c&m%base%&r &a%price%"),
                 "base", Numbers.money(o.basePrice()), "price", Numbers.money(price), "color", color)
-                : Text.fill(gui().str("shop.price", "&7⬩ Giá: &a%price%"), "price", Numbers.money(price), "color", color);
+                : Text.fill(gui().str("shop.price", "&7&l◦&7 Giá: &a%price%"), "price", Numbers.money(price), "color", color);
         // a "{cost}" line in the entry lore places the price there (lines after it come after the price)
         boolean placed = false;
         for (String line : o.info()) {
@@ -244,12 +244,12 @@ final class ShopTab implements MenuTab {
                 lore.add(Text.fill(line, "color", color));
             }
         }
-        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7⬩ Số lượng: &fx%amount%"),
+        if (o.amount() > 1) lore.add(Text.fill(gui().str("shop.amount-line", "&7&l◦&7 Số lượng: &fx%amount%"),
                 "amount", o.amount(), "color", color));
         if (!placed) lore.add(priceLine);
         if (o.unlockWeek() > 1) {
             List<String> req = gui().list("shop.week-lines");
-            if (req.isEmpty()) req = List.of(gui().str("shop.week-line", "&7⬩ Mở từ: &dTuần %week%"));
+            if (req.isEmpty()) req = List.of(gui().str("shop.week-line", "&7&l◦&7 Mở từ: &dTuần %week%"));
             lore.addAll(Text.fill(req, "week", o.unlockWeek(), "color", color));
         }
         lore.add("");

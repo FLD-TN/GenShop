@@ -126,16 +126,25 @@ categories:
         lore:
         - '{cost}'
         - '&#6FA8DC⬩ &fDuration: &a1'
+        lore~2:
+        - '{cost}'
+        - '&#6FA8DC⬩ &fThời gian bay: &a1'
       firework-2:
         label: Item
         lore:
         - '{cost}'
         - '&#6FA8DC⬩ &fDuration: &a2'
+        lore~2:
+        - '{cost}'
+        - '&#6FA8DC⬩ &fThời gian bay: &a2'
       firework-3:
         label: Item
         lore:
         - '{cost}'
         - '&#6FA8DC⬩ &fDuration: &a3'
+        lore~2:
+        - '{cost}'
+        - '&#6FA8DC⬩ &fThời gian bay: &a3'
   potions:
     name: '&#FF7EB6Potions'
     description:
@@ -147,75 +156,120 @@ categories:
         lore:
         - '%color%⬩ &#FF5555Strength I &7(30s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#FF5555Sức mạnh I &7(30 giây)'
+        - ''
       speed:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FFAASpeed I &7(30s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#55FFAATốc độ I &7(30 giây)'
         - ''
       speed-2:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FFAASpeed II &7(30s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#55FFAATốc độ II &7(30 giây)'
+        - ''
       jump-boost:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FF55Jump Boost I &7(30s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#55FF55Nhảy cao I &7(30 giây)'
         - ''
       jump-boost-2:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FF55Jump Boost II &7(30s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#55FF55Nhảy cao II &7(30 giây)'
+        - ''
       fire-resistance:
         label: Consumable Item
         lore:
         - '%color%⬩ &#FFAA00Fire Resistance I &7(60s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#FFAA00Kháng lửa I &7(60 giây)'
         - ''
       strength-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#FF5555Strength I &7(30s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#FF5555Sức mạnh I &7(30 giây)'
+        - ''
       speed-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FFAASpeed I &7(30s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#55FFAATốc độ I &7(30 giây)'
         - ''
       speed-2-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FFAASpeed II &7(30s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#55FFAATốc độ II &7(30 giây)'
+        - ''
       jump-boost-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FF55Jump Boost I &7(30s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#55FF55Nhảy cao I &7(30 giây)'
         - ''
       jump-boost-2-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#55FF55Jump Boost II &7(30s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#55FF55Nhảy cao II &7(30 giây)'
+        - ''
       fire-resistance-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#FFAA00Fire Resistance I &7(60s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#FFAA00Kháng lửa I &7(60 giây)'
         - ''
       poison-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#AA55FFPoison I &7(15s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#AA55FFĐộc I &7(15 giây)'
+        - ''
       invisibility-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#BFC7D5Invisibility &7(20s)'
         - ''
+        lore~2:
+        - '%color%⬩ &#BFC7D5Tàng hình &7(20 giây)'
+        - ''
       slowness-splash:
         label: Consumable Item
         lore:
         - '%color%⬩ &#FF5555Slowness I &7(15s)'
+        - ''
+        lore~2:
+        - '%color%⬩ &#FF5555Chậm chạp I &7(15 giây)'
         - ''
       spectral-arrow:
         label: Item
