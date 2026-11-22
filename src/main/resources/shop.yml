@@ -10,10 +10,10 @@
 categories:
   generators:
     type: GENERATORS
-    name: '&#FFB86BMáy'
+    name: '&#FFB86BGenerators'
     icon: FURNACE
     description:
-      - '&#BFC7D5Máy tạo tiền, đặt trong cube'
+      - '&#BFC7D5Generators tạo tiền, đặt trong cube'
       - '&#BFC7D5của clan mình'
     discount: {}
   utility:
@@ -55,7 +55,7 @@ categories:
     icon: IRON_PICKAXE
     description:
       - '&#BFC7D5Cúp càng tốt phá được'
-      - '&#BFC7D5máy càng cao'
+      - '&#BFC7D5Generators càng cao'
     discount: {}
   # Combat & Tools (Pika). Giá giáp: mọi món cùng tier cùng giá (theo mũ Pika); kiếm / rìu / giáo = giá cúp cùng tier.
   # Bố cục ô ở menu.yml shop-layouts.shop-tools-combat. Copper cần 1.21.9+, spear 1.21.11.

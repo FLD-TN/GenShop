@@ -238,3 +238,12 @@ categories:
         lore:
         - '&#AA55FFPoison (00:11)'
         - ''
+  generators:
+    name: '&#FFB86BMáy'
+    description:
+    - '&#BFC7D5Máy tạo tiền, đặt trong cube'
+    - '&#BFC7D5của clan mình'
+  tools:
+    description:
+    - '&#BFC7D5Cúp càng tốt phá được'
+    - '&#BFC7D5máy càng cao'
