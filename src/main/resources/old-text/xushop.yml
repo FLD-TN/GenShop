@@ -1200,3 +1200,13 @@ categories:
         - '%price-lines%'
         commands:
         - lp user %player% permission set genlevel.premium true
+categories.passes.entries.premium-level.lore~2:
+  - ''
+  - '&fVượt mọi giới hạn với'
+  - '&9Premium Pass&f: mở thêm'
+  - '&fquà, thưởng và danh vọng.'
+  - ''
+  - '&fMỗi lần nâng cấp cho quà mạnh hơn'
+  - '&fvà lợi thế premium riêng.'
+  - ''
+  - '%price-lines%'
