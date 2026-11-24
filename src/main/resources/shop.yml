@@ -13,15 +13,15 @@ categories:
     name: '&#FFB86BGenerators'
     icon: FURNACE
     description:
-      - '&#BFC7D5Generators tạo tiền, đặt trong cube'
-      - '&#BFC7D5của clan mình'
+      - '&#BFC7D5Generators tạo tiền, đặt trong Cube'
+      - '&#BFC7D5của bang mình'
     discount: {}
   utility:
     type: ITEMS
     name: '&#7FDBFFTiện ích'
     icon: SEA_LANTERN
     description:
-      - '&#BFC7D5Lõi cube, beacon hồi sinh,'
+      - '&#BFC7D5Lõi Cube, beacon hồi sinh,'
       - '&#BFC7D5hopper và đồ xây dựng'
     discount: {}
     entries:

@@ -301,3 +301,9 @@ categories:
     description:
     - '&#BFC7D5Cúp càng tốt phá được'
     - '&#BFC7D5máy càng cao'
+categories.generators.description~2:
+  - '&#BFC7D5Generators tạo tiền, đặt trong cube'
+  - '&#BFC7D5của clan mình'
+categories.utility.description:
+  - '&#BFC7D5Lõi cube, beacon hồi sinh,'
+  - '&#BFC7D5hopper và đồ xây dựng'
