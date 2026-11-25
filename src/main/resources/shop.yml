@@ -121,7 +121,6 @@ categories:
       shield: { kind: ITEM, material: SHIELD, amount: 1, price: 7500, label: 'Vật phẩm' }
       wind-charge: { kind: ITEM, material: WIND_CHARGE, amount: 1, price: 1000000, label: 'Vật phẩm' }
       steak: { kind: ITEM, material: COOKED_BEEF, amount: 16, price: 160, label: 'Đồ ăn' }
-      golden-apple: { kind: ITEM, material: GOLDEN_APPLE, amount: 1, price: 500000, label: 'Đồ ăn' }
       bow: { kind: ITEM, material: BOW, amount: 1, price: 7500, label: 'Vũ khí' }
       crossbow: { kind: ITEM, material: CROSSBOW, amount: 1, price: 1000000, label: 'Vật phẩm' }
       arrow: { kind: ITEM, material: ARROW, amount: 32, price: 500, label: 'Vật phẩm' }

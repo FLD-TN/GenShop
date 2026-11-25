@@ -172,7 +172,9 @@ public final class ShopService {
             case SELL_WAND -> null;
             case OFFLINE_TOKEN -> new Offer(e.id(), null, gui("shop.label-item", "Vật phẩm"), Material.CLOCK, 1,
                     e.price(), e.unlockWeek(), 1, n -> plugin.items().offlineToken(1), List.of());
-            case ITEM -> new Offer(e.id(), e.name().isEmpty() ? null : e.name(),
+            // golden apples are not sold any more (owner 25/11/2026): an old shop.yml entry shows nothing
+            case ITEM -> e.material() == Material.GOLDEN_APPLE || e.material() == Material.ENCHANTED_GOLDEN_APPLE ? null
+                    : new Offer(e.id(), e.name().isEmpty() ? null : e.name(),
                     e.label().isBlank() ? gui("shop.label-item", "Vật phẩm") : e.label(), e.material(), e.amount(), e.price(), e.unlockWeek(),
                     Math.max(1, e.material().getMaxStackSize() / Math.max(1, e.amount())),
                     n -> vanilla(e, n), e.lore());

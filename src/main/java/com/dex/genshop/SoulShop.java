@@ -70,9 +70,20 @@ public final class SoulShop {
         }
     }
 
+    /** Ids of the pool; golden apples are not sold any more (owner 25/11/2026: old soulshop.yml entries skipped). */
+    private List<String> ids() {
+        List<String> out = new ArrayList<>();
+        for (String id : cfg().keys("items")) {
+            String m = cfg().str("items." + id + ".item.material", "").toUpperCase(java.util.Locale.ROOT);
+            if (m.equals("GOLDEN_APPLE") || m.equals("ENCHANTED_GOLDEN_APPLE")) continue;
+            out.add(id);
+        }
+        return out;
+    }
+
     /** Today's items (ids of the pool). */
     public List<String> today() {
-        List<String> pool = new ArrayList<>(cfg().keys("items"));
+        List<String> pool = new ArrayList<>(ids());
         int size = Math.max(1, cfg().integer("rotation.size", 6));
         if (pool.size() <= size) return pool;
         long day = LocalDate.now(zone()).toEpochDay();
@@ -160,7 +171,7 @@ public final class SoulShop {
                         "souls", Numbers.grouped(souls(u)), "refresh", WeekClock.duration(untilRefresh()),
                         "size", cfg().integer("rotation.size", 6)), null);
                 pane.slot(cfg().integer("menu.view-all-slot", 51), Icons.of(plugin.gui(), "soul-shop.view-all",
-                        Material.BEACON, "count", cfg().keys("items").size()), click -> new AllItems(viewer, 0).open());
+                        Material.BEACON, "count", ids().size()), click -> new AllItems(viewer, 0).open());
             }
         };
     }
@@ -242,7 +253,7 @@ public final class SoulShop {
 
         @Override
         protected void draw() {
-            List<String> ids = cfg().keys("items");
+            List<String> ids = ids();
             var l = l();
             int[] cells = l.all('O');
             int per = Math.max(1, cells.length);

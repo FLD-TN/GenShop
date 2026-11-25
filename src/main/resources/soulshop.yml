@@ -74,11 +74,6 @@ items:
     price: 40
     stock: 16
     item: { material: PURPLE_CONCRETE, amount: 64 }
-  golden-apples:
-    name: '&#FFD24CGolden Apple [x3]'
-    price: 30
-    stock: 4
-    item: { material: GOLDEN_APPLE, amount: 3 }
   diamond-spear:
     name: '&bDiamond Spear'
     price: 60
