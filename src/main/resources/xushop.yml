@@ -581,10 +581,10 @@ categories:
     name: '&#7CFC9AVật phẩm'
     icon: CHEST
     description:
-      - '&#BFC7D5Totem, đồ raid, nâng cấp'
+      - '&#BFC7D5Bùa, đồ raid, nâng cấp'
     entries:
       money-totem:
-        name: '&#7CFC9AMoney Totem x5'
+        name: '&#7CFC9ABùa Tài Lộc x5'
         material: EMERALD
         price: 85
         commands:

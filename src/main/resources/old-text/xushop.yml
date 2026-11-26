@@ -1212,3 +1212,6 @@ categories.passes.entries.premium-level.lore~2:
   - '%price-lines%'
 categories.passes.balance-slot: 49
 categories.passes.entries.premium-level.slot: 14
+categories.items.description:
+  - '&#BFC7D5Totem, đồ raid, nâng cấp'
+categories.items.entries.money-totem.name: '&#7CFC9AMoney Totem x5'
