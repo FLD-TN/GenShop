@@ -1215,3 +1215,7 @@ categories.passes.entries.premium-level.slot: 14
 categories.items.description:
   - '&#BFC7D5Totem, đồ raid, nâng cấp'
 categories.items.entries.money-totem.name: '&#7CFC9AMoney Totem x5'
+categories.items.description~2:
+  - '&#BFC7D5Bùa, đồ raid, nâng cấp'
+categories.items.entries.money-totem.name~2: '&#7CFC9ABùa Tài Lộc x5'
+categories.items.entries.pet-box.name: '&#FFB3C1Random Pet Box'

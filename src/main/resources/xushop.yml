@@ -581,10 +581,10 @@ categories:
     name: '&#7CFC9AVật phẩm'
     icon: CHEST
     description:
-      - '&#BFC7D5Bùa, đồ raid, nâng cấp'
+      - '&#BFC7D5Buff, đồ raid, nâng cấp'
     entries:
       money-totem:
-        name: '&#7CFC9ABùa Tài Lộc x5'
+        name: '&#7CFC9AMoney Buff x5'
         material: EMERALD
         price: 85
         commands:
@@ -597,7 +597,7 @@ categories:
           - 'genadmin give %player% bomb instant-breaker 5'
       # Pika Rotational Gold Shop: Random Pet Box (cần plugin GenPets)
       pet-box:
-        name: '&#FFB3C1Random Pet Box'
+        name: '&#FFB3C1Hộp Bùa Ngẫu Nhiên'
         material: PINK_SHULKER_BOX
         price: 200
         commands:
