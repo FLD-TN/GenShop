@@ -102,10 +102,10 @@ items:
     item: { material: NOTE_BLOCK, name: '&#FFD24CBase Class &fContainer' }
     commands: []
   pets-class:
-    name: '&#FFD24CPets Class &fContainer'
+    name: '&#FFD24CBùa Class &fContainer'
     price: 360
     stock: 4
-    item: { material: NOTE_BLOCK, name: '&#FFD24CPets Class &fContainer' }
+    item: { material: NOTE_BLOCK, name: '&#FFD24CBùa Class &fContainer' }
     commands: []
   host-trim:
     name: '&#FF6E8AHost &fTrim Voucher &7(Seasonal)'

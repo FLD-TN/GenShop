@@ -16,3 +16,5 @@ items:
     - ' &9Armor'
     - '&fIngredients:'
     - ' &9Ingots & Crystals'
+items.pets-class.name: '&#FFD24CPets Class &fContainer'
+items.pets-class.item.name: '&#FFD24CPets Class &fContainer'

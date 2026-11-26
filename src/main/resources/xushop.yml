@@ -465,7 +465,7 @@ categories:
         commands:
           - 'lp user %player% permission set gencore.class.bombs true'
       totems:
-        name: '&6&lTotems GKit Voucher'
+        name: '&6&lBuff GKit Voucher'
         material: BOOK
         slot: 30
         price: 430
@@ -474,7 +474,7 @@ categories:
         lore:
           - ''
           - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Totems&f.'
+          - '&avĩnh viễn &fGKit &6Buff&f.'
           - ''
           - '&fNhận xong, GKit này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
@@ -483,7 +483,7 @@ categories:
         commands:
           - 'lp user %player% permission set gencore.class.totems true'
       pets:
-        name: '&6&lPets GKit Voucher'
+        name: '&6&lBùa GKit Voucher'
         material: BOOK
         slot: 31
         price: 145
@@ -492,7 +492,7 @@ categories:
         lore:
           - ''
           - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Pets&f.'
+          - '&avĩnh viễn &fGKit &6Bùa&f.'
           - ''
           - '&fNhận xong, GKit này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'

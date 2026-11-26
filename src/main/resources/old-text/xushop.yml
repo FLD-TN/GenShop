@@ -1223,3 +1223,23 @@ categories.items.entries.money-totem.commands:
   - 'genadmin give %player% totem money 5'
 categories.items.entries.pet-box.commands:
   - 'genpets box %player% random 1'
+categories.classes.entries.totems.name: '&6&lTotems GKit Voucher'
+categories.classes.entries.totems.lore~2:
+  - ''
+  - '&fDùng voucher này để mở'
+  - '&avĩnh viễn &fGKit &6Totems&f.'
+  - ''
+  - '&fNhận xong, GKit này sẽ'
+  - '&fở lại trên tài khoản bạn mãi mãi.'
+  - ''
+  - '%price-lines%'
+categories.classes.entries.pets.name: '&6&lPets GKit Voucher'
+categories.classes.entries.pets.lore~2:
+  - ''
+  - '&fDùng voucher này để mở'
+  - '&avĩnh viễn &fGKit &6Pets&f.'
+  - ''
+  - '&fNhận xong, GKit này sẽ'
+  - '&fở lại trên tài khoản bạn mãi mãi.'
+  - ''
+  - '%price-lines%'
