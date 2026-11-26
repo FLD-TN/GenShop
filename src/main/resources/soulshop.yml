@@ -17,7 +17,7 @@ menu:
 # item = vật phẩm đưa cho người mua (material, amount, name, lore, enchants, potion). commands chạy thêm (%player%).
 # description = dòng hiện trong shop. stock = mỗi người mua tối đa bao nhiêu mỗi ngày (bỏ trống = không giới hạn).
 # Danh sách theo "All Items" của Pika; giá / stock chỉ biết của Lime Concrete (16 Souls, 16), Trim Voucher (350, 2-3),
-# Class Container (360, 4) - còn lại là ước lượng.
+# Class Container (360, 4) - còn lại là ước lượng. Gói quà = nhận đồ của Gói đó 1 lần (genkits give), không mở khoá Gói.
 items:
   stone-bricks:
     name: '&7Stone Bricks [x64]'
@@ -90,25 +90,34 @@ items:
     stock: 1
     item: { material: NETHERITE_SPEAR }
   archer-class:
-    name: '&#FFD24CArcher Class &fContainer'
+    name: '&#FFD24CGói quà &fArcher'
     price: 360
     stock: 4
-    item: { material: NOTE_BLOCK, name: '&#FFD24CArcher Class &fContainer' }
-    commands: []
+    material: NOTE_BLOCK
+    description:
+      - '&7Nhận ngay đồ của Gói Archer'
+      - '&71 lần (không mở khoá Gói)'
+    commands: ['genkits give %player% archer']
   base-class:
-    name: '&#FFD24CBase Class &fContainer'
+    name: '&#FFD24CGói quà &fBase'
     price: 360
     stock: 4
-    item: { material: NOTE_BLOCK, name: '&#FFD24CBase Class &fContainer' }
-    commands: []
+    material: NOTE_BLOCK
+    description:
+      - '&7Nhận ngay đồ của Gói Base'
+      - '&71 lần (không mở khoá Gói)'
+    commands: ['genkits give %player% base']
   pets-class:
-    name: '&#FFD24CBùa Class &fContainer'
+    name: '&#FFD24CGói quà &fBùa'
     price: 360
     stock: 4
-    item: { material: NOTE_BLOCK, name: '&#FFD24CBùa Class &fContainer' }
-    commands: []
+    material: NOTE_BLOCK
+    description:
+      - '&7Nhận ngay đồ của Gói Bùa'
+      - '&71 lần (không mở khoá Gói)'
+    commands: ['genkits give %player% pets']
   host-trim:
-    name: '&#FF6E8AHost &fTrim Voucher &7(Seasonal)'
+    name: '&#FF6E8APhiếu Trim &fHost &7(Theo mùa)'
     price: 350
     stock: 2
     description:
@@ -120,7 +129,7 @@ items:
       - ' &9Thỏi & pha lê'
     item: { material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE }
   shaper-trim:
-    name: '&#FF6E8AShaper &fTrim Voucher &7(Seasonal)'
+    name: '&#FF6E8APhiếu Trim &fShaper &7(Theo mùa)'
     price: 350
     stock: 3
     description:

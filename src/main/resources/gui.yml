@@ -193,7 +193,7 @@ cosmetic-shop:
       - ' &7&l◦&7 &eDanh hiệu'
       - ' &7&l◦&7 &aMàu chat & màu tên'
       - ' &7&l◦&7 &bMàu phát sáng'
-      - ' &7&l◦&7 &cTin hạ gục & tin vào server'
+      - ' &7&l◦&7 &cThông báo hạ & thông báo khi vào máy chủ'
       - ''
       - '&8[&#7CFC9AChuột trái để xem&8]'
   # danh mục hàng đầu (ô 2-8), kính xanh dưới danh mục đang mở. Item + tên lấy từ menu Cosmetics của plugin
@@ -225,15 +225,15 @@ cosmetic-shop:
       lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     kill-messages:
       slot: 7
-      title: 'Tin hạ gục'
+      title: 'Thông báo hạ'
       material: RED_DYE
-      name: '&#FF5555Tin hạ gục'
+      name: '&#FF5555Thông báo hạ'
       lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
     join-messages:
       slot: 8
-      title: 'Tin vào server'
+      title: 'Thông báo khi vào máy chủ'
       material: PAPER
-      name: '&#FF5555Tin vào server'
+      name: '&#FF5555Thông báo khi vào máy chủ'
       lore: ['', '&8[&#7CFC9AChuột trái để xem&8]']
   # món không bán (giá 0, vd hiệu ứng tên động)
   not-for-sale-lines:

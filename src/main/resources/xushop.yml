@@ -263,10 +263,10 @@ categories:
           - 'lp user %player% parent add overlord'
           - 'lp user %player% parent remove ultimate'
   classes:
-    name: '&aClass'
+    name: '&aGói quà'
     icon: CHEST_MINECART
     description:
-      - '&#BFC7D5GKit nhận mỗi 7 ngày ở Loadout > Classes'
+      - '&#BFC7D5Gói nhận lại mỗi 7 ngày ở mục Gói quà'
     # Pika: voucher ở ô 12-16, 21-25, 30-33; giá = giá Pika Gold / 7, giá gốc, không giảm%
     lines: xushop.voucher
     balance-slot: 49
@@ -285,7 +285,7 @@ categories:
         - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
     entries:
       generator:
-        name: '&6&lGenerator GKit Voucher'
+        name: '&6&lGói Generator'
         material: BOOK
         slot: 12
         price: 355
@@ -293,17 +293,17 @@ categories:
         owned-permission: 'gencore.class.generator'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Generator&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Generator&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.generator true'
       netherite:
-        name: '&6&lNetherite GKit Voucher'
+        name: '&6&lGói Netherite'
         material: BOOK
         slot: 13
         price: 215
@@ -311,17 +311,17 @@ categories:
         owned-permission: 'gencore.class.netherite'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Netherite&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Netherite&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.netherite true'
       archer:
-        name: '&6&lArcher GKit Voucher'
+        name: '&6&lGói Archer'
         material: BOOK
         slot: 14
         price: 215
@@ -329,17 +329,17 @@ categories:
         owned-permission: 'gencore.class.archer'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Archer&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Archer&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.archer true'
       protection:
-        name: '&6&lProtection GKit Voucher'
+        name: '&6&lGói Protection'
         material: BOOK
         slot: 15
         price: 715
@@ -347,17 +347,17 @@ categories:
         owned-permission: 'gencore.class.protection'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Protection&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Protection&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.protection true'
       swordsman:
-        name: '&6&lSwordsman GKit Voucher'
+        name: '&6&lGói Swordsman'
         material: BOOK
         slot: 16
         price: 430
@@ -365,17 +365,17 @@ categories:
         owned-permission: 'gencore.class.swordsman'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Swordsman&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Swordsman&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.swordsman true'
       axeman:
-        name: '&6&lAxeman GKit Voucher'
+        name: '&6&lGói Axeman'
         material: BOOK
         slot: 21
         price: 430
@@ -383,17 +383,17 @@ categories:
         owned-permission: 'gencore.class.axeman'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Axeman&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Axeman&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.axeman true'
       fighter:
-        name: '&6&lFighter GKit Voucher'
+        name: '&6&lGói Fighter'
         material: BOOK
         slot: 22
         price: 715
@@ -401,17 +401,17 @@ categories:
         owned-permission: 'gencore.class.fighter'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Fighter&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Fighter&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.fighter true'
       boss:
-        name: '&6&lBoss GKit Voucher'
+        name: '&6&lGói Boss'
         material: BOOK
         slot: 23
         price: 355
@@ -419,17 +419,17 @@ categories:
         owned-permission: 'gencore.class.boss'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Boss&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Boss&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.boss true'
       base:
-        name: '&6&lBase GKit Voucher'
+        name: '&6&lGói Base'
         material: BOOK
         slot: 24
         price: 145
@@ -437,17 +437,17 @@ categories:
         owned-permission: 'gencore.class.base'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Base&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Base&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.base true'
       bombs:
-        name: '&6&lBombs GKit Voucher'
+        name: '&6&lGói Bombs'
         material: BOOK
         slot: 25
         price: 430
@@ -455,17 +455,17 @@ categories:
         owned-permission: 'gencore.class.bombs'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Bombs&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Bombs&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.bombs true'
       totems:
-        name: '&6&lBuff GKit Voucher'
+        name: '&6&lGói Buff'
         material: BOOK
         slot: 30
         price: 430
@@ -473,17 +473,17 @@ categories:
         owned-permission: 'gencore.class.totems'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Buff&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Buff&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.totems true'
       pets:
-        name: '&6&lBùa GKit Voucher'
+        name: '&6&lGói Bùa'
         material: BOOK
         slot: 31
         price: 145
@@ -491,17 +491,17 @@ categories:
         owned-permission: 'gencore.class.pets'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Bùa&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Bùa&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.pets true'
       upgrader:
-        name: '&6&lUpgrader GKit Voucher'
+        name: '&6&lGói Upgrader'
         material: BOOK
         slot: 32
         price: 1070
@@ -509,17 +509,17 @@ categories:
         owned-permission: 'gencore.class.upgrader'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6Upgrader&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6Upgrader&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.upgrader true'
       generatorplus:
-        name: '&6&lGeneratorPlus GKit Voucher'
+        name: '&6&lGói GeneratorPlus'
         material: BOOK
         slot: 33
         price: 570
@@ -527,10 +527,10 @@ categories:
         owned-permission: 'gencore.class.generatorplus'
         lore:
           - ''
-          - '&fDùng voucher này để mở'
-          - '&avĩnh viễn &fGKit &6GeneratorPlus&f.'
+          - '&fDùng phiếu này để mở'
+          - '&avĩnh viễn &fGói &6GeneratorPlus&f.'
           - ''
-          - '&fNhận xong, GKit này sẽ'
+          - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
