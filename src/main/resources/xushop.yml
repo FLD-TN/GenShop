@@ -542,7 +542,7 @@ categories:
     description:
       - '&#BFC7D5Premium Level Pass (Level GenPvP)'
     lines: xushop.voucher
-    balance-slot: 49
+    balance-slot: -1
     help:
       slot: 50
       material: BOOK
@@ -560,7 +560,7 @@ categories:
       premium-level:
         name: '&b&lPremium Level Pass'
         material: PAPER
-        slot: 14
+        slot: 23
         price: 355
         full-lore: true
         owned-permission: 'genlevel.premium'
