@@ -242,9 +242,12 @@ public final class ShopService {
             for (int i = 0; i < n; i++) items.add(o.make().apply(1));
         }
         if (!fits(p, items)) return Result.NO_ROOM;
+        // GenTutorial: the first sword / pickaxe / leather armour of the tutorial is free (one, once)
+        if (n == 1 && plugin.money().balance(p) >= 0 && GenMenuApi.tutorialFree(p, "shop:" + items.get(0).getType().name())) cost = 0;
         if (!plugin.money().take(p, cost)) return Result.NO_MONEY;
         // gear goes through GenItems: one look, origin tag "shop"
         for (ItemStack it : items) p.getInventory().addItem(GenMenuApi.gear(it, "shop", p.getUniqueId()));
+        GenMenuApi.tutorialEvent(p, "shop-buy:" + items.get(0).getType().name());
         return Result.OK;
     }
 
@@ -261,9 +264,12 @@ public final class ShopService {
             for (int i = 0; i < n; i++) items.add(o.make().apply(1));
         }
         if (!fits(p, items)) return Result.NO_ROOM;
+        // GenTutorial: the first sword / pickaxe / leather armour of the tutorial is free (one, once)
+        if (n == 1 && plugin.money().balance(p) >= 0 && GenMenuApi.tutorialFree(p, "shop:" + items.get(0).getType().name())) cost = 0;
         if (!plugin.money().take(p, cost)) return Result.NO_MONEY;
         // gear goes through GenItems: one look, origin tag "shop"
         for (ItemStack it : items) p.getInventory().addItem(GenMenuApi.gear(it, "shop", p.getUniqueId()));
+        GenMenuApi.tutorialEvent(p, "shop-buy:" + items.get(0).getType().name());
         return Result.OK;
     }
 
