@@ -76,6 +76,7 @@ public final class GenShopPlugin extends JavaPlugin {
     private void load() {
         ShopConfig.discounts = GenMenuApi.discounts();
         shop = ShopConfig.from(Cfg.load(this, "shop.yml"), getLogger());
+        Retire.run(this, "xushop.yml", List.of("categories.classes.entries.boss", "categories.classes.entries.generatorplus"));
         xuCfg = Cfg.load(this, "xushop.yml");
         soulCfg = Cfg.load(this, "soulshop.yml");
         gui = Cfg.load(this, "gui.yml");

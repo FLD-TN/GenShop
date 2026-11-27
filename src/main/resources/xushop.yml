@@ -267,7 +267,7 @@ categories:
     icon: CHEST_MINECART
     description:
       - '&#BFC7D5Gói nhận lại mỗi 7 ngày ở mục Gói quà'
-    # Pika: voucher ở ô 12-16, 21-25, 30-33; giá = giá Pika Gold / 7, giá gốc, không giảm%
+    # voucher ở ô 12-16, 21-25, 30-32; giá = giá Pika Gold / 7, giá gốc, không giảm%
     lines: xushop.voucher
     balance-slot: 49
     help:
@@ -410,24 +410,6 @@ categories:
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.fighter true'
-      boss:
-        name: '&6&lGói Boss'
-        material: BOOK
-        slot: 23
-        price: 355
-        full-lore: true
-        owned-permission: 'gencore.class.boss'
-        lore:
-          - ''
-          - '&fDùng phiếu này để mở'
-          - '&avĩnh viễn &fGói &6Boss&f.'
-          - ''
-          - '&fNhận xong, Gói này sẽ'
-          - '&fở lại trên tài khoản bạn mãi mãi.'
-          - ''
-          - '%price-lines%'
-        commands:
-          - 'lp user %player% permission set gencore.class.boss true'
       base:
         name: '&6&lGói Base'
         material: BOOK
@@ -518,24 +500,24 @@ categories:
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.upgrader true'
-      generatorplus:
-        name: '&6&lGói GeneratorPlus'
+      rune:
+        name: '&6&lGói Rune'
         material: BOOK
-        slot: 33
-        price: 570
+        slot: 23
+        price: 215
         full-lore: true
-        owned-permission: 'gencore.class.generatorplus'
+        owned-permission: 'gencore.class.rune'
         lore:
           - ''
           - '&fDùng phiếu này để mở'
-          - '&avĩnh viễn &fGói &6GeneratorPlus&f.'
+          - '&avĩnh viễn &fGói &6Rune&f.'
           - ''
           - '&fNhận xong, Gói này sẽ'
           - '&fở lại trên tài khoản bạn mãi mãi.'
           - ''
           - '%price-lines%'
         commands:
-          - 'lp user %player% permission set gencore.class.generatorplus true'
+          - 'lp user %player% permission set gencore.class.rune true'
   passes:
     name: '&bPass'
     icon: PAPER
