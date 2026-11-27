@@ -590,7 +590,7 @@ categories:
         commands:
           - 'genadmin give %player% buff money 5'
       instant-breaker:
-        name: '&#C3A6FFInstant Block Breaker x5'
+        name: '&c&lBúa Phá Khối &fx5'
         material: ECHO_SHARD
         price: 215
         commands:
