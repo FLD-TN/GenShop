@@ -3,7 +3,8 @@
 # Mỗi món: name, material, lore, price (Xu), discount (% giảm, tuỳ chọn),
 #   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%)
 # Rank: tên và prefix của BoxPvP, quyền lợi theo Pika (hero = Thug ... overlord = Kingpin).
-# Giá tạm: Pika chỉ công bố Thug 1.000 (giá gốc, không giảm), các rank khác là ước lượng.
+# Giá rank (chủ server 28/11/2026): 50 / 120 / 200 / 300 / 450 / 550 / 700 Xu. Mua rank còn được màu chat + màu tên
+# của rank (GenColor, không bán), phiếu Danh hiệu / Thông báo hạ / Thông báo khi vào ngẫu nhiên (GenCosmetic).
 categories:
   ranks:
     name: '&#FFD166Rank'
@@ -29,7 +30,7 @@ categories:
         name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fRank'
         slot: 12
         material: SLIME_BLOCK
-        price: 145
+        price: 50
         owned-permission: 'group.hero'
         announce: true
         full-lore: true
@@ -44,6 +45,9 @@ categories:
           - ' &#2FAE4E| &7Bán &#7FD8BEtất cả vật phẩm &7trong túi đồ &8(&e/sell all&8)'
           - ' &#2FAE4E| &7Chỉnh &#FFB86Bgiờ riêng &7của bạn &8(&e/ptime&8)'
           - ' &#2FAE4E| &7Nhận bộ kit &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &8(&e/kits&8)'
+          - ' &#2FAE4E| &7Mở màu chat &#8BE36AHero &8(&e/chatcolor&8)'
+          - ' &#2FAE4E| &7Mở màu tên &#5FD35AHero &8(&e/namecolor&8)'
+          - ' &#2FAE4E| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
           - ''
           - '&#2FAE4EXem trước'
           - '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &#2FAE4E%player% &7►&8► &fXin chào mọi người!'
@@ -52,12 +56,15 @@ categories:
           - ' &7▸ Rank: &x&a&a&a&a&a&a&lᴍᴇᴍʙᴇʀ'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_hero true'
+          - 'lp user %player% permission set gencolor.color.name.rank_hero true'
+          - 'gencosmetic randomitem %player% tags 1'
           - 'lp user %player% parent add hero'
       master:
         name: '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &fRank'
         slot: 14
         material: LIGHT_BLUE_SHULKER_BOX
-        price: 355
+        price: 120
         owned-permission: 'group.master'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: hero
@@ -77,6 +84,9 @@ categories:
           - ' &#117ED4| &7Tắt nhận &#B8F27Adịch chuyển &8(&e/tptoggle&8)'
           - ' &#117ED4| &7Tắt nhận &#FFD23Ftin nhắn riêng &8(&e/msgtoggle&8)'
           - ' &#117ED4| &7Nhận bộ kit &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &8(&e/kits&8)'
+          - ' &#117ED4| &7Mở màu chat &#5CB8FFMaster &8(&e/chatcolor&8)'
+          - ' &#117ED4| &7Mở màu tên &#3A9BF0Master &8(&e/namecolor&8)'
+          - ' &#117ED4| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
           - ''
           - '&#117ED4Xem trước'
           - '&x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ &#117ED4%player% &7►&8► &fXin chào mọi người!'
@@ -85,13 +95,16 @@ categories:
           - ' &7▸ Rank: &x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_master true'
+          - 'lp user %player% permission set gencolor.color.name.rank_master true'
+          - 'gencosmetic randomitem %player% tags 1'
           - 'lp user %player% parent add master'
           - 'lp user %player% parent remove hero'
       legend:
-        name: '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &fRank'
+        name: '&x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ &fRank'
         slot: 16
         material: ORANGE_SHULKER_BOX
-        price: 715
+        price: 200
         owned-permission: 'group.legend'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: master
@@ -100,32 +113,38 @@ categories:
         preview-kits: [legend, legend-once]
         lore:
           - '&7Bạn nhận mọi quyền lợi của'
-          - '&7rank &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &7và các rank thấp hơn'
+          - '&7rank &x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ &7và các rank thấp hơn'
           - ''
-          - '&#F7F861Quyền lợi'
-          - ' &#F7F861| &7Đặt tối đa &#FFC85714 Generators &8(&e/gens&8)'
-          - ' &#F7F861| &7Mở &#4FD1FF3 túi đồ cá nhân &8(&e/pv&8)'
-          - ' &#F7F861| &7Bán &#7FD8BEtất cả vật phẩm &7trong túi đồ &8(&e/sell all&8)'
-          - ' &#F7F861| &7Chỉnh &#FFB86Bgiờ riêng &7của bạn &8(&e/ptime&8)'
-          - ' &#F7F861| &7Chỉnh &#A3E0FFthời tiết riêng &8(&e/pweather&8)'
-          - ' &#F7F861| &7Tắt nhận &#B8F27Adịch chuyển &8(&e/tptoggle&8)'
-          - ' &#F7F861| &7Tắt nhận &#FFD23Ftin nhắn riêng &8(&e/msgtoggle&8)'
-          - ' &#F7F861| &7Nhận bộ kit &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &8(&e/kits&8)'
+          - '&#FF5C6CQuyền lợi'
+          - ' &#FF5C6C| &7Đặt tối đa &#FFC85714 Generators &8(&e/gens&8)'
+          - ' &#FF5C6C| &7Mở &#4FD1FF3 túi đồ cá nhân &8(&e/pv&8)'
+          - ' &#FF5C6C| &7Bán &#7FD8BEtất cả vật phẩm &7trong túi đồ &8(&e/sell all&8)'
+          - ' &#FF5C6C| &7Chỉnh &#FFB86Bgiờ riêng &7của bạn &8(&e/ptime&8)'
+          - ' &#FF5C6C| &7Chỉnh &#A3E0FFthời tiết riêng &8(&e/pweather&8)'
+          - ' &#FF5C6C| &7Tắt nhận &#B8F27Adịch chuyển &8(&e/tptoggle&8)'
+          - ' &#FF5C6C| &7Tắt nhận &#FFD23Ftin nhắn riêng &8(&e/msgtoggle&8)'
+          - ' &#FF5C6C| &7Nhận bộ kit &x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ &8(&e/kits&8)'
+          - ' &#FF5C6C| &7Mở màu chat &#FF6F7DLegend &8(&e/chatcolor&8)'
+          - ' &#FF5C6C| &7Mở màu tên &#F04456Legend &8(&e/namecolor&8)'
+          - ' &#FF5C6C| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
           - ''
-          - '&#F7F861Xem trước'
-          - '&x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ &#F7F861%player% &7►&8► &fXin chào mọi người!'
+          - '&#FF5C6CXem trước'
+          - '&x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ &#FF5C6C%player% &7►&8► &fXin chào mọi người!'
           - ''
-          - '&#F7F861Yêu cầu'
+          - '&#FF5C6CYêu cầu'
           - ' &7▸ Rank: &x&4&1&a&b&f&f&lᴍ&x&3&7&a&2&f&6&lᴀ&x&2&e&9&9&e&e&ls&x&2&4&9&0&e&5&lᴛ&x&1&b&8&7&d&d&lᴇ&x&1&1&7&e&d&4&lʀ'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_legend true'
+          - 'lp user %player% permission set gencolor.color.name.rank_legend true'
+          - 'gencosmetic randomitem %player% tags 1'
           - 'lp user %player% parent add legend'
           - 'lp user %player% parent remove master'
       champion:
         name: '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &fRank'
         slot: 21
         material: LIME_SHULKER_BOX
-        price: 1145
+        price: 300
         owned-permission: 'group.champion'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: legend
@@ -145,21 +164,29 @@ categories:
           - ' &#D3F66E| &7Tắt nhận &#B8F27Adịch chuyển &8(&e/tptoggle&8)'
           - ' &#D3F66E| &7Tắt nhận &#FFD23Ftin nhắn riêng &8(&e/msgtoggle&8)'
           - ' &#D3F66E| &7Nhận bộ kit &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &8(&e/kits&8)'
+          - ' &#D3F66E| &7Mở màu chat &#D6F98AChampion &8(&e/chatcolor&8)'
+          - ' &#D3F66E| &7Mở màu tên &#C6EE5EChampion &8(&e/namecolor&8)'
+          - ' &#D3F66E| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
+          - ' &#D3F66E| &7Nhận &f1 Phiếu Thông báo hạ ngẫu nhiên'
           - ''
           - '&#D3F66EXem trước'
           - '&x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ &#D3F66E%player% &7►&8► &fXin chào mọi người!'
           - ''
           - '&#D3F66EYêu cầu'
-          - ' &7▸ Rank: &x&f&d&a&9&4&b&lʟ&x&f&c&b&9&4&f&lᴇ&x&f&b&c&9&5&4&lɢ&x&f&9&d&8&5&8&lᴇ&x&f&8&e&8&5&d&lɴ&x&f&7&f&8&6&1&lᴅ'
+          - ' &7▸ Rank: &x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_champion true'
+          - 'lp user %player% permission set gencolor.color.name.rank_champion true'
+          - 'gencosmetic randomitem %player% tags 1'
+          - 'gencosmetic randomitem %player% kill-messages 1'
           - 'lp user %player% parent add champion'
           - 'lp user %player% parent remove legend'
       zeus:
         name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fRank'
         slot: 23
         material: YELLOW_SHULKER_BOX
-        price: 1715
+        price: 450
         owned-permission: 'group.zeus'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: champion
@@ -180,6 +207,10 @@ categories:
           - ' &#F5B800| &7Tắt nhận &#FFD23Ftin nhắn riêng &8(&e/msgtoggle&8)'
           - ' &#F5B800| &7Xem &#FF7FB0túi đồ người khác &8(&e/invsee&8)'
           - ' &#F5B800| &7Nhận bộ kit &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &8(&e/kits&8)'
+          - ' &#F5B800| &7Mở màu chat &#FFE066Zeus &8(&e/chatcolor&8)'
+          - ' &#F5B800| &7Mở màu tên &#F8C61EZeus &8(&e/namecolor&8)'
+          - ' &#F5B800| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
+          - ' &#F5B800| &7Nhận &f1 Phiếu Thông báo hạ ngẫu nhiên'
           - ''
           - '&#F5B800Xem trước'
           - '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &#F5B800%player% &7►&8► &fXin chào mọi người!'
@@ -188,13 +219,17 @@ categories:
           - ' &7▸ Rank: &x&d&2&f&d&8&c&lᴄ&x&d&2&f&c&8&8&lʜ&x&d&2&f&b&8&3&lᴀ&x&d&2&f&a&7&f&lᴍ&x&d&3&f&9&7&b&lᴘ&x&d&3&f&8&7&7&lɪ&x&d&3&f&7&7&2&lᴏ&x&d&3&f&6&6&e&lɴ'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_zeus true'
+          - 'lp user %player% permission set gencolor.color.name.rank_zeus true'
+          - 'gencosmetic randomitem %player% tags 1'
+          - 'gencosmetic randomitem %player% kill-messages 1'
           - 'lp user %player% parent add zeus'
           - 'lp user %player% parent remove champion'
       ultimate:
         name: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fRank'
         slot: 25
         material: PINK_SHULKER_BOX
-        price: 2855
+        price: 550
         owned-permission: 'group.ultimate'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: zeus
@@ -216,6 +251,12 @@ categories:
           - ' &#FD84B5| &7Xem &#FF7FB0túi đồ người khác &8(&e/invsee&8)'
           - ' &#FD84B5| &#7CFC9ATự động bán &7vật phẩm trong túi đồ &8(&e/sell auto&8)'
           - ' &#FD84B5| &7Nhận bộ kit &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &8(&e/kits&8)'
+          - ' &#FD84B5| &7Mở màu chat &#F07AC8Ultimate &8(&e/chatcolor&8)'
+          - ' &#FD84B5| &7Mở màu tên &#E260C6Ultimate &8(&e/namecolor&8)'
+          - ' &#FD84B5| &7Mở màu tên động &#D64DCDUltimate Động &8(&e/namecolor&8)'
+          - ' &#FD84B5| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
+          - ' &#FD84B5| &7Nhận &f1 Phiếu Thông báo hạ ngẫu nhiên'
+          - ' &#FD84B5| &7Nhận &f1 Phiếu Thông báo khi vào ngẫu nhiên'
           - ''
           - '&#FD84B5Xem trước'
           - '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &#FD84B5%player% &7►&8► &fXin chào mọi người!'
@@ -224,13 +265,19 @@ categories:
           - ' &7▸ Rank: &x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_ultimate true'
+          - 'lp user %player% permission set gencolor.color.name.rank_ultimate true'
+          - 'lp user %player% permission set gencolor.color.name.rank_ultimate_dong true'
+          - 'gencosmetic randomitem %player% tags 1'
+          - 'gencosmetic randomitem %player% kill-messages 1'
+          - 'gencosmetic randomitem %player% join-messages 1'
           - 'lp user %player% parent add ultimate'
           - 'lp user %player% parent remove zeus'
       overlord:
         name: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fRank'
         slot: 32
         material: PURPLE_SHULKER_BOX
-        price: 4285
+        price: 700
         owned-permission: 'group.overlord'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: ultimate
@@ -252,6 +299,12 @@ categories:
           - ' &#CD6BC6| &7Xem &#FF7FB0túi đồ người khác &8(&e/invsee&8)'
           - ' &#CD6BC6| &#7CFC9ATự động bán &7vật phẩm trong túi đồ &8(&e/sell auto&8)'
           - ' &#CD6BC6| &7Nhận bộ kit &x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &8(&e/kits&8)'
+          - ' &#CD6BC6| &7Mở màu chat &#A88BFFOverlord &8(&e/chatcolor&8)'
+          - ' &#CD6BC6| &7Mở màu tên &#9472EEOverlord &8(&e/namecolor&8)'
+          - ' &#CD6BC6| &7Mở màu tên động &#7560F5Overlord Động &8(&e/namecolor&8)'
+          - ' &#CD6BC6| &7Nhận &f1 Phiếu Danh hiệu ngẫu nhiên'
+          - ' &#CD6BC6| &7Nhận &f1 Phiếu Thông báo hạ ngẫu nhiên'
+          - ' &#CD6BC6| &7Nhận &f1 Phiếu Thông báo khi vào ngẫu nhiên'
           - ''
           - '&#CD6BC6Xem trước'
           - '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &#CD6BC6%player% &7►&8► &fXin chào mọi người!'
@@ -260,6 +313,12 @@ categories:
           - ' &7▸ Rank: &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
           - '%price-lines%'
         commands:
+          - 'lp user %player% permission set gencolor.color.chat.rank_overlord true'
+          - 'lp user %player% permission set gencolor.color.name.rank_overlord true'
+          - 'lp user %player% permission set gencolor.color.name.rank_overlord_dong true'
+          - 'gencosmetic randomitem %player% tags 1'
+          - 'gencosmetic randomitem %player% kill-messages 1'
+          - 'gencosmetic randomitem %player% join-messages 1'
           - 'lp user %player% parent add overlord'
           - 'lp user %player% parent remove ultimate'
   classes:
