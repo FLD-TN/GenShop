@@ -160,6 +160,11 @@ public final class SoulShop {
                         continue;
                     }
                     pane.slot(slot, item(u, id, true), click -> {
+                        // owner 29/11/2026: right click a Gói quà = what is inside
+                        if (click == ClickType.RIGHT && !previewKits(id).isEmpty()) {
+                            new Contents(viewer, id, null).open();
+                            return;
+                        }
                         if (click != ClickType.LEFT) return;
                         Cfg e = cfg().section("items." + id);
                         pane.confirm("buy", e == null ? id : e.str("name", id),
@@ -191,7 +196,78 @@ public final class SoulShop {
             lore.add(plugin.gui().str(left == 0 ? "soul-shop.sold-out" : "soul-shop.click-buy",
                     left == 0 ? "&#FF6B6B✘ Hôm nay đã bán hết" : "&8[&#7CFC9AChuột trái để mua&8]"));
         }
+        if (!previewKits(id).isEmpty()) {
+            if (!buyable) lore.add("");
+            lore.add(plugin.gui().str("soul-shop.click-preview", "&8[&#7FDBFFChuột phải để xem trước&8]"));
+        }
         return Icons.withLore(base, e == null ? id : e.str("name", null), lore);
+    }
+
+    /**
+     * Kits shown by right click: {@code preview-kits} of the item, else the kits its commands give
+     * ({@code genkits give %player% <kit>}), so the Gói quà entries need no extra line.
+     */
+    private List<String> previewKits(String id) {
+        Cfg e = cfg().section("items." + id);
+        if (e == null) return List.of();
+        List<String> kits = new ArrayList<>(e.list("preview-kits"));
+        if (!kits.isEmpty()) return kits;
+        for (String c : e.list("commands")) {
+            String[] w = c.trim().split("\\s+");
+            if (w.length >= 4 && w[0].equalsIgnoreCase("genkits") && w[1].equalsIgnoreCase("give")) kits.add(w[3]);
+        }
+        return kits;
+    }
+
+    /** The items of a Gói quà (read only); the arrow goes back to the shop or to the page of All Items. */
+    private final class Contents extends com.dex.gencore.gui.Gui {
+        private final String id;
+        private final Integer backPage;
+
+        Contents(Player viewer, String id, Integer backPage) {
+            super(viewer);
+            this.id = id;
+            this.backPage = backPage;
+        }
+
+        private com.dex.gencore.gui.Layout l() {
+            // same frame as the Shop Xu preview (gui.yml xushop.rank.contents)
+            return com.dex.gencore.gui.Layout.menu(plugin.gui(), "xushop.rank.contents");
+        }
+
+        @Override
+        protected int rows() {
+            return l().rows(6);
+        }
+
+        @Override
+        protected String title() {
+            Cfg e = cfg().section("items." + id);
+            return Text.fill(plugin.gui().str("soul-shop.contents-title", "Xem trước %name%"), "name",
+                    Text.plain(e == null ? id : e.str("name", id)));
+        }
+
+        @Override
+        protected void draw() {
+            var l = l();
+            int[] cells = l.all('O');
+            int slot = 0;
+            for (String kit : previewKits(id)) {
+                var k = com.dex.gencore.api.GenMenuApi.kitPreview(kit);
+                if (k == null) continue;
+                if (slot % 9 != 0) slot = (slot / 9 + 1) * 9;
+                if (slot >= cells.length) break;
+                set(cells[slot++], Icons.of(k.icon(), k.name(), plugin.gui().list("xushop.rank.kit-header-lore")), null);
+                for (ItemStack it : k.items()) {
+                    if (slot >= cells.length) break;
+                    set(cells[slot++], it, null);
+                }
+            }
+            set(l.slot('B'), Icons.of(plugin.gui(), "xushop.rank.back", Material.ARROW), click -> {
+                if (backPage != null) new AllItems(viewer, backPage).open();
+                else plugin.menus().openTab(viewer, "soul-shop");
+            });
+        }
     }
 
     private void buy(Player p, String id, MenuTab.Pane pane) {
@@ -260,7 +336,11 @@ public final class SoulShop {
             int i = 0;
             for (String id : Paging.page(ids, page, per)) {
                 if (i >= cells.length) break;
-                set(cells[i++], item(viewer.getUniqueId(), id, false), null);
+                final int at = page;
+                set(cells[i++], item(viewer.getUniqueId(), id, false),
+                        previewKits(id).isEmpty() ? null : click -> {
+                            if (click == ClickType.RIGHT) new Contents(viewer, id, at).open();
+                        });
             }
             if (page > 0) set(l.slot('<'), Icons.of(plugin.gui(), "menu.prev", Material.ARROW), click -> {
                 page--;

@@ -18,6 +18,7 @@ menu:
 # description = dòng hiện trong shop. stock = mỗi người mua tối đa bao nhiêu mỗi ngày (bỏ trống = không giới hạn).
 # Danh sách theo "All Items" của Pika; giá / stock chỉ biết của Lime Concrete (16 Souls, 16), Trim Voucher (350, 2-3),
 # Class Container (360, 4) - còn lại là ước lượng. Gói quà = nhận đồ của Gói đó 1 lần (genkits give), không mở khoá Gói.
+# Gói quà: chuột phải xem trước đồ của Gói (tự lấy từ lệnh genkits give; muốn chỉ định thì thêm preview-kits: [id gói]).
 items:
   stone-bricks:
     name: '&7Stone Bricks [x64]'

@@ -307,6 +307,9 @@ soul-shop:
   stock-line: '&#FFAA00&l◦&#FFAA00 &fCòn lại: &6%left%'
   click-buy: '&8[&#7CFC9AChuột trái để mua&8]'
   sold-out: '&#FF6B6B✘ Hôm nay đã bán hết'
+  # Gói quà (preview-kits, hoặc tự lấy từ lệnh genkits give): chuột phải xem đồ bên trong. %name% = tên món
+  click-preview: '&8[&#7FDBFFChuột phải để xem trước&8]'
+  contents-title: 'Xem trước %name%'
   # %count%
   view-all:
     material: BEACON
