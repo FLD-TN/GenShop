@@ -10,7 +10,7 @@ softdepend: [GenKits, GenColor, GenCosmetic]
 commands:
   genshop-admin:
     description: GenShop admin
-    usage: /genshopadmin reload
+    usage: /genshopadmin <reload|give <người> <nhóm shop> <id món> [số]>
     aliases: [genshopadmin, gshop]
 
 permissions:

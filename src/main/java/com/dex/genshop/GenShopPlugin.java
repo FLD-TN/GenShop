@@ -50,12 +50,16 @@ public final class GenShopPlugin extends JavaPlugin {
         if (cmd != null) {
             cmd.setExecutor((s, c, l, a) -> {
                 if (!s.hasPermission("genshop.admin")) return true;
+                if (a.length >= 4 && a[0].equalsIgnoreCase("give")) {
+                    give(s, a);
+                    return true;
+                }
                 if (a.length > 0 && a[0].equalsIgnoreCase("reload")) {
                     load();
                     registerTabs();
                     s.sendMessage(Text.color("&#7CFC9A✔ Đã tải lại shop.yml, xushop.yml, soulshop.yml, gui.yml, messages.yml"));
                 } else {
-                    s.sendMessage(Text.color("&#FFD166/genshopadmin reload"));
+                    s.sendMessage(Text.color("&#FFD166/genshopadmin reload &7| &e/genshopadmin give <người> <nhóm shop> <id món> [số]"));
                 }
                 return true;
             });
@@ -109,6 +113,44 @@ public final class GenShopPlugin extends JavaPlugin {
                 registered.add(tab.id());
             }
         }
+    }
+
+    /**
+     * {@code give <player> <shop.yml category> <entry id> [amount]} (owner 29/11/2026, envoy prizes): the same item a
+     * purchase gives (potions keep their shop name and effects). A full bag drops the rest at the player's feet.
+     */
+    private void give(org.bukkit.command.CommandSender s, String[] a) {
+        Player p = org.bukkit.Bukkit.getPlayerExact(a[1]);
+        if (p == null) {
+            s.sendMessage(Text.color("&#FF6B6B✘ Không tìm thấy người chơi: &f" + a[1]));
+            return;
+        }
+        var cat = shop.category(a[2]);
+        if (cat == null) {
+            s.sendMessage(Text.color("&#FF6B6B✘ Không có nhóm shop: &f" + a[2]));
+            return;
+        }
+        int n = 1;
+        if (a.length > 4) {
+            try {
+                n = Math.max(1, Math.min(2304, Integer.parseInt(a[4])));
+            } catch (NumberFormatException ex) {
+                s.sendMessage(Text.color("&#FF6B6B✘ Số lượng không hợp lệ: &f" + a[4]));
+                return;
+            }
+        }
+        for (var o : shopService.offers(cat)) {
+            if (!o.id().equalsIgnoreCase(a[3])) continue;
+            for (int i = 0; i < n; i++) {
+                ItemStack it = GenMenuApi.gear(o.make().apply(1), "envoy", p.getUniqueId());
+                for (ItemStack left : p.getInventory().addItem(it).values()) {
+                    p.getWorld().dropItemNaturally(p.getLocation(), left);
+                }
+            }
+            s.sendMessage(Text.color("&#7CFC9A✔ Đã phát &f" + n + "x " + o.id() + " &7(" + cat.id() + ") &#7CFC9Acho &f" + p.getName()));
+            return;
+        }
+        s.sendMessage(Text.color("&#FF6B6B✘ Nhóm &f" + cat.id() + " &#FF6B6Bkhông có món: &f" + a[3]));
     }
 
     private List<ItemStack> potions() {
