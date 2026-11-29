@@ -34,6 +34,7 @@ public final class GenShopPlugin extends JavaPlugin {
     private volatile Cfg soulCfg;
     private ShopService shopService;
     private SoulShop soulShop;
+    private RankVouchers rankVouchers;
     private final List<String> registered = new ArrayList<>();
 
     @Override
@@ -46,6 +47,10 @@ public final class GenShopPlugin extends JavaPlugin {
         // the shop's potions in the Item Library (Consumables)
         GenMenuApi.libraryItems("consumables", p -> potions());
         registerTabs();
+        rankVouchers = new RankVouchers(this);
+        getServer().getPluginManager().registerEvents(rankVouchers, this);
+        var rm = getCommand("rankmua");
+        if (rm != null) rm.setExecutor((s, c, l, a) -> rankVouchers.rankmua(s, a));
         var cmd = getCommand("genshop-admin");
         if (cmd != null) {
             cmd.setExecutor((s, c, l, a) -> {
@@ -54,12 +59,22 @@ public final class GenShopPlugin extends JavaPlugin {
                     give(s, a);
                     return true;
                 }
+                if (a.length >= 1 && a[0].equalsIgnoreCase("rankvoucher")) {
+                    rankVoucherCmd(s, a);
+                    return true;
+                }
+                if (a.length >= 2 && a[0].equalsIgnoreCase("seasonranks")) {
+                    seasonRanksCmd(s, a);
+                    return true;
+                }
                 if (a.length > 0 && a[0].equalsIgnoreCase("reload")) {
                     load();
                     registerTabs();
                     s.sendMessage(Text.color("&#7CFC9A✔ Đã tải lại shop.yml, xushop.yml, soulshop.yml, gui.yml, messages.yml"));
                 } else {
                     s.sendMessage(Text.color("&#FFD166/genshopadmin reload &7| &e/genshopadmin give <người> <nhóm shop> <id món> [số]"));
+                    s.sendMessage(Text.color("&e/genshopadmin rankvoucher <người> <rank> <season|permanent> [số] &7- phiếu rank"));
+                    s.sendMessage(Text.color("&e/genshopadmin seasonranks <list|reset|remove <người>> &7- rank theo mùa"));
                 }
                 return true;
             });
@@ -68,6 +83,7 @@ public final class GenShopPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (rankVouchers != null) rankVouchers.close();
         try {
             for (String id : registered) GenMenuApi.unregisterTab(id);
             GenMenuApi.setGeneratorPrice(null);
@@ -151,6 +167,74 @@ public final class GenShopPlugin extends JavaPlugin {
             return;
         }
         s.sendMessage(Text.color("&#FF6B6B✘ Nhóm &f" + cat.id() + " &#FF6B6Bkhông có món: &f" + a[3]));
+    }
+
+    public RankVouchers rankVouchers() {
+        return rankVouchers;
+    }
+
+    /** /genshopadmin rankvoucher <player> <rank> <season|permanent> [amount] */
+    private void rankVoucherCmd(org.bukkit.command.CommandSender s, String[] a) {
+        if (a.length < 4) {
+            s.sendMessage(Text.color("&#FF6B6B✘ /genshopadmin rankvoucher <người> <" + String.join("|", rankVouchers.ladder())
+                    + "> <season|permanent> [số]"));
+            return;
+        }
+        Player p = org.bukkit.Bukkit.getPlayerExact(a[1]);
+        String rank = a[2].toLowerCase(java.util.Locale.ROOT);
+        String kind = a[3].toLowerCase(java.util.Locale.ROOT);
+        if (p == null) {
+            s.sendMessage(Text.color("&#FF6B6B✘ Không tìm thấy người chơi: &f" + a[1]));
+            return;
+        }
+        if (!rankVouchers.ladder().contains(rank) || !(kind.equals("season") || kind.equals("permanent"))) {
+            s.sendMessage(Text.color("&#FF6B6B✘ Rank: " + String.join(", ", rankVouchers.ladder()) + " | loại: season, permanent"));
+            return;
+        }
+        int n = 1;
+        if (a.length > 4) {
+            try {
+                n = Math.max(1, Math.min(64, Integer.parseInt(a[4])));
+            } catch (NumberFormatException ex) {
+                s.sendMessage(Text.color("&#FF6B6B✘ Số lượng không hợp lệ: &f" + a[4]));
+                return;
+            }
+        }
+        ItemStack it = rankVouchers.create(rank, kind.equals("season"), n);
+        for (ItemStack left : p.getInventory().addItem(it).values()) p.getWorld().dropItemNaturally(p.getLocation(), left);
+        s.sendMessage(Text.color("&#7CFC9A✔ Đã phát &f" + n + "x &#7CFC9Aphiếu rank &f" + rank + " (" + kind + ") &#7CFC9Acho &f" + p.getName()));
+    }
+
+    /** /genshopadmin seasonranks <list|reset|remove <player>> */
+    private void seasonRanksCmd(org.bukkit.command.CommandSender s, String[] a) {
+        switch (a[1].toLowerCase(java.util.Locale.ROOT)) {
+            case "list" -> {
+                List<String> l = rankVouchers.list();
+                s.sendMessage(Text.color("&#FFD166Rank theo mùa: &f" + l.size()));
+                for (String line : l) s.sendMessage(Text.color("&7- &f" + line));
+            }
+            case "reset" -> {
+                if (a.length < 3 || !a[2].equalsIgnoreCase("confirm")) {
+                    s.sendMessage(Text.color("&#FFD166(!) Gỡ rank theo mùa của MỌI người (hết mùa). Gõ &e/genshopadmin seasonranks reset confirm"));
+                    return;
+                }
+                int n = rankVouchers.resetAll(s);
+                s.sendMessage(Text.color("&#7CFC9A✔ Đã gỡ rank theo mùa của &f" + n + " &#7CFC9Angười"));
+            }
+            case "remove" -> {
+                if (a.length < 3) {
+                    s.sendMessage(Text.color("&#FF6B6B✘ /genshopadmin seasonranks remove <người>"));
+                    return;
+                }
+                org.bukkit.OfflinePlayer op = org.bukkit.Bukkit.getOfflinePlayerIfCached(a[2]);
+                if (op == null || !rankVouchers.remove(op.getUniqueId())) {
+                    s.sendMessage(Text.color("&#FF6B6B✘ &f" + a[2] + " &#FF6B6Bkhông có rank theo mùa"));
+                    return;
+                }
+                s.sendMessage(Text.color("&#7CFC9A✔ Đã gỡ rank theo mùa của &f" + a[2]));
+            }
+            default -> s.sendMessage(Text.color("&#FF6B6B✘ /genshopadmin seasonranks <list|reset|remove <người>>"));
+        }
     }
 
     private List<ItemStack> potions() {

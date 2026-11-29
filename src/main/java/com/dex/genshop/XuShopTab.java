@@ -84,6 +84,7 @@ public final class XuShopTab implements MenuTab {
                         plugin.messages().send(viewer, "xushop-owned");
                         return;
                     }
+                    if (seasonLocked(viewer, e)) return;
                     if (locked(viewer, e)) {
                         sendLocked(viewer, e);
                         return;
@@ -105,7 +106,19 @@ public final class XuShopTab implements MenuTab {
 
     private boolean owned(Player p, Cfg e) {
         String perm = e.str("owned-permission", "");
-        return !perm.isBlank() && p.hasPermission(perm);
+        if (perm.isBlank()) return false;
+        // a season rank (rank voucher) is not owned for good: the ranks count from the one before the voucher
+        Boolean forGood = plugin.rankVouchers() == null ? null : plugin.rankVouchers().ownedForGood(p, perm);
+        return forGood != null ? forGood : p.hasPermission(perm);
+    }
+
+    /** Season rank on: the rank shop is locked (owner 29/11/2026), the message says how to take it off. */
+    private boolean seasonLocked(Player p, Cfg e) {
+        var rv = plugin.rankVouchers();
+        if (rv == null || !rv.seasonActive(p.getUniqueId()) || !e.str("owned-permission", "").startsWith("group.")) return false;
+        plugin.messages().send(p, "xushop-rank-season-locked", "rank", e.str("name", ""));
+        plugin.sounds().error(p);
+        return true;
     }
 
     /** The entry needs another entry first ({@code requires}: ranks are bought one after another). */
@@ -161,6 +174,7 @@ public final class XuShopTab implements MenuTab {
             plugin.messages().send(p, "xushop-owned");
             return;
         }
+        if (seasonLocked(p, e)) return;
         if (locked(p, e)) {
             sendLocked(p, e);
             return;

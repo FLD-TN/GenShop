@@ -351,3 +351,38 @@ soul-shop:
       - ''
       - '&fĐổi món sau: &#FF6E8A%refresh%'
       - '&fSoul của bạn: &#FF6E8A%souls%'
+
+# Phiếu rank (/genshopadmin rankvoucher <người> <rank> <season|permanent>). %rank% = prefix rank, %color% = màu đầu
+# của prefix, %prev% = rank ngay dưới. season = tới hết mùa (gỡ khi reset mùa), permanent = vĩnh viễn như mua
+rank-voucher:
+  member: '&7Member'
+  season:
+    material: PAPER
+    name: '%color%&lPhiếu Rank %rank% &7(Theo mùa)'
+    lore:
+      - '&7Nhận &afree &7rank %rank%'
+      - '&7tới hết mùa này.'
+      - ''
+      - '&aDùng ngay &7để có mọi quyền lợi'
+      - '&7của rank trong &bmùa này&7.'
+      - ''
+      - '&cCó thời hạn: &7rank mất khi'
+      - '&7hết mùa. Trong lúc dùng, Shop Xu'
+      - '&7khoá mua rank (/rankmua để gỡ).'
+  permanent:
+    material: NAME_TAG
+    name: '%color%&lPhiếu Rank %rank%'
+    lore:
+      - '&7Ai bảo không thể có'
+      - '&7rank &dfree&7?'
+      - ''
+      - '&7Dùng phiếu để mở &avĩnh viễn'
+      - '&7mọi quyền lợi của rank %rank%&7.'
+      - ''
+      - '&7Rank là của bạn mãi mãi.'
+    requires-lines:
+      - ''
+      - '&7Yêu cầu: có rank %prev%'
+  click-lines:
+    - ''
+    - '&8[&#7CFC9AChuột phải 2 lần để dùng&8]'

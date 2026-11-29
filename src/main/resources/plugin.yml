@@ -13,6 +13,10 @@ commands:
     usage: /genshopadmin <reload|give <người> <nhóm shop> <id món> [số]>
     aliases: [genshopadmin, gshop]
 
+  rankmua:
+    description: Rank theo mùa (phiếu rank) - xem / gỡ
+    usage: /rankmua [go]
+
 permissions:
   genshop.admin:
     description: /genshopadmin
