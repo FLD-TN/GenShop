@@ -261,7 +261,8 @@ final class ShopTab implements MenuTab {
                     "week", o.unlockWeek()));
         } else {
             lore.add(gui().str("shop.click-buy", "&8[&#7CFC9AChuột trái để mua&8]"));
-            if (o.maxStack() > 1) lore.add(Text.fill(gui().str("shop.click-buy-stack",
+            // owner 29/11/2026: not on the tabs with the quantity menu (Block thủ...): a click opens it anyway
+            if (o.maxStack() > 1 && !quantityTab()) lore.add(Text.fill(gui().str("shop.click-buy-stack",
                     "&8[&#7FDBFFShift + chuột trái để mua %stack%&8]"), "stack", o.maxStack() * o.amount()));
         }
         // no name in the config: the item name in its tier colour (Pika)
