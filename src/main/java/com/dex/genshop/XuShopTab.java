@@ -225,6 +225,10 @@ public final class XuShopTab implements MenuTab {
         List<String> tail = gui().list(lp + state);
         if (tail.isEmpty() && state.equals(".locked-lines")) tail = gui().list(lp + ".click-lines");
         lore.addAll(Text.fill(tail, ph));
+        // a preview by right click (Gói quà: what the gói gives, owner 29/11/2026) when the lines do not say it yet
+        if (!e.list("preview-kits").isEmpty() && tail.stream().noneMatch(l -> l.contains("Chuột phải"))) {
+            lore.add(gui().str("xushop.click-preview", "&8[&#7FDBFFChuột phải để xem trước&8]"));
+        }
         return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
     }
 

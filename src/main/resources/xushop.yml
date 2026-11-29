@@ -345,6 +345,7 @@ categories:
     entries:
       generator:
         name: '&6&lGói Generator'
+        preview-kits: [generator]
         material: BOOK
         slot: 12
         price: 355
@@ -363,6 +364,7 @@ categories:
           - 'lp user %player% permission set gencore.class.generator true'
       netherite:
         name: '&6&lGói Netherite'
+        preview-kits: [netherite]
         material: BOOK
         slot: 13
         price: 215
@@ -381,6 +383,7 @@ categories:
           - 'lp user %player% permission set gencore.class.netherite true'
       archer:
         name: '&6&lGói Archer'
+        preview-kits: [archer]
         material: BOOK
         slot: 14
         price: 215
@@ -399,6 +402,7 @@ categories:
           - 'lp user %player% permission set gencore.class.archer true'
       protection:
         name: '&6&lGói Protection'
+        preview-kits: [protection]
         material: BOOK
         slot: 15
         price: 715
@@ -417,6 +421,7 @@ categories:
           - 'lp user %player% permission set gencore.class.protection true'
       swordsman:
         name: '&6&lGói Swordsman'
+        preview-kits: [swordsman]
         material: BOOK
         slot: 16
         price: 430
@@ -435,6 +440,7 @@ categories:
           - 'lp user %player% permission set gencore.class.swordsman true'
       axeman:
         name: '&6&lGói Axeman'
+        preview-kits: [axeman]
         material: BOOK
         slot: 21
         price: 430
@@ -453,6 +459,7 @@ categories:
           - 'lp user %player% permission set gencore.class.axeman true'
       fighter:
         name: '&6&lGói Fighter'
+        preview-kits: [fighter]
         material: BOOK
         slot: 22
         price: 715
@@ -471,6 +478,7 @@ categories:
           - 'lp user %player% permission set gencore.class.fighter true'
       base:
         name: '&6&lGói Base'
+        preview-kits: [base]
         material: BOOK
         slot: 24
         price: 145
@@ -489,6 +497,7 @@ categories:
           - 'lp user %player% permission set gencore.class.base true'
       bombs:
         name: '&6&lGói Bombs'
+        preview-kits: [bombs]
         material: BOOK
         slot: 25
         price: 430
@@ -507,6 +516,7 @@ categories:
           - 'lp user %player% permission set gencore.class.bombs true'
       totems:
         name: '&6&lGói Buff'
+        preview-kits: [totems]
         material: BOOK
         slot: 30
         price: 430
@@ -525,6 +535,7 @@ categories:
           - 'lp user %player% permission set gencore.class.totems true'
       pets:
         name: '&6&lGói Bùa'
+        preview-kits: [pets]
         material: BOOK
         slot: 31
         price: 145
@@ -543,6 +554,7 @@ categories:
           - 'lp user %player% permission set gencore.class.pets true'
       upgrader:
         name: '&6&lGói Upgrader'
+        preview-kits: [upgrader]
         material: BOOK
         slot: 32
         price: 1070
@@ -561,6 +573,7 @@ categories:
           - 'lp user %player% permission set gencore.class.upgrader true'
       rune:
         name: '&6&lGói Rune'
+        preview-kits: [rune]
         material: BOOK
         slot: 23
         price: 215
