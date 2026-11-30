@@ -1794,3 +1794,4 @@ categories.classes.entries.fighter.price~2: 200
 categories.classes.entries.bombs.price~2: 140
 categories.classes.entries.totems.price~2: 140
 categories.classes.entries.upgrader.price~2: 280
+categories.items.entries.pet-box.material: 'PINK_SHULKER_BOX'

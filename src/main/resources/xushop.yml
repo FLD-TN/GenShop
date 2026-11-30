@@ -768,7 +768,7 @@ categories:
       # Pika Rotational Gold Shop: Random Pet Box (cần plugin GenPets)
       pet-box:
         name: '&#FFB3C1Hộp Bùa Ngẫu Nhiên'
-        material: PINK_SHULKER_BOX
+        material: NOTE_BLOCK
         price: 200
         commands:
           - 'genbua box %player% random 1'
