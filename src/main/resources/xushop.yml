@@ -1,7 +1,8 @@
 # GenShop - xushop.yml: Shop Xu (PlayerPoints) trong menu tổng. Mỗi nhóm là 1 tab (menu.yml: xushop:<nhóm>).
 # Xu được đọc / trừ theo offline.gold-placeholder và offline.gold-take-command trong config.yml.
 # Mỗi món: name, material, lore, price (Xu), discount (% giảm, tuỳ chọn),
-#   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%)
+#   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%),
+#   amount: số hiện trên icon (gói nhiều món, vd chìa x3)
 # Rank: tên và prefix của BoxPvP, quyền lợi theo Pika (hero = Thug ... overlord = Kingpin).
 # Giá rank (chủ server 30/11/2026): 50 / 120 / 200 / 300 / 400 / 500 / 600 Xu. Mua rank còn được màu chat + màu tên
 # của rank (GenColor, không bán), phiếu Danh hiệu / Thông báo hạ / Thông báo khi vào ngẫu nhiên (GenCosmetic).
@@ -326,8 +327,7 @@ categories:
     icon: CHEST_MINECART
     description:
       - '&#BFC7D5Gói nhận lại mỗi 7 ngày ở mục Gói quà'
-    # voucher ở ô 12-16, 21-25, 30-32. Giá (30/11/2026) quy theo thang giá rank của server: Pika 145 / 215 / 355 /
-    # 430 / 715 / 1070 -> 50 / 75 / 120 / 140 / 200 / 280 Xu (gói càng nhiều quà càng đắt, nhận lại mỗi 7 ngày)
+    # voucher ở ô 12-16, 21-25, 30-32. Giá chủ server chốt 30/11/2026 (gói nhận lại mỗi 7 ngày)
     lines: xushop.voucher
     balance-slot: 49
     help:
@@ -406,7 +406,7 @@ categories:
         preview-kits: [protection]
         material: BOOK
         slot: 15
-        price: 200
+        price: 140
         full-lore: true
         owned-permission: 'gencore.class.protection'
         lore:
@@ -425,7 +425,7 @@ categories:
         preview-kits: [swordsman]
         material: BOOK
         slot: 16
-        price: 140
+        price: 100
         full-lore: true
         owned-permission: 'gencore.class.swordsman'
         lore:
@@ -444,7 +444,7 @@ categories:
         preview-kits: [axeman]
         material: BOOK
         slot: 21
-        price: 140
+        price: 30
         full-lore: true
         owned-permission: 'gencore.class.axeman'
         lore:
@@ -463,7 +463,7 @@ categories:
         preview-kits: [fighter]
         material: BOOK
         slot: 22
-        price: 200
+        price: 120
         full-lore: true
         owned-permission: 'gencore.class.fighter'
         lore:
@@ -501,7 +501,7 @@ categories:
         preview-kits: [bombs]
         material: BOOK
         slot: 25
-        price: 140
+        price: 120
         full-lore: true
         owned-permission: 'gencore.class.bombs'
         lore:
@@ -520,7 +520,7 @@ categories:
         preview-kits: [totems]
         material: BOOK
         slot: 30
-        price: 140
+        price: 50
         full-lore: true
         owned-permission: 'gencore.class.totems'
         lore:
@@ -558,7 +558,7 @@ categories:
         preview-kits: [upgrader]
         material: BOOK
         slot: 32
-        price: 280
+        price: 200
         full-lore: true
         owned-permission: 'gencore.class.upgrader'
         lore:
@@ -591,7 +591,7 @@ categories:
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.rune true'
-  # Chìa khoá Rương Warlord (crate season của ExcellentCrates), 1 hàng giữa menu, càng nhiều càng rẻ
+  # Chìa khoá Rương Warlord (crate season của ExcellentCrates): x1 / x3 / x5 ô 12 / 14 / 16, x12 / x32 ô 31 / 33
   keys:
     name: '&#F2945EChìa khoá'
     icon: TRIPWIRE_HOOK
@@ -613,7 +613,7 @@ categories:
       key-1:
         name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx1'
         material: TRIPWIRE_HOOK
-        slot: 20
+        slot: 12
         price: 50
         full-lore: true
         lore:
@@ -631,7 +631,8 @@ categories:
       key-3:
         name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx3'
         material: TRIPWIRE_HOOK
-        slot: 21
+        slot: 14
+        amount: 3
         price: 150
         full-lore: true
         lore:
@@ -649,7 +650,8 @@ categories:
       key-5:
         name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx5'
         material: TRIPWIRE_HOOK
-        slot: 22
+        slot: 16
+        amount: 5
         price: 250
         full-lore: true
         lore:
@@ -667,7 +669,8 @@ categories:
       key-12:
         name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx12'
         material: TRIPWIRE_HOOK
-        slot: 23
+        slot: 31
+        amount: 12
         price: 500
         full-lore: true
         lore:
@@ -686,7 +689,8 @@ categories:
       key-32:
         name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx32'
         material: TRIPWIRE_HOOK
-        slot: 24
+        slot: 33
+        amount: 32
         price: 1250
         full-lore: true
         lore:

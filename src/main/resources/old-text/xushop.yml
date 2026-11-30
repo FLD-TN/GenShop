@@ -1787,3 +1787,10 @@ categories.classes.entries.totems.price: 430
 categories.classes.entries.pets.price: 145
 categories.classes.entries.upgrader.price: 1070
 categories.classes.entries.rune.price: 215
+categories.classes.entries.protection.price~2: 200
+categories.classes.entries.swordsman.price~2: 140
+categories.classes.entries.axeman.price~2: 140
+categories.classes.entries.fighter.price~2: 200
+categories.classes.entries.bombs.price~2: 140
+categories.classes.entries.totems.price~2: 140
+categories.classes.entries.upgrader.price~2: 280

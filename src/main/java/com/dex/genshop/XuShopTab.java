@@ -165,7 +165,7 @@ public final class XuShopTab implements MenuTab {
         lore.add("");
         lore.add(owned(p, e) ? gui().str("xushop.owned", "&#7CFC9A✔ Đã sở hữu")
                 : gui().str("xushop.click-buy", "&8[&#7CFC9AChuột trái 2 lần để mua&8]"));
-        return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
+        return amount(Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore), e);
     }
 
     private void buy(Player p, String id, Cfg e, Pane pane) {
@@ -220,6 +220,20 @@ public final class XuShopTab implements MenuTab {
         return c == null ? "xushop.rank" : c.str("lines", "xushop.rank");
     }
 
+    /** {@code amount} of the entry on the icon (owner 30/11/2026: key packs show x3, x5...). */
+    private static ItemStack amount(ItemStack it, Cfg e) {
+        int n = e.integer("amount", 1);
+        if (n > 1) {
+            if (it.getMaxStackSize() < n) {
+                var meta = it.getItemMeta();
+                meta.setMaxStackSize(Math.min(99, n));
+                it.setItemMeta(meta);
+            }
+            it.setAmount(Math.min(99, n));
+        }
+        return it;
+    }
+
     private ItemStack fullItem(Player p, Cfg e) {
         long price = price(e);
         long base = Math.round(e.num("price", 0));
@@ -243,7 +257,7 @@ public final class XuShopTab implements MenuTab {
         if (!e.list("preview-kits").isEmpty() && tail.stream().noneMatch(l -> l.contains("Chuột phải"))) {
             lore.add(gui().str("xushop.click-preview", "&8[&#7FDBFFChuột phải để xem trước&8]"));
         }
-        return Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore);
+        return amount(Icons.of(Icons.material(e.str("material", "PAPER"), Material.PAPER), e.str("name", "?"), lore), e);
     }
 
     /** Right click on a rank: the items of its kits ({@code preview-kits}), read only; the arrow goes back. */
