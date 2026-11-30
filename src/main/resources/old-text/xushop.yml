@@ -1768,3 +1768,22 @@ categories.ranks.entries.overlord.lore~11:
   - '&#CD6BC6Yêu cầu'
   - ' &7▸ Rank: &x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ'
   - '%price-lines%'
+categories.ranks.entries.hero.material: 'SLIME_BLOCK'
+categories.ranks.entries.legend.material: 'ORANGE_SHULKER_BOX'
+categories.ranks.entries.zeus.price~2: 450
+categories.ranks.entries.ultimate.price~2: 550
+categories.ranks.entries.overlord.price~2: 700
+categories.passes.entries.premium-level.price: 355
+categories.classes.entries.generator.price: 355
+categories.classes.entries.netherite.price: 215
+categories.classes.entries.archer.price: 215
+categories.classes.entries.protection.price: 715
+categories.classes.entries.swordsman.price: 430
+categories.classes.entries.axeman.price: 430
+categories.classes.entries.fighter.price: 715
+categories.classes.entries.base.price: 145
+categories.classes.entries.bombs.price: 430
+categories.classes.entries.totems.price: 430
+categories.classes.entries.pets.price: 145
+categories.classes.entries.upgrader.price: 1070
+categories.classes.entries.rune.price: 215

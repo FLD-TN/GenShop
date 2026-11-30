@@ -3,7 +3,7 @@
 # Mỗi món: name, material, lore, price (Xu), discount (% giảm, tuỳ chọn),
 #   owned-permission: có quyền này = hiện "Đã sở hữu" và không mua lại, commands: chạy khi mua (%player%)
 # Rank: tên và prefix của BoxPvP, quyền lợi theo Pika (hero = Thug ... overlord = Kingpin).
-# Giá rank (chủ server 28/11/2026): 50 / 120 / 200 / 300 / 450 / 550 / 700 Xu. Mua rank còn được màu chat + màu tên
+# Giá rank (chủ server 30/11/2026): 50 / 120 / 200 / 300 / 400 / 500 / 600 Xu. Mua rank còn được màu chat + màu tên
 # của rank (GenColor, không bán), phiếu Danh hiệu / Thông báo hạ / Thông báo khi vào ngẫu nhiên (GenCosmetic).
 categories:
   ranks:
@@ -29,7 +29,7 @@ categories:
       hero:
         name: '&x&9&B&F&2&6&B&lʜ&x&7&7&D&B&6&1&lᴇ&x&5&3&C&5&5&8&lʀ&x&2&F&A&E&4&E&lᴏ &fRank'
         slot: 12
-        material: SLIME_BLOCK
+        material: GREEN_SHULKER_BOX
         price: 50
         owned-permission: 'group.hero'
         announce: true
@@ -103,7 +103,7 @@ categories:
       legend:
         name: '&x&f&f&5&c&6&c&lʟ&x&f&7&5&1&6&3&lᴇ&x&e&f&4&6&5&9&lɢ&x&e&7&3&c&5&0&lᴇ&x&d&f&3&1&4&6&lɴ&x&d&7&2&6&3&d&lᴅ &fRank'
         slot: 16
-        material: ORANGE_SHULKER_BOX
+        material: RED_SHULKER_BOX
         price: 200
         owned-permission: 'group.legend'
         # Phải có rank này trước (mua lần lượt từng rank)
@@ -186,7 +186,7 @@ categories:
         name: '&x&F&F&F&2&7&A&lᴢ&x&F&C&D&F&5&1&lᴇ&x&F&8&C&B&2&9&lᴜ&x&F&5&B&8&0&0&ls &fRank'
         slot: 23
         material: YELLOW_SHULKER_BOX
-        price: 450
+        price: 400
         owned-permission: 'group.zeus'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: champion
@@ -229,7 +229,7 @@ categories:
         name: '&x&d&6&4&d&c&d&lᴜ&x&e&0&5&5&c&6&lʟ&x&e&9&5&d&c&0&lᴛ&x&f&3&6&5&b&9&lɪ&x&f&c&6&d&b&2&lᴍ&x&f&c&7&5&b&3&lᴀ&x&f&d&7&c&b&4&lᴛ&x&f&d&8&4&b&5&lᴇ &fRank'
         slot: 25
         material: PINK_SHULKER_BOX
-        price: 550
+        price: 500
         owned-permission: 'group.ultimate'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: zeus
@@ -277,7 +277,7 @@ categories:
         name: '&x&7&5&6&0&f&5&lᴏ&x&7&e&6&1&f&2&lᴠ&x&8&7&6&2&e&e&lᴇ&x&8&f&6&2&e&b&lʀ&x&9&8&6&3&e&7&lʟ&x&a&a&6&6&d&c&lᴏ&x&b&b&6&8&d&1&lʀ&x&c&d&6&b&c&6&lᴅ &fRank'
         slot: 32
         material: PURPLE_SHULKER_BOX
-        price: 700
+        price: 600
         owned-permission: 'group.overlord'
         # Phải có rank này trước (mua lần lượt từng rank)
         requires: ultimate
@@ -326,7 +326,8 @@ categories:
     icon: CHEST_MINECART
     description:
       - '&#BFC7D5Gói nhận lại mỗi 7 ngày ở mục Gói quà'
-    # voucher ở ô 12-16, 21-25, 30-32; giá = giá Pika Gold / 7, giá gốc, không giảm%
+    # voucher ở ô 12-16, 21-25, 30-32. Giá (30/11/2026) quy theo thang giá rank của server: Pika 145 / 215 / 355 /
+    # 430 / 715 / 1070 -> 50 / 75 / 120 / 140 / 200 / 280 Xu (gói càng nhiều quà càng đắt, nhận lại mỗi 7 ngày)
     lines: xushop.voucher
     balance-slot: 49
     help:
@@ -348,7 +349,7 @@ categories:
         preview-kits: [generator]
         material: BOOK
         slot: 12
-        price: 355
+        price: 120
         full-lore: true
         owned-permission: 'gencore.class.generator'
         lore:
@@ -367,7 +368,7 @@ categories:
         preview-kits: [netherite]
         material: BOOK
         slot: 13
-        price: 215
+        price: 75
         full-lore: true
         owned-permission: 'gencore.class.netherite'
         lore:
@@ -386,7 +387,7 @@ categories:
         preview-kits: [archer]
         material: BOOK
         slot: 14
-        price: 215
+        price: 75
         full-lore: true
         owned-permission: 'gencore.class.archer'
         lore:
@@ -405,7 +406,7 @@ categories:
         preview-kits: [protection]
         material: BOOK
         slot: 15
-        price: 715
+        price: 200
         full-lore: true
         owned-permission: 'gencore.class.protection'
         lore:
@@ -424,7 +425,7 @@ categories:
         preview-kits: [swordsman]
         material: BOOK
         slot: 16
-        price: 430
+        price: 140
         full-lore: true
         owned-permission: 'gencore.class.swordsman'
         lore:
@@ -443,7 +444,7 @@ categories:
         preview-kits: [axeman]
         material: BOOK
         slot: 21
-        price: 430
+        price: 140
         full-lore: true
         owned-permission: 'gencore.class.axeman'
         lore:
@@ -462,7 +463,7 @@ categories:
         preview-kits: [fighter]
         material: BOOK
         slot: 22
-        price: 715
+        price: 200
         full-lore: true
         owned-permission: 'gencore.class.fighter'
         lore:
@@ -481,7 +482,7 @@ categories:
         preview-kits: [base]
         material: BOOK
         slot: 24
-        price: 145
+        price: 50
         full-lore: true
         owned-permission: 'gencore.class.base'
         lore:
@@ -500,7 +501,7 @@ categories:
         preview-kits: [bombs]
         material: BOOK
         slot: 25
-        price: 430
+        price: 140
         full-lore: true
         owned-permission: 'gencore.class.bombs'
         lore:
@@ -519,7 +520,7 @@ categories:
         preview-kits: [totems]
         material: BOOK
         slot: 30
-        price: 430
+        price: 140
         full-lore: true
         owned-permission: 'gencore.class.totems'
         lore:
@@ -538,7 +539,7 @@ categories:
         preview-kits: [pets]
         material: BOOK
         slot: 31
-        price: 145
+        price: 50
         full-lore: true
         owned-permission: 'gencore.class.pets'
         lore:
@@ -557,7 +558,7 @@ categories:
         preview-kits: [upgrader]
         material: BOOK
         slot: 32
-        price: 1070
+        price: 280
         full-lore: true
         owned-permission: 'gencore.class.upgrader'
         lore:
@@ -576,7 +577,7 @@ categories:
         preview-kits: [rune]
         material: BOOK
         slot: 23
-        price: 215
+        price: 75
         full-lore: true
         owned-permission: 'gencore.class.rune'
         lore:
@@ -590,6 +591,117 @@ categories:
           - '%price-lines%'
         commands:
           - 'lp user %player% permission set gencore.class.rune true'
+  # Chìa khoá Rương Warlord (crate season của ExcellentCrates), 1 hàng giữa menu, càng nhiều càng rẻ
+  keys:
+    name: '&#F2945EChìa khoá'
+    icon: TRIPWIRE_HOOK
+    description:
+      - '&#BFC7D5Chìa khoá Rương Warlord'
+    lines: xushop.voucher
+    balance-slot: 49
+    help:
+      slot: 50
+      material: BOOK
+      name: '&eChìa khoá Rương Warlord'
+      lore:
+        - ''
+        - '&fMở Rương Warlord ở &e/warp crate'
+        - '&fđể nhận quà mùa.'
+        - ''
+        - '&fMua càng nhiều chìa càng rẻ.'
+    entries:
+      key-1:
+        name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx1'
+        material: TRIPWIRE_HOOK
+        slot: 20
+        price: 50
+        full-lore: true
+        lore:
+          - ''
+          - '&#FFD166Thông tin:'
+          - ''
+          - '&#A1A1A1• &#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+          - ' &#BFC7D5ở &#6C6C62(&#E6E632/warp crate&#6C6C62)'
+          - ''
+          - '&fSố lượng: &e1 chìa'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'crate key give %player% season 1'
+      key-3:
+        name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx3'
+        material: TRIPWIRE_HOOK
+        slot: 21
+        price: 150
+        full-lore: true
+        lore:
+          - ''
+          - '&#FFD166Thông tin:'
+          - ''
+          - '&#A1A1A1• &#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+          - ' &#BFC7D5ở &#6C6C62(&#E6E632/warp crate&#6C6C62)'
+          - ''
+          - '&fSố lượng: &e3 chìa'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'crate key give %player% season 3'
+      key-5:
+        name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx5'
+        material: TRIPWIRE_HOOK
+        slot: 22
+        price: 250
+        full-lore: true
+        lore:
+          - ''
+          - '&#FFD166Thông tin:'
+          - ''
+          - '&#A1A1A1• &#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+          - ' &#BFC7D5ở &#6C6C62(&#E6E632/warp crate&#6C6C62)'
+          - ''
+          - '&fSố lượng: &e5 chìa'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'crate key give %player% season 5'
+      key-12:
+        name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx12'
+        material: TRIPWIRE_HOOK
+        slot: 23
+        price: 500
+        full-lore: true
+        lore:
+          - ''
+          - '&#FFD166Thông tin:'
+          - ''
+          - '&#A1A1A1• &#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+          - ' &#BFC7D5ở &#6C6C62(&#E6E632/warp crate&#6C6C62)'
+          - ''
+          - '&fSố lượng: &e12 chìa'
+          - '&a(Tiết kiệm 100 Xu)'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'crate key give %player% season 12'
+      key-32:
+        name: '&e&lᴋᴇʏ ▶ &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ &fx32'
+        material: TRIPWIRE_HOOK
+        slot: 24
+        price: 1250
+        full-lore: true
+        lore:
+          - ''
+          - '&#FFD166Thông tin:'
+          - ''
+          - '&#A1A1A1• &#BFC7D5Dùng để mở &#EFAB50&lʀ&#F0A752&lư&#F0A355&lơ&#F19F57&lɴ&#F19B59&lɢ &#F2945E&lᴡ&#F39060&lᴀ&#F38C63&lʀ&#F48865&lʟ&#F48467&lᴏ&#F5806A&lʀ&#F57C6C&lᴅ'
+          - ' &#BFC7D5ở &#6C6C62(&#E6E632/warp crate&#6C6C62)'
+          - ''
+          - '&fSố lượng: &e32 chìa'
+          - '&a(Tiết kiệm 350 Xu)'
+          - ''
+          - '%price-lines%'
+        commands:
+          - 'crate key give %player% season 32'
   passes:
     name: '&bPass'
     icon: PAPER
@@ -615,7 +727,7 @@ categories:
         name: '&b&lPremium Level Pass'
         material: PAPER
         slot: 23
-        price: 355
+        price: 200
         full-lore: true
         owned-permission: 'genlevel.premium'
         lore:
