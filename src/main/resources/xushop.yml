@@ -333,16 +333,16 @@ categories:
     help:
       slot: 50
       material: BOOK
-      name: '&eĐây là gì?'
+      name: '&aGói quà là gì?'
       lore:
         - ''
-        - '&fXem các mục rank, trang trí,'
-        - '&fbooster và hơn nữa. Chưa có Xu?'
-        - '&fHỏi staff hoặc xem store server.'
+        - '&fMua 1 lần là mở khoá gói quà.'
+        - '&fNhận đồ trong gói miễn phí,'
+        - '&f7 ngày nhận lại 1 lần'
+        - '&ftại &e/classes&f.'
         - ''
-        - '&7Mọi rank và quyền lợi là vĩnh viễn.'
-        - ''
-        - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
+        - '&fChuột phải vào một gói để'
+        - '&fxem trước đồ bên trong.'
     entries:
       generator:
         name: '&6&lGói Generator'
@@ -716,16 +716,14 @@ categories:
     help:
       slot: 50
       material: BOOK
-      name: '&eĐây là gì?'
+      name: '&bPremium Pass là gì?'
       lore:
         - ''
-        - '&fXem các mục rank, trang trí,'
-        - '&fbooster và hơn nữa. Chưa có Xu?'
-        - '&fHỏi staff hoặc xem store server.'
+        - '&fMở thêm hàng quà &bPremium'
+        - '&fở mọi Level của mùa này.'
+        - '&fXem và nhận quà tại &e/levels&f.'
         - ''
-        - '&7Mọi rank và quyền lợi là vĩnh viễn.'
-        - ''
-        - '&8[&#7CFC9AChuột trái vào một mục để bắt đầu&8]'
+        - '&7Pass có hạn tới hết mùa.'
     entries:
       premium-level:
         name: '&b&lPremium Level Pass'
