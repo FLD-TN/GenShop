@@ -118,26 +118,20 @@ items:
       - '&71 lần (không mở khoá Gói)'
     commands: ['genkits give %player% pets']
   host-trim:
-    name: '&#FF6E8APhiếu Trim &fHost &7(Theo mùa)'
+    name: '&#FF6E8APhiếu Hoạ Tiết &fHost'
     price: 350
-    stock: 2
+    stock: 1
+    material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE
     description:
-      - '&7Khuôn rèn'
-      - ''
-      - '&fDùng cho:'
-      - ' &9Giáp'
-      - '&fNguyên liệu:'
-      - ' &9Thỏi & pha lê'
-    item: { material: HOST_ARMOR_TRIM_SMITHING_TEMPLATE }
+      - '&7Mở khoá vĩnh viễn hoạ tiết'
+      - '&7giáp &fHost&7.'
+    commands: ['gv give %player% phieu-hoa-tiet-host']
   shaper-trim:
-    name: '&#FF6E8APhiếu Trim &fShaper &7(Theo mùa)'
+    name: '&#FF6E8APhiếu Hoạ Tiết &fShaper'
     price: 350
-    stock: 3
+    stock: 1
+    material: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE
     description:
-      - '&7Khuôn rèn'
-      - ''
-      - '&fDùng cho:'
-      - ' &9Giáp'
-      - '&fNguyên liệu:'
-      - ' &9Thỏi & pha lê'
-    item: { material: SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE }
+      - '&7Mở khoá vĩnh viễn hoạ tiết'
+      - '&7giáp &fShaper&7.'
+    commands: ['gv give %player% phieu-hoa-tiet-shaper']

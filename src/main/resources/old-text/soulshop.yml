@@ -18,3 +18,21 @@ items:
     - ' &9Ingots & Crystals'
 items.pets-class.name: '&#FFD24CPets Class &fContainer'
 items.pets-class.item.name: '&#FFD24CPets Class &fContainer'
+items.host-trim.name: '&#FF6E8APhiếu Trim &fHost &7(Theo mùa)'
+items.host-trim.stock: 2
+items.host-trim.description~2:
+  - '&7Khuôn rèn'
+  - ''
+  - '&fDùng cho:'
+  - ' &9Giáp'
+  - '&fNguyên liệu:'
+  - ' &9Thỏi & pha lê'
+items.shaper-trim.name: '&#FF6E8APhiếu Trim &fShaper &7(Theo mùa)'
+items.shaper-trim.stock: 3
+items.shaper-trim.description~2:
+  - '&7Khuôn rèn'
+  - ''
+  - '&fDùng cho:'
+  - ' &9Giáp'
+  - '&fNguyên liệu:'
+  - ' &9Thỏi & pha lê'
