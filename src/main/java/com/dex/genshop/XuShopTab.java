@@ -192,10 +192,9 @@ public final class XuShopTab implements MenuTab {
             plugin.sounds().error(p);
             return;
         }
-        if (price > 0) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),
-                    Text.fill(plugin.more().goldTakeCommand(), "player", p.getName(), "amount", price));
-        }
+        // owner 01/12/2026: Xu taken through the PlayerPoints API (GenCore), nothing given unless they really were;
+        // the old console command could fail or lag and still hand the items out
+        if (price > 0 && !com.dex.gencore.api.GenMenuApi.takeXu(p, price)) return;
         for (String c : e.list("commands")) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), Text.fill(c, "player", p.getName()));
         }
