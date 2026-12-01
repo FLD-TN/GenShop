@@ -229,6 +229,15 @@ public final class ShopService {
         return item;
     }
 
+    /** GenTutorial (owner 01/12/2026): how many block thủ were just bought ("protection-buy:<n>"). */
+    private void tutorialProtection(Player p, List<ItemStack> items) {
+        int n = 0;
+        for (ItemStack it : items) {
+            if (plugin.items().kind(it) == com.dex.gencore.item.GenItems.Kind.PROTECTION) n += it.getAmount();
+        }
+        if (n > 0) GenMenuApi.tutorialEvent(p, "protection-buy:" + n);
+    }
+
     /** Buys {@code times} of an offer (1, or a stack worth). */
     public Result buy(Player p, ShopConfig.Category c, Offer o, int times) {
         if (plugin.denyInCombat(p)) return Result.COMBAT;
@@ -248,6 +257,7 @@ public final class ShopService {
         // gear goes through GenItems: one look, origin tag "shop"
         for (ItemStack it : items) p.getInventory().addItem(GenMenuApi.gear(it, "shop", p.getUniqueId()));
         GenMenuApi.tutorialEvent(p, "shop-buy:" + items.get(0).getType().name());
+        tutorialProtection(p, items);
         return Result.OK;
     }
 
@@ -270,6 +280,7 @@ public final class ShopService {
         // gear goes through GenItems: one look, origin tag "shop"
         for (ItemStack it : items) p.getInventory().addItem(GenMenuApi.gear(it, "shop", p.getUniqueId()));
         GenMenuApi.tutorialEvent(p, "shop-buy:" + items.get(0).getType().name());
+        tutorialProtection(p, items);
         return Result.OK;
     }
 
