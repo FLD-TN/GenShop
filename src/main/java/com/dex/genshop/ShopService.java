@@ -229,13 +229,19 @@ public final class ShopService {
         return item;
     }
 
-    /** GenTutorial (owner 01/12/2026): how many block thủ were just bought ("protection-buy:<n>"). */
+    /**
+     * GenTutorial (owner 01/12/2026): how many block thủ / generators were just bought
+     * ("item-buy:PROTECTION:<n>", "item-buy:GENERATOR:<n>").
+     */
     private void tutorialProtection(Player p, List<ItemStack> items) {
-        int n = 0;
+        Map<com.dex.gencore.item.GenItems.Kind, Integer> n = new java.util.EnumMap<>(com.dex.gencore.item.GenItems.Kind.class);
         for (ItemStack it : items) {
-            if (plugin.items().kind(it) == com.dex.gencore.item.GenItems.Kind.PROTECTION) n += it.getAmount();
+            com.dex.gencore.item.GenItems.Kind k = plugin.items().kind(it);
+            if (k == com.dex.gencore.item.GenItems.Kind.PROTECTION || k == com.dex.gencore.item.GenItems.Kind.GENERATOR) {
+                n.merge(k, it.getAmount(), Integer::sum);
+            }
         }
-        if (n > 0) GenMenuApi.tutorialEvent(p, "protection-buy:" + n);
+        n.forEach((k, c) -> GenMenuApi.tutorialEvent(p, "item-buy:" + k.name() + ":" + c));
     }
 
     /** Buys {@code times} of an offer (1, or a stack worth). */
