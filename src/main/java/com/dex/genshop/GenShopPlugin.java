@@ -48,6 +48,8 @@ public final class GenShopPlugin extends JavaPlugin {
         GenMenuApi.libraryItems("consumables", p -> potions());
         registerTabs();
         rankVouchers = new RankVouchers(this);
+        // rank names for GenEnchant / GenCore messages: exactly as the /ranks menu shows them
+        GenMenuApi.setRankNames(rankVouchers::displayName);
         getServer().getPluginManager().registerEvents(rankVouchers, this);
         var rm = getCommand("rankmua");
         if (rm != null) rm.setExecutor((s, c, l, a) -> rankVouchers.rankmua(s, a));
@@ -83,6 +85,11 @@ public final class GenShopPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        try {
+            GenMenuApi.setRankNames(null);
+        } catch (Throwable ignored) {
+            // GenCore gone first
+        }
         if (rankVouchers != null) rankVouchers.close();
         try {
             for (String id : registered) GenMenuApi.unregisterTab(id);

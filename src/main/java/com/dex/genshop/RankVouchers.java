@@ -93,6 +93,11 @@ public final class RankVouchers implements Listener {
         return c == null ? null : c.section("entries." + id);
     }
 
+    /** Display name for other plugins (GenMenuApi.rankName): the rank menu's prefix, null when not a rank of it. */
+    public String displayName(String id) {
+        return entry(id) == null ? null : prefix(id);
+    }
+
     /** The rank's prefix: its shop name without the trailing " &fRank". */
     private String prefix(String id) {
         Cfg e = entry(id);
