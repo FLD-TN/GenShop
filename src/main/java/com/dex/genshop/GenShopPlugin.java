@@ -111,6 +111,15 @@ public final class GenShopPlugin extends JavaPlugin {
     }
 
     /** One tab per shop id GenCore's menu.yml lists, in the group that lists it. */
+    /** Souls in use in GenCore; an older GenCore without the switch = on. */
+    private static boolean soulsEnabled() {
+        try {
+            return GenMenuApi.soulsEnabled();
+        } catch (LinkageError oldCore) {
+            return true;
+        }
+    }
+
     private void registerTabs() {
         for (String id : registered) GenMenuApi.unregisterTab(id);
         registered.clear();
@@ -129,7 +138,8 @@ public final class GenShopPlugin extends JavaPlugin {
                 } else if (id.equals("cosmetic-shop")) {
                     tab = new CosmeticShopTab(this);
                 } else if (id.equals("soul-shop")) {
-                    tab = soulShop.tab();
+                    // owner 02/12/2026: souls off in GenCore (souls.yml enabled: false) = no Soul Shop
+                    if (soulsEnabled()) tab = soulShop.tab();
                 }
                 if (tab == null || registered.contains(tab.id())) continue;
                 GenMenuApi.registerTab(e.getKey(), tab);
