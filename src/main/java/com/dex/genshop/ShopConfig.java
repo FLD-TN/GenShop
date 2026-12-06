@@ -29,7 +29,8 @@ public final class ShopConfig {
     /** A vanilla item (or a special one: core, beacons). {@code enchants} keys are enchantment keys. */
     public record Entry(String id, Kind kind, Material material, int amount, double price, String name,
                         List<String> lore, Map<String, Integer> enchants, int unlockWeek, String potion,
-                        String label, List<String> effects, String color, int fireworkPower, String accent) {
+                        String label, List<String> effects, String color, int fireworkPower, String accent,
+                        boolean quantity) {
     }
 
     public record Category(String id, CategoryType type, String name, Material icon, List<String> description,
@@ -103,7 +104,8 @@ public final class ShopConfig {
                     entries.add(new Entry(eid, kind, m == null ? Material.STONE : m, Math.max(1, e.integer("amount", 1)),
                             Math.max(0, e.num("price", 0)), e.str("name", ""), e.list("lore"), enchants,
                             Math.max(1, e.integer("unlock-week", 1)), e.str("potion", ""), e.str("label", ""),
-                            e.list("effects"), e.str("color", ""), e.integer("firework-power", 0), e.str("accent", "")));
+                            e.list("effects"), e.str("color", ""), e.integer("firework-power", 0), e.str("accent", ""),
+                            e.bool("quantity", false)));
                 }
             }
             Material icon = Material.matchMaterial(c.str("icon", "CHEST").toUpperCase(Locale.ROOT));

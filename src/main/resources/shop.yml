@@ -5,6 +5,7 @@
 #   Ví dụ {1: 0, 2: 10, 4: 30} = tuần 1 giá gốc, tuần 2-3 giảm 10%, từ tuần 4 giảm 30%.
 # entries (ITEMS): kind = CORE / BEACON_PERSONAL / ITEM (vanilla) / GENERATOR / PICKAXE / PROTECTION
 #   ITEM: material, amount (mỗi lần mua), price, name (tuỳ chọn), lore, enchants {sharpness: 2}, unlock-week
+#   quantity: true = bấm mua mở menu chọn số lượng (1-64), không có dòng Shift + chuột trái
 #   Vật phẩm không có ở bản Minecraft đang chạy sẽ bị bỏ qua (xem console).
 
 categories:
@@ -119,16 +120,16 @@ categories:
       netherite-spear: { kind: ITEM, material: NETHERITE_SPEAR, amount: 1, price: 500000000, label: 'Vũ khí' }
       # Trang 3 (giá gốc theo Pika)
       shield: { kind: ITEM, material: SHIELD, amount: 1, price: 7500, label: 'Vật phẩm' }
-      wind-charge: { kind: ITEM, material: WIND_CHARGE, amount: 1, price: 1000000, label: 'Vật phẩm' }
-      steak: { kind: ITEM, material: COOKED_BEEF, amount: 16, price: 160, label: 'Đồ ăn' }
+      wind-charge: { kind: ITEM, material: WIND_CHARGE, amount: 1, price: 1000000, label: 'Vật phẩm', quantity: true }
+      steak: { kind: ITEM, material: COOKED_BEEF, amount: 1, price: 10, label: 'Đồ ăn', quantity: true }
       bow: { kind: ITEM, material: BOW, amount: 1, price: 7500, label: 'Vũ khí' }
       crossbow: { kind: ITEM, material: CROSSBOW, amount: 1, price: 1000000, label: 'Vật phẩm' }
-      arrow: { kind: ITEM, material: ARROW, amount: 32, price: 500, label: 'Vật phẩm' }
+      arrow: { kind: ITEM, material: ARROW, amount: 1, price: 16, label: 'Vật phẩm', quantity: true }
       spyglass: { kind: ITEM, material: SPYGLASS, amount: 1, price: 5000, label: 'Vật phẩm' }
       fishing-rod: { kind: ITEM, material: FISHING_ROD, amount: 1, price: 1500, label: 'Vật phẩm' }
-      firework-1: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 1, amount: 1, price: 10000, label: 'Vật phẩm', lore: ['{cost}', '&#6FA8DC&l◦&#6FA8DC &fThời gian bay: &a1'] }
-      firework-2: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 2, amount: 1, price: 100000, label: 'Vật phẩm', lore: ['{cost}', '&#6FA8DC&l◦&#6FA8DC &fThời gian bay: &a2'] }
-      firework-3: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 3, amount: 1, price: 1000000, label: 'Vật phẩm', lore: ['{cost}', '&#6FA8DC&l◦&#6FA8DC &fThời gian bay: &a3'] }
+      firework-1: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 1, amount: 1, price: 10000, label: 'Vật phẩm', lore: ['{cost}', '&#6FA8DC&l◦&#6FA8DC &fThời gian bay: &a1'], quantity: true }
+      firework-2: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 2, amount: 1, price: 100000, label: 'Vật phẩm', lore: ['{cost}', '&#6FA8DC&l◦&#6FA8DC &fThời gian bay: &a2'], quantity: true }
+      firework-3: { kind: ITEM, material: FIREWORK_ROCKET, firework-power: 3, amount: 1, price: 1000000, label: 'Vật phẩm', lore: ['{cost}', '&#6FA8DC&l◦&#6FA8DC &fThời gian bay: &a3'], quantity: true }
   # Potions (Pika: Combat Menu > Potions). potion = loại thuốc vanilla: strength, strong_strength, long_swiftness,
   # fire_resistance, healing, strong_healing, regeneration... Hồi chiêu dùng thuốc: loadout.yml potions.cooldown-seconds
   potions:

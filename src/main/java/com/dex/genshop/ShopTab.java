@@ -262,7 +262,7 @@ final class ShopTab implements MenuTab {
         } else {
             lore.add(gui().str("shop.click-buy", "&8[&#7CFC9AChuột trái để mua&8]"));
             // owner 29/11/2026: not on the tabs with the quantity menu (Block thủ...): a click opens it anyway
-            if (o.maxStack() > 1 && !quantityTab()) lore.add(Text.fill(gui().str("shop.click-buy-stack",
+            if (o.maxStack() > 1 && !quantityMenu(category, o)) lore.add(Text.fill(gui().str("shop.click-buy-stack",
                     "&8[&#7FDBFFShift + chuột trái để mua %stack%&8]"), "stack", o.maxStack() * o.amount()));
         }
         // no name in the config: the item name in its tier colour (Pika)
@@ -280,9 +280,22 @@ final class ShopTab implements MenuTab {
         return tabs.contains(MenuFrame.key(id()));
     }
 
+    /**
+     * The quantity menu opens for this offer: its tab is in menu.yml quantity-tabs, or the shop.yml entry has
+     * {@code quantity: true} (owner 06/12/2026: steak, wind charge, fireworks, arrows in /tools).
+     */
+    private boolean quantityMenu(ShopConfig.Category category, ShopService.Offer o) {
+        if (quantityTab()) return true;
+        if (category == null) return false;
+        for (ShopConfig.Entry e : category.entries()) {
+            if (e.id().equals(o.id())) return e.quantity();
+        }
+        return false;
+    }
+
     private void buy(Player p, ShopConfig.Category category, ShopService.Offer o, ClickType click, Pane pane) {
         if (click != ClickType.LEFT && click != ClickType.SHIFT_LEFT) return;
-        if (quantityTab()) {
+        if (quantityMenu(category, o)) {
             new QuantityMenu(p, category, o, 1).open();
             return;
         }

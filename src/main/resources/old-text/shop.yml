@@ -313,3 +313,8 @@ categories.utility.description~2:
 categories.utility.description~3:
   - '&#BFC7D5Lõi Core, Điểm hồi sinh,'
   - '&#BFC7D5hopper và đồ xây dựng'
+# 06/12/2026: steak / arrow bán lẻ x1, chọn số lượng bằng menu
+categories.combat.entries.steak.amount: 16
+categories.combat.entries.steak.price: 160
+categories.combat.entries.arrow.amount: 32
+categories.combat.entries.arrow.price: 500
