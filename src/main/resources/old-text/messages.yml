@@ -1,0 +1,7 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+shop-cannot-afford: '&#FF6B6B(!) Bạn không đủ tiền mua món này'
+souls-not-enough: '&#FF6B6B✘ Không đủ Soul: cần &#C3A6FF%price%&#FF6B6B, bạn có &#C3A6FF%souls%'
+xushop-rank-locked: '&#FF6B6B✘ Bạn cần sở hữu %rank% &#FF6B6Btrước'
+rank-voucher-needs: '&#FF6B6B✘ Cần có rank %prev% &#FF6B6Btrước mới dùng được phiếu %rank%&#FF6B6B, phiếu chưa bị dùng'
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+offline-not-enough-gold: '&#FF6B6B✘ Không đủ Xu: cần &e%cost% Xu&#FF6B6B, bạn có &e%gold% Xu'

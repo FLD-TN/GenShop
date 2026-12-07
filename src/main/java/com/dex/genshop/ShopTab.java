@@ -412,7 +412,8 @@ final class ShopTab implements MenuTab {
                     plugin.sounds().error(viewer);
                 }
                 case NO_MONEY -> {
-                    plugin.messages().send(viewer, "shop-cannot-afford");
+                    plugin.messages().send(viewer, "shop-cannot-afford", "price", Numbers.money(price),
+                            "balance", Numbers.money(plugin.money().balance(viewer)));
                     plugin.sounds().error(viewer);
                 }
                 case NO_ROOM -> {

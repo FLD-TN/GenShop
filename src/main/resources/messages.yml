@@ -8,16 +8,16 @@ cosmetic-shop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này rồi'
 # %item% %amount% %price%
 shop-bought: '&#7CFC9A✔ Đã mua &fx%amount% %item% &7(&a%price%&7)'
 shop-bought-qty: '&#FFD166(!) Đã mua &f%item% &7(%amount%x) &#FFD166với giá &a%price%'
-shop-cannot-afford: '&#FF6B6B(!) Bạn không đủ tiền mua món này'
+shop-cannot-afford: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%&#FF6B6B. Bán đồ Generators để kiếm tiền &8(&e/sell&8)'
 # %item% %price%
 souls-bought: '&#7CFC9A✔ Đã mua %item% &7(&#C3A6FF%price% Soul&7)'
 # %price% %souls%
-souls-not-enough: '&#FF6B6B✘ Không đủ Soul: cần &#C3A6FF%price%&#FF6B6B, bạn có &#C3A6FF%souls%'
+souls-not-enough: '&#FF6B6B✘ Không đủ Soul: cần &#C3A6FF%price%&#FF6B6B, bạn có &#C3A6FF%souls% &8(&e/soulshop&8)'
 souls-sold-out: '&#FF6B6B✘ Món này đã hết hàng hôm nay, thử lại sau 00:00'
 xushop-bought: '&#7CFC9A✔ Đã mua %item% &7(&e%price% Xu&7)'
 # ---------------------------------------------------------------- shop Xu
 xushop-owned: '&#FF6B6B✘ Bạn đã sở hữu món này'
-xushop-rank-locked: '&#FF6B6B✘ Bạn cần sở hữu %rank% &#FF6B6Btrước'
+xushop-rank-locked: '&#FF6B6B✘ Bạn cần sở hữu %rank% &#FF6B6Btrước &8(&e/ranks&8)'
 # Đang có rank theo mùa (phiếu rank): không mua rank được. %rank% = rank bấm mua
 xushop-rank-season-locked: '&#FF6B6B✘ Bạn đang dùng rank theo mùa, chưa mua rank được. Gõ &f/rankmua &#FF6B6Bđể xem và gỡ rank mùa'
 # Phiếu rank. %rank% = prefix rank, %prev% = rank ngay dưới, %back% = rank trước khi dùng phiếu mùa
@@ -25,7 +25,7 @@ rank-voucher-invalid: '&#FF6B6B✘ Phiếu này không còn dùng được, hãy
 rank-voucher-confirm: '&#FFD166(!) Chuột phải lần nữa trong 5 giây để nhận rank %rank% &#FFD166vĩnh viễn'
 rank-voucher-confirm-season: '&#FFD166(!) Chuột phải lần nữa trong 5 giây để nhận rank %rank% &#FFD166tới hết mùa. Trong thời gian đó không mua rank được'
 rank-voucher-already: '&#FF6B6B✘ Bạn đã có rank %rank% &#FF6B6Bhoặc cao hơn, phiếu chưa bị dùng'
-rank-voucher-needs: '&#FF6B6B✘ Cần có rank %prev% &#FF6B6Btrước mới dùng được phiếu %rank%&#FF6B6B, phiếu chưa bị dùng'
+rank-voucher-needs: '&#FF6B6B✘ Cần có rank %prev% &#FF6B6Btrước mới dùng được phiếu %rank%&#FF6B6B, phiếu chưa bị dùng &8(&e/ranks&8)'
 rank-voucher-season-has: '&#FF6B6B✘ Bạn đang có rank mùa %rank%&#FF6B6B, gỡ bằng &f/rankmua go &#FF6B6Btrước. Phiếu chưa bị dùng'
 rank-voucher-season-first: '&#FF6B6B✘ Gỡ rank mùa %rank% &#FF6B6Bbằng &f/rankmua go &#FF6B6Btrước khi dùng phiếu vĩnh viễn. Phiếu chưa bị dùng'
 rank-voucher-done: '&#7CFC9A✔ Bạn đã nhận rank %rank% &#7CFC9Avĩnh viễn!'
@@ -41,10 +41,10 @@ xushop-rank-broadcast: '&#FFD166(!) &f%player% &7vừa mua %item%&7!'
 shop-locked: '&#FF6B6B✘ Chưa mở, mở từ &dtuần %week%'
 inventory-full: '&#FF6B6B✘ Túi đồ đã đầy'
 # %price% %balance%
-not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%'
+not-enough-money: '&#FF6B6B✘ Không đủ tiền: cần &a%price%&#FF6B6B, bạn có &a%balance%&#FF6B6B. Bán đồ Generators để kiếm tiền &8(&e/sell&8)'
 offline-no-gold-plugin: '&#FF6B6B✘ Chưa đọc được Xu (cần PlaceholderAPI + PlayerPoints)'
 # %cost% %gold%
-offline-not-enough-gold: '&#FF6B6B✘ Không đủ Xu: cần &e%cost% Xu&#FF6B6B, bạn có &e%gold% Xu'
+offline-not-enough-gold: '&#FF6B6B✘ Không đủ Xu: cần &e%cost% Xu&#FF6B6B, bạn có &e%gold% Xu &8(&e/shopxu&8)'
 # ---------------------------------------------------------------- 0.2.0
 # %seconds%
 cooldown: '&#FF6B6B✘ Đang hồi chiêu. Thử lại sau &f%seconds% giây'
