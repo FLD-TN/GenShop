@@ -80,7 +80,46 @@ public final class GenShopPlugin extends JavaPlugin {
                 }
                 return true;
             });
+            cmd.setTabCompleter((s, c, l, a) -> s.hasPermission("genshop.admin") ? complete(a) : List.of());
         }
+    }
+
+    /** Tab suggestions of /genshopadmin (owner 12/12/2026: admins should not have to guess the arguments). */
+    private List<String> complete(String[] a) {
+        List<String> out = new ArrayList<>();
+        String sub = a[0].toLowerCase(java.util.Locale.ROOT);
+        if (a.length == 1) {
+            out.addAll(List.of("reload", "give", "rankvoucher", "seasonranks"));
+        } else if (sub.equals("give")) {
+            if (a.length == 2) {
+                out.addAll(onlineNames());
+            } else if (a.length == 3) {
+                for (var cat : shop.categories()) out.add(cat.id());
+            } else if (a.length == 4) {
+                var cat = shop.category(a[2]);
+                if (cat != null) for (var o : shopService.offers(cat)) out.add(o.id());
+            } else if (a.length == 5) {
+                out.addAll(List.of("1", "16", "64"));
+            }
+        } else if (sub.equals("rankvoucher")) {
+            if (a.length == 2) out.addAll(onlineNames());
+            else if (a.length == 3) out.addAll(rankVouchers.ladder());
+            else if (a.length == 4) out.addAll(List.of("season", "permanent"));
+            else if (a.length == 5) out.addAll(List.of("1", "5", "10"));
+        } else if (sub.equals("seasonranks")) {
+            if (a.length == 2) out.addAll(List.of("list", "reset", "remove"));
+            else if (a.length == 3 && a[1].equalsIgnoreCase("reset")) out.add("confirm");
+            else if (a.length == 3 && a[1].equalsIgnoreCase("remove")) out.addAll(onlineNames());
+        }
+        String last = a[a.length - 1].toLowerCase(java.util.Locale.ROOT);
+        out.removeIf(x -> !x.toLowerCase(java.util.Locale.ROOT).startsWith(last));
+        return out;
+    }
+
+    private static List<String> onlineNames() {
+        List<String> out = new ArrayList<>();
+        for (Player p : org.bukkit.Bukkit.getOnlinePlayers()) out.add(p.getName());
+        return out;
     }
 
     @Override
